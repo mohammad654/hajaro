@@ -82,7 +82,7 @@ const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
       margin-bottom: var(--sp-2);
     }
     .bar {
-      height: 8px;
+      height: var(--sp-2);
       border-radius: var(--radius-pill);
       background: var(--c-surface-3);
       overflow: hidden;

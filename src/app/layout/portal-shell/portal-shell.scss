@@ -1,6 +1,8 @@
 @use 'mixins' as *;
 
-$sidebar: 260px;
+// Sidebar width and the height of the phone top bar.
+$sidebar: 16.25rem;
+$topbar: 3.75rem;
 
 .portal {
   min-height: 100vh;
@@ -14,14 +16,14 @@ $sidebar: 260px;
 .portal__topbar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  height: 60px;
+  height: $topbar;
   padding: 0 var(--gutter);
   background: var(--c-scrim-strong);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(var(--blur));
   border-bottom: var(--border);
 
   @include up($bp-lg) {
@@ -38,6 +40,10 @@ $sidebar: 260px;
   border-radius: var(--radius-sm);
   background: none;
   color: var(--c-text);
+
+  &:hover {
+    border-color: var(--c-accent);
+  }
 }
 
 .portal__brand {
@@ -58,7 +64,7 @@ $sidebar: 260px;
     font-weight: var(--fw-semibold);
     letter-spacing: var(--tracking-wider);
     color: var(--c-accent);
-    margin-top: 2px;
+    margin-top: var(--bw-thick);
   }
 
   &--side {
@@ -73,8 +79,8 @@ $sidebar: 260px;
 
 .portal__sidebar {
   position: fixed;
-  inset: 60px 0 0;
-  z-index: 40;
+  inset: $topbar 0 0;
+  z-index: calc(var(--z-header) - 1);
   display: none;
   flex-direction: column;
   padding: var(--sp-5);
@@ -94,18 +100,17 @@ $sidebar: 260px;
   }
 
   ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    @include list-reset;
     display: grid;
-    gap: 2px;
+    gap: var(--bw-thick);
   }
 
   nav a {
     display: flex;
     align-items: center;
     gap: var(--sp-3);
-    padding: var(--sp-3);
+    min-height: var(--tap);
+    padding: var(--sp-2) var(--sp-3);
     border-radius: var(--radius-sm);
     color: var(--c-text-muted);
     text-decoration: none;
@@ -115,6 +120,10 @@ $sidebar: 260px;
     &:hover {
       background: var(--c-surface-2);
       color: var(--c-text);
+    }
+
+    &:active {
+      background: var(--c-surface-3);
     }
 
     &.is-active {

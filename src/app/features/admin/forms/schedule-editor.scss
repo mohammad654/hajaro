@@ -18,7 +18,7 @@
   align-items: end;
 
   @include up($bp-md) {
-    grid-template-columns: 160px 1fr auto auto;
+    grid-template-columns: 10rem 1fr auto auto;
   }
 }
 
@@ -29,7 +29,7 @@
 .day__actions,
 .row-actions {
   display: flex;
-  gap: 2px;
+  gap: var(--bw-thick);
 }
 
 .exercises {
@@ -38,11 +38,11 @@
   }
 
   select {
-    min-width: 200px;
+    min-width: 12.5rem;
   }
 
   .narrow {
-    width: 80px;
+    width: 5rem;
   }
 }
 

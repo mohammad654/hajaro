@@ -118,16 +118,16 @@ import { ClientPortal } from '../client-portal.service';
       padding: 0;
       margin: 0 0 var(--sp-5);
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
       gap: var(--sp-2);
     }
     .week__btn {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
+      gap: var(--sp-1);
       width: 100%;
-      min-height: 92px;
+      min-height: 5.75rem;
       padding: var(--sp-3);
       border: var(--border);
       border-radius: var(--radius);

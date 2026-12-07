@@ -149,7 +149,7 @@ let fieldsInstance = 0;
     }
     .multi {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.625rem), 1fr));
       gap: var(--sp-2);
     }
   `,

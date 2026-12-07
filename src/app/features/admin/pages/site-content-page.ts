@@ -122,15 +122,15 @@ type CredentialKey = 'qualifications' | 'competitionHistory' | 'achievements';
     }
     @include up($bp-md) {
       .item--credential {
-        grid-template-columns: 1.4fr 1fr 90px auto auto;
+        grid-template-columns: 1.4fr 1fr 5.625rem auto auto;
         align-items: center;
       }
       .item--pillar {
-        grid-template-columns: 200px 1fr auto;
+        grid-template-columns: 12.5rem 1fr auto;
         align-items: start;
       }
       .seo-row {
-        grid-template-columns: 160px 1fr 1.6fr;
+        grid-template-columns: 10rem 1fr 1.6fr;
         align-items: center;
       }
     }

@@ -32,7 +32,7 @@ const optionalMeasure = (max: number) =>
     }
     .photos {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr));
       gap: var(--sp-3);
       list-style: none;
       padding: 0;
@@ -55,8 +55,8 @@ const optionalMeasure = (max: number) =>
     }
     .photo button {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: var(--sp-2);
+      right: var(--sp-2);
       background: var(--c-scrim-mid);
     }
     .upload {
