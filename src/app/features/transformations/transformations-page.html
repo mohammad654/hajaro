@@ -7,108 +7,104 @@
   lead="These are real clients who agreed to share their progress. Everyone starts somewhere different, and results depend on training, food, sleep and consistency."
   [breadcrumbs]="breadcrumbs"
   imageSrc="images/home/barbell-dark-gym-floor.webp"
-  [imageBackground]="true"
+  imageBackground
   imagePosition="center 70%"
 />
 
-<section class="section" aria-labelledby="gallery-title">
-  <div class="container">
-    <h2 id="gallery-title" class="visually-hidden" i18n>Client stories</h2>
-    @if (transformations.public().length) {
-      <div class="gallery reveal-group">
-        @for (story of transformations.public(); track story.id) {
-          <article class="card story">
-            <div class="story__pair">
-              <app-media-frame
-                [src]="story.beforeImageUrl"
-                i18n-alt
-                alt="{{ story.clientName }} before coaching"
-                ratio="3 / 4"
-                i18n-caption
-                caption="Before"
-                sizes="(min-width: 1024px) 20vw, 50vw"
-              />
-              <app-media-frame
-                [src]="story.afterImageUrl"
-                i18n-alt
-                alt="{{ story.clientName }} after {{ story.durationWeeks }} weeks"
-                ratio="3 / 4"
-                i18n-caption
-                caption="After"
-                sizes="(min-width: 1024px) 20vw, 50vw"
-              />
-            </div>
-            <div class="story__body">
-              <p class="eyebrow" i18n>{{ story.durationWeeks }} weeks · {{ story.goal }}</p>
-              <h3>{{ story.headline }}</h3>
-              <p class="text-muted">{{ story.story }}</p>
-              @if (story.results.length) {
-                <ul class="check-list text-small">
-                  @for (r of story.results; track r) {
-                    <li>{{ r }}</li>
-                  }
-                </ul>
-              }
-              @if (story.testimonial) {
-                <blockquote>“{{ story.testimonial }}”</blockquote>
-              }
-              <p class="text-small text-muted">{{ story.clientName }}</p>
-            </div>
-          </article>
-        }
-      </div>
-    } @else {
-      <div class="card empty">
-        <h3 i18n>No client stories here yet</h3>
-        <p class="text-muted" i18n>
-          I never use stock photos or made-up reviews. Stories appear here when clients finish a
-          program and choose to share their results.
-        </p>
-        <a class="btn btn--primary" [routerLink]="'/contact' | localePath" i18n
-          >Book a free intro</a
-        >
-      </div>
-    }
-
-    @if (testimonials.public().length) {
-      <div class="quotes">
-        <h2 i18n>What clients say</h2>
-        <div class="grid grid--3 reveal-group">
-          @for (t of testimonials.public(); track t.id) {
-            <figure class="card card--flat quote">
-              <blockquote>“{{ t.quote }}”</blockquote>
-              <figcaption>
-                <strong>{{ t.clientName }}</strong> · {{ t.context }}
-                <time [attr.datetime]="t.createdAt">{{ t.createdAt | date: 'MMM y' }}</time>
-              </figcaption>
-            </figure>
-          }
-        </div>
-      </div>
-    }
-  </div>
-</section>
-
-<section class="section section--alt" aria-labelledby="principles-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow" i18n>Privacy and consent</p>
-      <h2 id="principles-title" i18n>How I share client results</h2>
-    </div>
-    <div class="grid grid--4 reveal-group">
-      @for (p of principles; track p.title) {
-        <div class="card">
-          <h3 class="card__title">{{ p.title }}</h3>
-          <p class="text-small text-muted">{{ p.text }}</p>
-        </div>
+<section app-section aria-labelledby="gallery-title">
+  <h2 id="gallery-title" class="visually-hidden" i18n>Client stories</h2>
+  @if (transformations.public().length) {
+    <div class="gallery reveal-group">
+      @for (story of transformations.public(); track story.id) {
+        <article class="card story">
+          <div class="story__pair">
+            <app-media-frame
+              [src]="story.beforeImageUrl"
+              i18n-alt
+              alt="{{ story.clientName }} before coaching"
+              ratio="3 / 4"
+              i18n-caption
+              caption="Before"
+              sizes="(min-width: 1024px) 20vw, 50vw"
+            />
+            <app-media-frame
+              [src]="story.afterImageUrl"
+              i18n-alt
+              alt="{{ story.clientName }} after {{ story.durationWeeks }} weeks"
+              ratio="3 / 4"
+              i18n-caption
+              caption="After"
+              sizes="(min-width: 1024px) 20vw, 50vw"
+            />
+          </div>
+          <div class="story__body">
+            <p class="eyebrow" i18n>{{ story.durationWeeks }} weeks · {{ story.goal }}</p>
+            <h3>{{ story.headline }}</h3>
+            <p class="text-muted">{{ story.story }}</p>
+            @if (story.results.length) {
+              <ul class="check-list text-small">
+                @for (r of story.results; track r) {
+                  <li>{{ r }}</li>
+                }
+              </ul>
+            }
+            @if (story.testimonial) {
+              <blockquote>“{{ story.testimonial }}”</blockquote>
+            }
+            <p class="text-small text-muted">{{ story.clientName }}</p>
+          </div>
+        </article>
       }
     </div>
-    <p class="disclaimer note" i18n>
-      Results differ per person and depend on your starting point, consistency, food, sleep,
-      genetics and health. Someone else's result is no guarantee of yours. See the
-      <a [routerLink]="'/privacy' | localePath">privacy policy</a>.
-    </p>
+  } @else {
+    <div class="card empty-state">
+      <h3 i18n>No client stories here yet</h3>
+      <p class="text-muted" i18n>
+        I never use stock photos or made-up reviews. Stories appear here when clients finish a
+        program and choose to share their results.
+      </p>
+    </div>
+  }
+
+  @if (testimonials.public().length) {
+    <div class="quotes">
+      <h2 i18n>What clients say</h2>
+      <div class="grid grid--3 reveal-group">
+        @for (t of testimonials.public(); track t.id) {
+          <figure class="card card--flat quote">
+            <blockquote>“{{ t.quote }}”</blockquote>
+            <figcaption>
+              <strong>{{ t.clientName }}</strong> · {{ t.context }}
+              <time [attr.datetime]="t.createdAt">{{ t.createdAt | date: 'MMM y' }}</time>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    </div>
+  }
+</section>
+
+<section app-section alt aria-labelledby="principles-title">
+  <app-section-heading
+    i18n-eyebrow
+    eyebrow="Privacy and consent"
+    i18n-title
+    title="How I share client results"
+    headingId="principles-title"
+  />
+  <div class="grid grid--4 reveal-group">
+    @for (p of principles; track p.title) {
+      <div class="card">
+        <h3 class="card__title">{{ p.title }}</h3>
+        <p class="text-small text-muted">{{ p.text }}</p>
+      </div>
+    }
   </div>
+  <p class="disclaimer note" i18n>
+    Results differ per person and depend on your starting point, consistency, food, sleep, genetics
+    and health. Someone else's result is no guarantee of yours. See the
+    <a [routerLink]="'/privacy' | localePath">privacy policy</a>.
+  </p>
 </section>
 
 @defer (hydrate on viewport) {
