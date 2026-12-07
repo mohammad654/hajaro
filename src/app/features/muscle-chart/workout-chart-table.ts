@@ -11,7 +11,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="table-wrap">
-      <table class="table chart">
+      <table class="table">
         <caption class="visually-hidden" i18n>
           Full body workout chart
         </caption>
@@ -53,29 +53,27 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     </div>
   `,
   styles: `
-    .chart th[scope='row'] {
-      background: none;
-      font-size: var(--fs-sm);
-      letter-spacing: 0;
-      text-transform: none;
-      color: var(--c-text);
-    }
     .muscle-btn {
       display: inline-flex;
       align-items: center;
       gap: var(--sp-2);
+      min-height: var(--tap);
       border: 0;
       background: none;
-      padding: var(--sp-1) 0;
+      padding: 0;
       font-weight: var(--fw-semibold);
       color: inherit;
+      text-align: left;
+      transition: color var(--dur-fast) var(--ease);
     }
-    .muscle-btn:hover {
+    .muscle-btn:hover,
+    .muscle-btn:active {
       color: var(--c-accent);
     }
     .swatch {
-      width: 10px;
-      height: 10px;
+      flex-shrink: 0;
+      width: 0.625rem;
+      height: 0.625rem;
       border-radius: var(--radius-xs);
       background: var(--muscle-base);
       border: var(--border-strong);
@@ -87,13 +85,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     tr.is-selected .swatch {
       background: var(--c-accent);
       border-color: var(--c-accent);
-    }
-    td a {
-      color: var(--c-text);
-      text-decoration: none;
-    }
-    td a:hover {
-      color: var(--c-accent);
     }
   `,
 })

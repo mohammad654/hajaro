@@ -20,6 +20,8 @@ import { applyPageSeo } from '../../core/seo/page-seo';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { MediaFrame } from '../../shared/ui/media-frame';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { AnatomyExplorer } from './anatomy-explorer';
 import { MuscleDetailPanel } from './muscle-detail-panel';
 import { SplitPrograms } from './split-programs';
@@ -39,6 +41,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     WorkoutChartTable,
     SplitPrograms,
     CtaSection,
+    Section,
+    SectionHeading,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './muscle-chart-page.html',

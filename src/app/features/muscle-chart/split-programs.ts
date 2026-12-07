@@ -17,6 +17,11 @@ const SPLIT_SLUGS = [
   'advanced-bodybuilding',
 ];
 
+const REST = $localize`Rest`;
+
+/** "Push: chest, shoulders, triceps" → "Push" */
+const shortFocus = (focus: string) => focus.split(/:\s|\s[—+-]\s/)[0];
+
 @Component({
   selector: 'app-split-programs',
   imports: [LocalePathPipe, RouterLink],
@@ -43,13 +48,9 @@ const SPLIT_SLUGS = [
               </th>
               <td>
                 <ol class="mini-week" i18n-aria-label aria-label="{{ p.name }}: weekly schedule">
-                  @for (d of p.schedule; track d.id) {
-                    <li
-                      [class.is-rest]="d.isRestDay"
-                      [title]="d.label + ': ' + (d.isRestDay ? restLabel : d.focus)"
-                    >
-                      <span class="visually-hidden">{{ d.label }}: </span
-                      >{{ d.isRestDay ? restLabel : shortFocus(d.focus) }}
+                  @for (d of p.days; track d.id) {
+                    <li [class.is-rest]="d.isRest" [title]="d.title">
+                      <span class="visually-hidden">{{ d.label }}: </span>{{ d.short }}
                     </li>
                   }
                 </ol>
@@ -63,31 +64,16 @@ const SPLIT_SLUGS = [
     </div>
   `,
   styles: `
-    th[scope='row'] {
-      background: none;
-      text-transform: none;
-      letter-spacing: 0;
-      font-size: var(--fs-sm);
-      white-space: normal;
-    }
-    th a {
-      color: var(--c-text);
-      text-decoration: none;
-      font-weight: var(--fw-semibold);
-    }
-    th a:hover {
-      color: var(--c-accent);
-    }
+    @use 'mixins' as *;
+
     .mini-week {
+      @include list-reset;
       display: grid;
-      grid-template-columns: repeat(7, minmax(56px, 1fr));
-      gap: 4px;
-      list-style: none;
-      margin: 0;
-      padding: 0;
+      grid-template-columns: repeat(7, minmax(3.5rem, 1fr));
+      gap: var(--sp-1);
     }
     .mini-week li {
-      padding: 4px 6px;
+      padding: var(--sp-1) var(--sp-2);
       border-radius: var(--radius-sm);
       background: var(--c-accent-soft);
       color: var(--c-accent);
@@ -108,14 +94,20 @@ const SPLIT_SLUGS = [
 export class SplitPrograms {
   private readonly programs = inject(ProgramStore);
   protected readonly levels = DIFFICULTY_LABELS;
-  protected readonly restLabel = $localize`Rest`;
 
+  /** Each split with its week, day names shortened to fit the mini calendar. */
   protected readonly splits = computed(() =>
-    SPLIT_SLUGS.map((slug) => this.programs.bySlug(slug)).filter((p) => p !== undefined),
+    SPLIT_SLUGS.map((slug) => this.programs.bySlug(slug))
+      .filter((p) => p !== undefined)
+      .map((p) => ({
+        ...p,
+        days: p.schedule.map((d) => ({
+          id: d.id,
+          label: d.label,
+          isRest: d.isRestDay,
+          short: d.isRestDay ? REST : shortFocus(d.focus),
+          title: `${d.label}: ${d.isRestDay ? REST : d.focus}`,
+        })),
+      })),
   );
-
-  /** "Push: chest, shoulders, triceps" → "Push" */
-  protected shortFocus(focus: string): string {
-    return focus.split(/:\s|\s[—+-]\s/)[0];
-  }
 }

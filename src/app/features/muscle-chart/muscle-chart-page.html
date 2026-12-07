@@ -8,12 +8,8 @@
   [breadcrumbs]="breadcrumbs"
 />
 
-<section
-  class="section section--tight"
-  i18n-aria-label
-  aria-label="Interactive muscle anatomy chart"
->
-  <div class="container chart-layout">
+<section app-section tight i18n-aria-label aria-label="Interactive muscle anatomy chart">
+  <div class="chart-layout">
     <div class="chart-layout__explorer">
       <app-anatomy-explorer
         [selected]="selectedId()"
@@ -64,57 +60,61 @@
   </div>
 </section>
 
-<section class="section section--alt" aria-labelledby="chart-title" id="workout-chart">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow" i18n>Workout chart</p>
-      <h2 id="chart-title" i18n>Full body workout chart</h2>
-      <p i18n>
-        One proven exercise for every major muscle group. Select a muscle group to highlight it on
-        the anatomy chart.
-      </p>
-    </div>
-    <app-workout-chart-table
-      [chart]="chart"
-      [selected]="selectedId()"
-      (muscleSelect)="select($event, false)"
-    />
-    <div class="chart-actions">
-      <a
-        class="btn btn--primary"
-        [routerLink]="'/workout-planner' | localePath"
-        [queryParams]="{ template: 'full-body-chart' }"
-        i18n
-      >
-        Use this chart in the workout planner
-      </a>
-      <a class="btn" [routerLink]="'/programs' | localePath" i18n>See full programs</a>
-    </div>
-    <p class="disclaimer chart-note" i18n>
-      These are example ranges, not rules for everyone. Adjust sets, reps, weight and rest to your
-      goal, experience, recovery and body. Coaching clients get a chart I write for them.
+<section app-section alt aria-labelledby="chart-title" id="workout-chart">
+  <app-section-heading
+    i18n-eyebrow
+    eyebrow="Workout chart"
+    i18n-title
+    title="Full body workout chart"
+    headingId="chart-title"
+  >
+    <p i18n>
+      One proven exercise for every major muscle group. Select a muscle group to highlight it on the
+      anatomy chart.
     </p>
+  </app-section-heading>
+  <app-workout-chart-table
+    [chart]="chart"
+    [selected]="selectedId()"
+    (muscleSelect)="select($event, false)"
+  />
+  <div class="cluster chart-actions">
+    <a
+      class="btn btn--primary"
+      [routerLink]="'/workout-planner' | localePath"
+      [queryParams]="{ template: 'full-body-chart' }"
+      i18n
+    >
+      Use this chart in the workout planner
+    </a>
+    <a class="btn" [routerLink]="'/programs' | localePath" i18n>See full programs</a>
   </div>
+  <p class="disclaimer chart-note" i18n>
+    These are example ranges, not rules for everyone. Adjust sets, reps, weight and rest to your
+    goal, experience, recovery and body. Coaching clients get a chart I write for them.
+  </p>
 </section>
 
-<section class="section" aria-labelledby="splits-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow" i18n>Workout splits</p>
-      <h2 id="splits-title" i18n>Choose how to organise your training week</h2>
-      <p i18n>
-        Each split has a weekly schedule, exercises, sets and reps, rest times, a warm-up, rules for
-        progress and rest days. Open a split to see the full plan.
-      </p>
-    </div>
-    @defer (hydrate on viewport) {
-      <app-split-programs />
-    }
-  </div>
+<section app-section aria-labelledby="splits-title">
+  <app-section-heading
+    i18n-eyebrow
+    eyebrow="Workout splits"
+    i18n-title
+    title="Choose how to organise your training week"
+    headingId="splits-title"
+  >
+    <p i18n>
+      Each split has a weekly schedule, exercises, sets and reps, rest times, a warm-up, rules for
+      progress and rest days. Open a split to see the full plan.
+    </p>
+  </app-section-heading>
+  @defer (hydrate on viewport) {
+    <app-split-programs />
+  }
 </section>
 
-<section class="section section--alt" aria-labelledby="overview-title">
-  <div class="container split">
+<section app-section alt aria-labelledby="overview-title">
+  <div class="split">
     <figure class="overview">
       <img
         ngSrc="images/anatomy/muscle-groups-overview.webp"

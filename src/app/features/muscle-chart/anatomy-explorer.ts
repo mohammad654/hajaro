@@ -59,7 +59,7 @@ import { Icon } from '../../shared/ui/icon/icon';
         <app-anatomy-figure
           class="explorer__figure"
           [view]="view()"
-          [primary]="selected() ? [selected()!] : []"
+          [primary]="highlighted()"
           [interactive]="true"
           (muscleSelect)="muscleSelect.emit($event)"
           (muscleHover)="hovered.set($event)"
@@ -123,7 +123,7 @@ import { Icon } from '../../shared/ui/icon/icon';
       gap: var(--sp-2);
     }
     .explorer__figure {
-      max-width: 360px;
+      max-width: 22.5rem;
       margin-inline: auto;
     }
     .explorer__label {
@@ -162,11 +162,6 @@ import { Icon } from '../../shared/ui/icon/icon';
       flex-wrap: wrap;
       gap: var(--sp-2);
     }
-    .chip--sm {
-      min-height: 34px;
-      padding: 0 var(--sp-3);
-      font-size: var(--fs-xs);
-    }
     .deep-tag {
       font-size: var(--fs-2xs);
       opacity: 0.75;
@@ -183,6 +178,10 @@ export class AnatomyExplorer {
   readonly muscleSelect = output<MuscleId>();
 
   protected readonly hovered = signal<MuscleId | null>(null);
+  protected readonly highlighted = computed<readonly MuscleId[]>(() => {
+    const id = this.selected();
+    return id ? [id] : [];
+  });
   protected readonly labelMuscle = computed(() =>
     this.muscles.get(this.hovered() ?? this.selected()),
   );

@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 .panel {
   display: grid;
   gap: var(--sp-6);
@@ -26,7 +28,7 @@
 
 .panel__stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: var(--sp-3);
   margin: 0;
 
@@ -40,7 +42,7 @@
   .stat__value {
     font-size: var(--fs-lg);
     margin: 0;
-    line-height: 1.2;
+    line-height: var(--lh-snug);
   }
 }
 
@@ -50,41 +52,21 @@
   margin-bottom: var(--sp-3);
 }
 
-.check-list {
+.check-list,
+.mistake-list {
   font-size: var(--fs-sm);
-}
-
-.mistakes ul {
-  margin: 0;
-  padding-left: 1.2em;
-  font-size: var(--fs-sm);
-
-  li {
-    margin-bottom: var(--sp-2);
-  }
-
-  li::marker {
-    color: var(--c-danger);
-  }
-}
-
-.tags {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
 }
 
 .secondary {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  @include list-reset;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
+  gap: 0 var(--sp-5);
   font-size: var(--fs-sm);
+
+  a {
+    @include touch-link;
+  }
 }
 
 .panel__foot {

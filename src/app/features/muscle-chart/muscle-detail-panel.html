@@ -41,9 +41,9 @@
         }
       </ul>
     </section>
-    <section i18n-aria-label aria-label="Common mistakes" class="mistakes">
+    <section i18n-aria-label aria-label="Common mistakes">
       <h3 i18n>Common mistakes</h3>
-      <ul>
+      <ul class="mistake-list">
         @for (m of muscle().commonMistakes; track m) {
           <li>{{ m }}</li>
         }
@@ -52,7 +52,7 @@
     <section i18n-aria-label aria-label="Equipment requirements">
       <h3 i18n>Equipment</h3>
       @if (equipment().length) {
-        <ul class="tags">
+        <ul class="tag-list">
           @for (e of equipment(); track e) {
             <li class="badge">{{ e }}</li>
           }

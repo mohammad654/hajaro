@@ -1,5 +1,6 @@
 @use 'mixins' as *;
 
+// Explorer beside the detail panel on desktop; stacked below it on smaller screens.
 .chart-layout {
   display: grid;
   gap: var(--sp-7);
@@ -29,7 +30,7 @@
   gap: var(--sp-6);
 
   @include up($bp-md) {
-    grid-template-columns: minmax(0, 1fr) clamp(170px, 28%, 240px);
+    grid-template-columns: minmax(0, 1fr) clamp(10.5rem, 28%, 15rem);
     align-items: start;
   }
 
@@ -44,19 +45,15 @@
 }
 
 .intro__photo {
-  max-width: 240px;
+  max-width: 15rem;
 }
 
 .chart-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3);
   margin-top: var(--sp-5);
 }
 
 .chart-note {
   margin-top: var(--sp-5);
-  max-width: 80ch;
 }
 
 .overview {
