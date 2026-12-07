@@ -13,7 +13,7 @@ import { finalize } from 'rxjs';
 import { EntityStore } from '../../../core/data-access/entity-store';
 import { Entity } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
-import { NotFoundContent } from '../../not-found/not-found-content';
+import { NotFoundContent } from '../../../shared/ui/not-found-content';
 import { SchemaFields } from '../forms/schema-fields';
 import { buildSchemaGroup, readSchemaGroup } from '../forms/schema-form';
 import { findResource } from '../resources/resource.registry';

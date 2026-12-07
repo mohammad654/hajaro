@@ -16,7 +16,7 @@ import {
 } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { slugify } from '../../../shared/forms/validation-messages';
-import { NotFoundContent } from '../../not-found/not-found-content';
+import { NotFoundContent } from '../../../shared/ui/not-found-content';
 import {
   DayGroup,
   ScheduleEditor,

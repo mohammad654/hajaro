@@ -20,7 +20,7 @@ import { PageHero } from '../../shared/ui/page-hero';
 import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
 import { VideoEmbed } from '../../shared/ui/video-embed';
-import { NotFoundContent } from '../not-found/not-found-content';
+import { NotFoundContent } from '../../shared/ui/not-found-content';
 import { canonicalSlug } from '../../core/i18n/current-locale';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 

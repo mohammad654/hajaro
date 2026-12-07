@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { SeoService } from '../../core/seo/seo.service';
-import { NotFoundContent } from './not-found-content';
+import { NotFoundContent } from '../../shared/ui/not-found-content';
 
 @Component({
   selector: 'app-not-found-page',

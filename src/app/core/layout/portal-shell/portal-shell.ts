@@ -9,11 +9,11 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
-import { AuthService } from '../../core/auth/auth.service';
-import { SITE_CONFIG } from '../../core/config/site.config';
-import { Icon } from '../../shared/ui/icon/icon';
-import { SkipLink } from '../../shared/ui/skip-link';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { AuthService } from '../../auth/auth.service';
+import { SITE_CONFIG } from '../../config/site.config';
+import { Icon } from '../../../shared/ui/icon/icon';
+import { SkipLink } from '../../../shared/ui/skip-link';
+import { LocalePathPipe } from '../../i18n/current-locale';
 
 export interface PortalNavItem {
   readonly label: string;

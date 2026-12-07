@@ -14,16 +14,16 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
-import { mediaUp } from '../../core/config/breakpoints';
-import { PRIMARY_NAV } from '../../core/config/navigation.config';
-import { SITE_CONFIG } from '../../core/config/site.config';
-import { AuthService } from '../../core/auth/auth.service';
-import { ClientReady } from '../../core/services/client-ready';
-import { Icon } from '../../shared/ui/icon/icon';
-import { LanguageSwitcher } from '../../shared/ui/language-switcher';
-import { Logo } from '../../shared/ui/logo';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
-import { SITE_LOCALES } from '../../core/i18n/locales';
+import { mediaUp } from '../../config/breakpoints';
+import { PRIMARY_NAV } from '../../config/navigation.config';
+import { SITE_CONFIG } from '../../config/site.config';
+import { AuthService } from '../../auth/auth.service';
+import { ClientReady } from '../../services/client-ready';
+import { Icon } from '../../../shared/ui/icon/icon';
+import { LanguageSwitcher } from '../../../shared/ui/language-switcher';
+import { Logo } from '../../../shared/ui/logo';
+import { LocalePathPipe } from '../../i18n/current-locale';
+import { SITE_LOCALES } from '../../i18n/locales';
 
 @Component({
   selector: 'app-site-header',

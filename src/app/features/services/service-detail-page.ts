@@ -12,7 +12,7 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
 import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
-import { NotFoundContent } from '../not-found/not-found-content';
+import { NotFoundContent } from '../../shared/ui/not-found-content';
 import { BILLING_PERIOD_LABELS, SERVICE_DELIVERY_LABELS } from '../../core/models';
 import { canonicalSlug } from '../../core/i18n/current-locale';
 import { LocalePathPipe } from '../../core/i18n/current-locale';

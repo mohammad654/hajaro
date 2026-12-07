@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ExerciseStore } from '../../core/data-access/exercise.store';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 import { WorkoutDay } from '../../core/models';
-import { RestPipe } from '../../shared/pipes/format.pipes';
+import { RestPipe } from '../pipes/format.pipes';
 
 /** Read-only table of a workout day's exercises (sets, reps, rest, notes). */
 @Component({

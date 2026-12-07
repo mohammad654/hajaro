@@ -12,7 +12,7 @@ import { Entity } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Paginator } from '../../../shared/ui/paginator';
-import { NotFoundContent } from '../../not-found/not-found-content';
+import { NotFoundContent } from '../../../shared/ui/not-found-content';
 import { createListState } from '../list-state';
 import { findResource } from '../resources/resource.registry';
 

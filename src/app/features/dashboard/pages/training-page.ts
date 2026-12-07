@@ -17,7 +17,7 @@ import {
   exercisesFromDay,
   startSession,
 } from '../../planner/planner.utils';
-import { WorkoutDayTable } from '../../programs/workout-day-table';
+import { WorkoutDayTable } from '../../../shared/ui/workout-day-table';
 import { ClientPortal } from '../client-portal.service';
 
 /** The client's assigned weekly schedule with per-day exercise prescriptions. */

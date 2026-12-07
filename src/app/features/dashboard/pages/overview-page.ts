@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Icon } from '../../../shared/ui/icon/icon';
-import { WorkoutDayTable } from '../../programs/workout-day-table';
+import { WorkoutDayTable } from '../../../shared/ui/workout-day-table';
 import { ClientPortal } from '../client-portal.service';
 
 @Component({

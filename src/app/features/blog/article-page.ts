@@ -13,7 +13,7 @@ import { CtaSection } from '../../shared/ui/cta-section';
 import { MediaFrame } from '../../shared/ui/media-frame';
 import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
-import { NotFoundContent } from '../not-found/not-found-content';
+import { NotFoundContent } from '../../shared/ui/not-found-content';
 import { ShareLinks } from './share-links';
 import { LocalePathPipe, canonicalSlug } from '../../core/i18n/current-locale';
 

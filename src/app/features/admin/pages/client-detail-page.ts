@@ -24,7 +24,7 @@ import {
 import { ClientProfile, ClientStatus } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { TrendChart } from '../../../shared/ui/trend-chart';
-import { NotFoundContent } from '../../not-found/not-found-content';
+import { NotFoundContent } from '../../../shared/ui/not-found-content';
 import { SessionHistory } from '../../planner/session-history';
 import {
   DayGroup,

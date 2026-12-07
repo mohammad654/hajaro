@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SeoService } from '../../core/seo/seo.service';
-import { PortalNavItem, PortalShell } from '../../layout/portal-shell/portal-shell';
+import { PortalNavItem, PortalShell } from '../../core/layout/portal-shell/portal-shell';
 import { ADMIN_RESOURCES } from './resources/resource.registry';
 
 @Component({

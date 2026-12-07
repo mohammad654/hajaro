@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { guestOnlyGuard, roleGuard } from './core/auth/auth.guards';
-import { PublicLayout } from './layout/public-layout';
+import { PublicLayout } from './core/layout/public-layout';
 import { lp } from './core/i18n/current-locale';
 
 /**

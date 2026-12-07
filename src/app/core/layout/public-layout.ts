@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ScrollTopButton } from '../shared/ui/scroll-top-button';
-import { WhatsappButton } from '../shared/ui/whatsapp-button';
+import { ScrollTopButton } from '../../shared/ui/scroll-top-button';
+import { WhatsappButton } from '../../shared/ui/whatsapp-button';
 import { SiteFooter } from './site-footer/site-footer';
 import { SiteHeader } from './site-header/site-header';
 

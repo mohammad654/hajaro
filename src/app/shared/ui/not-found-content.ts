@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
-import { Section } from '../../shared/ui/section';
+import { Section } from './section';
 
 @Component({
   selector: 'app-not-found-content',
