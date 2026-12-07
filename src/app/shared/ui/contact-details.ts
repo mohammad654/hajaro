@@ -35,6 +35,9 @@ import { whatsappHref } from './whatsapp-button';
   styles: `
     @use 'mixins' as *;
 
+    :host {
+      display: block;
+    }
     .contact {
       @include list-reset;
       display: grid;

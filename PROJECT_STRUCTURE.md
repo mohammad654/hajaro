@@ -62,6 +62,7 @@ src
 │   │   ├── data
 │   │   ├── data-access
 │   │   ├── i18n
+│   │   ├── layout (public layout, header, footer, portal shell)
 │   │   ├── models
 │   │   ├── seo
 │   │   └── services
@@ -83,10 +84,6 @@ src
 │   │   ├── programs
 │   │   ├── services
 │   │   └── transformations
-│   ├── layout
-│   │   ├── portal-shell
-│   │   ├── site-footer
-│   │   └── site-header
 │   └── shared
 │       ├── anatomy
 │       ├── cards
@@ -97,7 +94,7 @@ src
 ├── locale
 ├── server
 └── styles
-images/   source photos, published at images/home/ (unused files excluded in angular.json)
+images/   site photos (WebP, sized to their use), published at images/home/
 public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 ```
 
@@ -105,14 +102,15 @@ public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 | What | Path |
 |---|---|
 | Routes | `src/app/app.routes.ts` |
-| Global styles and tokens | `src/styles/` (`_tokens`, `_mixins` with breakpoints, `_components`, `_layout`, `_typography`) |
+| Global styles and tokens | `src/styles/` (`_tokens` with every token and the breakpoints, `_mixins`, `_components`, `_layout`, `_typography`) |
 | EN translations | source text in templates (`i18n`) and `$localize`; extracted to `src/locale/messages.xlf` |
 | NL translations (do not touch in Phase 1) | `src/locale/messages.nl.xlf` |
-| Header / nav | `src/app/layout/site-header/`, links in `src/app/core/config/navigation.config.ts` |
-| Footer | `src/app/layout/site-footer/` |
+| Header / nav | `src/app/core/layout/site-header/`, links in `src/app/core/config/navigation.config.ts` |
+| Footer | `src/app/core/layout/site-footer/` |
 | Home page | `src/app/features/home/` (`sections/`, `home.content.ts`) |
 | Other pages | see the Pages table |
-| Shared components | `src/app/shared/` (`ui/`, `cards/`, `forms/`, `anatomy/`, `pipes/`) |
+| Shared components | `src/app/shared/` (`ui/` incl. Section, SectionHeading, PageHero, Backdrop, ContactDetails; `cards/`; `forms/` incl. SelectFilters; `anatomy/`; `pipes/`) |
+| Page content data | `src/app/core/data/` (incl. `photos.data.ts`, `coaching-steps.data.ts`) and per-feature `*.content.ts` |
 | Images and assets | `images/` (published at `images/home/`), `public/`; stock credits in `IMAGE_CREDITS.md` |
 
 ### Pages
@@ -141,56 +139,43 @@ public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 
 ### Image tracker
 
-Files are in `images/`, published at `images/home/`. Each file is used once.
+Files are in `images/`, published at `images/home/`; display photos are listed in `src/app/core/data/photos.data.ts`.
 
 | Page | Spot | File | Status |
 |---|---|---|---|
-| Home | Hero carousel | `hireink-fitness-3679464_1920.jpg`, `johan_benitez99co-ai-generated-9372728_1920.png`, `zuzyusa-dumbbell-3167417_1920.jpg` | taken |
-| Home | Service cards | `useche360-ai-generated-8757611_1920.jpg`, `andrey_braynsk-man-5886567_1920.jpg`, `jandersnunes-slimming-8748460_1920.png`, `images (2).jpeg` (Online Coaching, 678 px wide) | taken |
-| Home | Trainer teaser | `luissantos2020-fitness-5991125_1920.jpg` | taken (demo) |
-| Home | Process background | `louisbauer-sports-1882719_1920.jpg` | taken |
-| Home | Muscles preview | `iamfosna-man-7847247_1920.jpg`, `gomateyfitness-woman-9400023_1920.png`, `bdmh-man-9330135_1920.jpg` | taken |
-| Programs | Top (background) | `arttower-man-4982014_1920.jpg` | placed |
-| Exercises | Top (background) | `iamfosna-man-7847247_1920.jpg` (reused from the homepage muscles strip; darkened wide background here, square crop there) | placed (reuse) |
+| Home | Hero carousel | `hireink-fitness-3679464.webp`, `johan_benitez99co-ai-generated-9372728.webp`, `zuzyusa-dumbbell-3167417.webp` | taken |
+| Home | Service cards | `useche360-ai-generated-8757611.webp`, `andrey_braynsk-man-5886567.webp`, `jandersnunes-slimming-8748460.webp`, `sit-ups-gym-floor.webp` (Online Coaching, 678 px wide) | taken |
+| Home | Trainer teaser | `luissantos2020-fitness-5991125.webp` | taken (demo) |
+| Home | Process background | `louisbauer-sports-1882719.webp` | taken |
+| Home | Muscles preview | `iamfosna-man-7847247.webp`, `gomateyfitness-woman-9400023.webp`, `bdmh-man-9330135.webp` | taken |
+| Programs | Top (background) | `arttower-man-4982014.webp` | placed |
+| Exercises | Top (background) | `iamfosna-man-7847247.webp` (reused from the homepage muscles strip; darkened wide background here, square crop there) | placed (reuse) |
 | Blog | Top (background) | `dumbbells-apples-clipboard-flat-lay.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
-| Blog + article | Progressive overload | `u_pcjeppoe5t-bodybuilder-8017875_1920.jpg` (top crop) | placed |
-| Blog + article | Squat technique | `layers-sketch-4801606_1920.jpg` | placed |
+| Blog + article | Progressive overload | `u_pcjeppoe5t-bodybuilder-8017875.webp` (top crop) | placed |
+| Blog + article | Squat technique | `layers-sketch-4801606.webp` | placed |
 | Blog + article | Fat loss | `front-view-young-female-sport-outfit-measuring-her-sizes-waist_140725-85472.avif` (top crop) | placed, low resolution |
-| Blog + article | Training consistency | `hansuan_fabregas-ai-generated-8706772_1920.jpg` | placed |
+| Blog + article | Training consistency | `hansuan_fabregas-ai-generated-8706772.webp` | placed |
 | Blog + article | Sleep and recovery | `man-sleeping-dark-bedroom.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | Blog + article | Creatine | `supplement-powder-scoop.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | Blog + article | Protein | `chicken-salad-soft-boiled-eggs.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | About | Top (background) | `empty-gym-rig-rings.webp` (Pexels, see `IMAGE_CREDITS.md`), empty gym, no people | stock |
-| About | Trainer photo | `luissantos2020-fitness-5991125_1920.jpg` (reused from the homepage teaser, crop shifted left) | taken (demo) |
+| About | Trainer photo | `luissantos2020-fitness-5991125.webp` (reused from the homepage teaser, crop shifted left) | taken (demo) |
 | Transformations | Top (background) | `barbell-dark-gym-floor.webp` (Pexels, see `IMAGE_CREDITS.md`), equipment only, no people | stock |
 | Transformations | Before and after | none, real client photos only | placeholder, see Deferred list |
-| Services | Top (background) | `louisbauer-sports-1882719_1920.jpg` (reused from the homepage process background) | placed (reuse) |
+| Services | Top (background) | `louisbauer-sports-1882719.webp` (reused from the homepage process background) | placed (reuse) |
 | Nutrition | Top (background) | `meal-prep-chicken-rice-broccoli.webp` (Pexels, see `IMAGE_CREDITS.md`), darkened | stock |
-| Exercise detail | Dumbbell Curl sidebar | `images.jpeg` | placed, small size only (662 px wide) |
+| Exercise detail | Dumbbell Curl sidebar | `dumbbell-curl.webp` | placed, small size only (662 px wide) |
 | Exercise detail | Other exercises | none | missing, see Deferred list |
-| Muscle chart | Intro card | `images (1).jpeg` | placed, small size only (678 px wide) |
+| Muscle chart | Intro card | `torso-black-and-white.webp` | placed, small size only (678 px wide) |
 | Muscle chart | Overview | existing `images/anatomy/muscle-groups-overview.webp` | path fixed for sub-path hosting |
-| Login | Beside the form, desktop only | `marijakes-athlete-8806355_1920.jpg` | placed |
-| Workout planner | Top (background) | `markusspiske-fitness-594143_1920.jpg` (darkened) | placed |
+| Login | Beside the form, desktop only | `marijakes-athlete-8806355.webp` | placed |
+| Workout planner | Top (background) | `markusspiske-fitness-594143.webp` (darkened) | placed |
 | Calculators | Top (background) | `kitchen-scale-weighing-bowl.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | Pricing | Top (background) | `barbell-plate-rubber-floor.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | All pages with a closing CTA | CTA panel (background) | `dumbbells-overhead-dark-floor.webp` (Pexels, see `IMAGE_CREDITS.md`), darkened, equipment only | stock |
 | Service detail, program detail, contact, legal, 404 | none | none | no image needed |
 
-Viewed, not placed:
-- `u_40rcbxqe6b-fitness-8783745_1920.png`: abs anatomy drawing with uneven transparent edges.
-- `jensenartofficial-heart-7834314_1920.jpg`: heart and barbell logo, not a photo.
-- `b0red-barbell-3573104_1920.png`, `davector-fitness-10306707_1920.png`, `mcvec-sports-1975689_1920.png`: black silhouettes, vanish on the dark theme.
-- `mohamed_hassan-body-builder-7320519_1920.png`: brick-pattern flexing logo.
-- `images (3).jpeg`, `images (4).jpeg`: chalk and barbell, waist measure; too small.
-
-- `Pasted image (8).png`, `(9)`, `(10)`: full-body workout infographics, not photos.
-- `Pasted image (4).png`, `(16)`, `(24)`: workout infographics with other accounts' watermarks.
-- `Pasted image (14).png`, `(22)`, `(26)`: muscle-group and machine-exercise infographics; no food photo for Nutrition.
-
-- `Pasted image.png`, `(2)`, `(3)`, `(5)`, `(11)`–`(13)`, `(15)`, `(17)`–`(19)`, `(21)`, `(23)`, `(25)`, `(27)`–`(32)`, both `-removebg-preview` files, `Complete muscle group anatomy diagram.png`: workout plans, muscle-group charts and exercise sheets, several with other accounts' watermarks; all under 750 px except the anatomy diagram, which repeats the existing muscle chart overview.
-
-Skipped by name and size: `jensenartofficial-heart-7834275_1920.jpg`, `jensenartofficial-heart-7834298_1920.jpg`, `clker-free-vector-images-strong-310874_1920.png`, `mohamed_hassan-silhouette-3378966_1920.png`, `handsome-strong-athletic-men-…-photo.jpg` (625×350).
+Unused source files (infographics, silhouettes, logos, PDFs, watermarked images) were deleted on 2026-12-07; they remain in git history.
 
 ---
 
@@ -239,23 +224,22 @@ Everything else lives on its own page.
 
 Things noticed during Phase 1 that belong to a later phase. Do not do them now.
 
-- Missing image: homepage trainer teaser shows a stock demo photo (`luissantos2020-fitness-5991125_1920.jpg`); replace it with a well-lit portrait or half-body photo of the real trainer (4:5) before launch.
-- Review before launch: the homepage Online Coaching card uses a stand-in sit-up photo (`images (2).jpeg`, 678 px wide, licence unknown); a client checking in on a phone or laptop (4:3) would fit better.
-- Review before launch: the Personal Bodybuilding Coaching card uses an AI-generated photo (`useche360-ai-generated-8757611_1920.jpg`).
-- Review before launch: the muscles preview photo `gomateyfitness-woman-9400023_1920.png` looks AI-generated.
-- Review before launch: hero slide 2 uses an AI-generated photo (`johan_benitez99co-ai-generated-9372728_1920.png`).
+- Missing image: homepage trainer teaser shows a stock demo photo (`luissantos2020-fitness-5991125.webp`); replace it with a well-lit portrait or half-body photo of the real trainer (4:5) before launch.
+- Review before launch: the homepage Online Coaching card uses a stand-in sit-up photo (`sit-ups-gym-floor.webp`, 678 px wide, licence unknown); a client checking in on a phone or laptop (4:3) would fit better.
+- Review before launch: the Personal Bodybuilding Coaching card uses an AI-generated photo (`useche360-ai-generated-8757611.webp`).
+- Review before launch: the muscles preview photo `gomateyfitness-woman-9400023.webp` looks AI-generated.
+- Review before launch: hero slide 2 uses an AI-generated photo (`johan_benitez99co-ai-generated-9372728.webp`).
 - Phase 3: run `npm run i18n` and add Dutch targets for the new homepage image alt texts and hero carousel text.
-- Phase 5: homepage photos are served at original size (the fat-loss PNG is 2.4 MB, hero slide 2 is 2 MB); add resized WebP/AVIF versions.
 - Re-enable Dutch: add 'nl' to the language config, restore the switcher, sync NL file.
 - Missing image: About, trainer photo shows the same stock demo photo as the homepage teaser; set `trainerPhotoUrl` to a real portrait of the trainer (4:5) before launch.
 - Missing image: Services, top area shows a reused dumbbell photo; the coach working with a client (3:2) would fit better.
 - Missing image: Transformations, cards need real client before and after photos, published with consent (3:4).
 - Missing image: exercise detail pages need a demonstration photo per exercise (3:2); only Dumbbell Curl has one.
-- Review before launch: blog photos `hansuan_fabregas-ai-generated-8706772_1920.jpg` (AI-generated) and `u_pcjeppoe5t-bodybuilder-8017875_1920.jpg` (looks AI-generated).
+- Review before launch: blog photos `hansuan_fabregas-ai-generated-8706772.webp` (AI-generated) and `u_pcjeppoe5t-bodybuilder-8017875.webp` (looks AI-generated).
 - Review before launch: confirm the licence of the fat-loss photo (`front-view-…_140725-85472.avif`, stock-site name) and replace it with a larger version; it is 626 px wide.
 - Phase 3: run `npm run i18n` and add Dutch targets for the new page hero and blog image alt texts.
 - Phase 4: blog display photos live in `article-card.ts`, not in `featuredImageUrl`, because `SeoService.absoluteUrl` breaks base-relative paths; fix that, then use them in article schema and social images.
-- Review before launch: confirm the licence of `images.jpeg` and `images (1).jpeg` (no source in the file name) and replace them with larger versions.
+- Review before launch: confirm the licence of `dumbbell-curl.webp` and `torso-black-and-white.webp` (no source in the file name) and replace them with larger versions.
 - Phase 3: run `npm run i18n` and add Dutch targets for the new exercise, muscle chart and login image alt texts.
 - Phase 3: run `npm run i18n` and add Dutch targets for the senior-pass strings: muscles preview sentence, About reason icons (no text), protein photo alt text, field error default label "This field".
 - Phase 3: check that the desktop nav still fits at 1024 px with the longer Dutch labels (link padding is tighter below 1440 px).
@@ -334,6 +318,11 @@ Format: `YYYY-MM-DD | task | files`
 - 2026-11-19 | Floating back-to-top button: appears after 300 px of scrolling, stacked above the WhatsApp button, hidden while the mobile menu is open; removed the button from the footer; more footer bottom space on phones | `src/app/shared/ui/scroll-top-button.ts` (new), `src/app/layout/public-layout.ts`, `src/app/layout/site-footer/site-footer.{html,ts,scss}`, `PROJECT_STRUCTURE.md`
 - 2026-11-19 | Logo: Hajaro wordmark (HAJAR plus a 21-ray gold sun for the final O) as an inline `Logo` component, rebuilt from `hajaro_wordmark_gold_sun_replacing_circle.svg` with site font and accent tokens; replaces the H tile and text in the header and the text logo in the footer | `src/app/shared/ui/logo.ts` (new), `src/app/layout/site-header/site-header.{html,ts,scss}`, `src/app/layout/site-footer/site-footer.{html,ts,scss}`, `PROJECT_STRUCTURE.md`
 - 2026-11-19 | Logo: the sun centre is now a white ring forming the letter O, as in `hajaro.svg` | `src/app/shared/ui/logo.ts`, `PROJECT_STRUCTURE.md`
+
+- 2026-12-07 | Branch `refine/english-layout-clean`, design system: one tokens file (weights, line heights, borders, z-layers, measures, breakpoints as `--bp-*`) emitted once; shared Section, SectionHeading, Backdrop, ContactDetails, SelectFilters; global content stack, chip row, results bar, empty state, price and list styles; 44 px touch targets and hover/active states | `src/styles/*`, `src/app/shared/{ui,forms}/*`, `src/app/core/config/breakpoints.ts` (new), `CLAUDE.md`, `PROJECT_STRUCTURE.md`
+- 2026-12-07 | Layout, every page: shared sections; lone cards centred; pricing 1 → 2 → 4 columns without repeated package details; service detail drops its third CTA; About drops the repeated pricing link; results empty state drops its duplicate button; article title on the type scale; tap sizes in the muscle chart, planner and calculator | `src/app/features/*`, `src/styles/_layout.scss`
+- 2026-12-07 | Code: content in typed data files (`core/data/photos.data.ts`, `coaching-steps.data.ts`, feature `*.content.ts`); no `$any()` or helper calls in public templates; analytics behind the `Analytics` token; `layout/` moved to `core/layout`; NotFoundContent and WorkoutDayTable moved to `shared/ui`; takeUntilDestroyed on public-page requests | `src/app/**`
+- 2026-12-07 | Cleanup and performance: 47 unused images deleted and the angular.json ignore list removed; 20 photos converted to sized WebP (11 MB → 1.3 MB); more sections hydrate on viewport; transform-only progress bar, skeleton and anatomy pulse | `images/`, `angular.json`, `IMAGE_CREDITS.md`, `src/app/**`
 
 ---
 

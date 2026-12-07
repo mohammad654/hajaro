@@ -84,9 +84,14 @@ are still required now.
 - **Errors**: `GlobalErrorHandler` logs everything (`[Hajaro] Unhandled error`) but only toasts actionable
   errors — browser noise (ResizeObserver loop, cross-origin `Script error.`, `AbortError`, extension errors) is
   filtered. `ToastService` dedupes identical messages.
-- Styles: design tokens and global system in `src/styles/` (CSS custom properties such as `--c-*`, `--sp-*`);
-  components use those tokens. Breakpoints are 360, 768, 1024 and 1440px (`$bp-sm`…`$bp-xl` in `_mixins.scss`); the desktop nav switches at 1024px (`$bp-lg`, mirrored in `site-header.ts` and `muscle-chart-page.ts`).
-- **Homepage images**: the root `images/` folder is published at `images/home/` through `angular.json` assets.
+- Styles: every design token lives in `src/styles/_tokens.scss` (CSS custom properties such as `--c-*`,
+  `--sp-*`, `--fs-*`, `--fw-*`, `--z-*`, emitted once from `styles.scss`); components use only tokens.
+  Breakpoints are 360, 768, 1024 and 1440px (`$bp-sm`…`$bp-xl`, forwarded by `_mixins.scss`, published as
+  `--bp-*`); scripts read them with `mediaUp()` (`core/config/breakpoints.ts`). The desktop nav switches at
+  1024px. Shared UI patterns: `Section`, `SectionHeading`, `PageHero`, `Backdrop`, `CtaSection`, `FaqList`,
+  `ContactDetails`, `SelectFilters`; buttons and cards are the global `.btn` / `.card` classes.
+- **Images**: the root `images/` folder (WebP, sized to how they are shown) is published at `images/home/`
+  through `angular.json` assets; display photos are listed in `core/data/photos.data.ts`.
   The trainer teaser shows a temporary stock photo until `trainerPhotoUrl` is set; see the Deferred list.
 - **Hero carousel**: uses only Bootstrap's carousel script (`bootstrap/js/src/carousel.js`), loaded after render,
   with types in `src/bootstrap-carousel.d.ts`. Its CSS is handwritten in `home-hero.scss`, so no Bootstrap CSS
