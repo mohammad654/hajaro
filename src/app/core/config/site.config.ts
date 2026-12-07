@@ -45,5 +45,3 @@ export const SITE_CONFIG = {
   ],
   defaultOgImage: '/images/og/og-default.png',
 } as const;
-
-export type SiteConfig = typeof SITE_CONFIG;

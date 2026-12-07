@@ -462,12 +462,6 @@
   font-size: var(--fs-sm);
   color: var(--c-text-muted);
 
-  &--success {
-    border-color: var(--c-success-line);
-    background: var(--c-success-soft);
-    color: var(--c-text);
-  }
-
   &--danger {
     border-color: var(--c-danger-line);
     background: var(--c-danger-soft);
