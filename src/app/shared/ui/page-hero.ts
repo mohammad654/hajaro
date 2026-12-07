@@ -1,50 +1,33 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Backdrop } from './backdrop';
 import { Breadcrumbs, Crumb } from './breadcrumbs';
-import { MediaFrame } from './media-frame';
 
 /**
  * Standard header for inner pages: breadcrumbs, eyebrow, the page's single H1 and a lead paragraph,
- * with an optional photo beside the text (or behind it, with `imageBackground`), or a placeholder.
- * Projected content (buttons, facts, tags) sits below the lead.
+ * optionally over a darkened photo (`imageSrc`). Projected content (buttons, facts, tags) sits
+ * below the lead.
  */
 @Component({
   selector: 'app-page-hero',
-  imports: [Backdrop, Breadcrumbs, MediaFrame],
+  imports: [Backdrop, Breadcrumbs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header
-      class="page-hero"
-      [class.page-hero--media]="mode() === 'beside'"
-      [class.page-hero--bg]="mode() === 'behind'"
-    >
-      @if (mode() === 'behind') {
-        <app-backdrop [src]="imageSrc()" [position]="imagePosition()" priority />
+    <header class="page-hero" [class.page-hero--photo]="!!imageSrc()">
+      @if (imageSrc(); as src) {
+        <app-backdrop [src]="src" [position]="imagePosition()" priority />
       }
-      <div class="container page-hero__inner">
-        <div class="page-hero__text reveal">
-          @if (breadcrumbs().length) {
-            <app-breadcrumbs [items]="breadcrumbs()" />
-          }
-          @if (eyebrow()) {
-            <p class="eyebrow">{{ eyebrow() }}</p>
-          }
-          <h1>{{ title() }}</h1>
-          @if (lead()) {
-            <p class="lead">{{ lead() }}</p>
-          }
-          <div class="page-hero__extra"><ng-content /></div>
-        </div>
-        @if (mode() === 'beside') {
-          <app-media-frame
-            [src]="imageSrc()"
-            [alt]="imageAlt()"
-            ratio="3 / 2"
-            [position]="imagePosition()"
-            [priority]="true"
-            sizes="(min-width: 1024px) 45vw, 100vw"
-          />
+      <div class="container page-hero__inner reveal">
+        @if (breadcrumbs().length) {
+          <app-breadcrumbs [items]="breadcrumbs()" />
         }
+        @if (eyebrow()) {
+          <p class="eyebrow">{{ eyebrow() }}</p>
+        }
+        <h1>{{ title() }}</h1>
+        @if (lead()) {
+          <p class="lead">{{ lead() }}</p>
+        }
+        <div class="page-hero__extra"><ng-content /></div>
       </div>
     </header>
   `,
@@ -82,40 +65,22 @@ import { MediaFrame } from './media-frame';
       display: none;
     }
 
-    /* Photo behind the text. On phones and tablets the scrim is at least --c-scrim, so small
-       muted text (breadcrumbs, eyebrow) keeps AA contrast over any photo. */
-    .page-hero--bg {
+    /* Photo behind the text. On phones and tablets the backdrop's scrim is at least --c-scrim,
+       so small muted text (breadcrumbs, eyebrow) keeps AA contrast over any photo. */
+    .page-hero--photo {
       display: grid;
       align-items: center;
       min-height: clamp(22.5rem, 52vh, 33.75rem);
     }
-    .page-hero--bg .page-hero__inner {
+    .page-hero--photo .page-hero__inner {
       position: relative;
     }
-    .page-hero--bg .lead {
+    .page-hero--photo .lead {
       color: var(--c-text);
     }
 
-    /* Photo beside the text. */
-    .page-hero--media .page-hero__inner {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--sp-6);
-    }
-    app-media-frame {
-      max-width: 40rem;
-    }
-
+    /* Solid behind the text on the left, lighter towards the right. */
     @include up($bp-lg) {
-      .page-hero--media .page-hero__inner {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: var(--sp-7);
-        align-items: center;
-      }
-      app-media-frame {
-        max-width: none;
-      }
-      /* Solid behind the text on the left, lighter towards the right. */
       app-backdrop {
         --backdrop-scrim:
           linear-gradient(
@@ -134,17 +99,7 @@ export class PageHero {
   readonly eyebrow = input('');
   readonly lead = input('');
   readonly breadcrumbs = input<readonly Crumb[]>([]);
+  /** Optional photo, shown darkened behind the text. */
   readonly imageSrc = input('');
-  readonly imageAlt = input('');
   readonly imagePosition = input('center');
-  readonly imagePlaceholder = input(false, { transform: booleanAttribute });
-  /** Show the photo as a darkened background behind the text instead of beside it. */
-  readonly imageBackground = input(false, { transform: booleanAttribute });
-
-  /** Where the image goes: behind the text, beside it (photo or placeholder), or nowhere. */
-  protected readonly mode = computed<'behind' | 'beside' | 'none'>(() => {
-    if (this.imageBackground() && this.imageSrc()) return 'behind';
-    if (!this.imageBackground() && (this.imageSrc() || this.imagePlaceholder())) return 'beside';
-    return 'none';
-  });
 }

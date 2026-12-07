@@ -21,7 +21,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       lead="Estimate your BMI, daily calories, protein, macros and water. Fill in your details once and every calculator updates straight away."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/kitchen-scale-weighing-bowl.webp"
-      imageBackground
       imagePosition="center 55%"
     />
     <section app-section tight>

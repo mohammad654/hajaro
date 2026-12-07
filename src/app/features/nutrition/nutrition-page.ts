@@ -34,7 +34,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       lead="Clear information about eating to build muscle, lose fat and recover well. No extremes, no gimmicks."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/meal-prep-chicken-rice-broccoli.webp"
-      imageBackground
       imagePosition="center 60%"
     >
       <div class="cluster">

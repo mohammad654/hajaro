@@ -36,7 +36,6 @@ const PAGE_SIZE = 9;
       lead="Practical articles on strength training, building muscle and eating for performance, written by a coach who trains every day."
       [breadcrumbs]="crumbs()"
       imageSrc="images/home/dumbbells-apples-clipboard-flat-lay.webp"
-      imageBackground
       imagePosition="center 50%"
     />
 

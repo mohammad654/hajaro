@@ -47,7 +47,6 @@ type ComparisonKey = keyof Pick<
       lead="Prices are clear from the start. Pick a package, or ask me which one fits. Every package includes a plan written for you and access to the client dashboard."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/barbell-plate-rubber-floor.webp"
-      imageBackground
       imagePosition="center 45%"
     />
 

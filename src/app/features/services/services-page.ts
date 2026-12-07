@@ -36,7 +36,6 @@ import { SERVICE_FIT_GUIDE } from './services.content';
       lead="In-person training, online coaching, contest prep and food guidance. Pick what fits your goal, or ask me and we'll work it out together."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/louisbauer-sports-1882719_1920.jpg"
-      imageBackground
       imagePosition="center 60%"
     />
 
