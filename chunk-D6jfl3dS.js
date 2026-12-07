@@ -1,0 +1,1 @@
+import{t as v}from"./chunk-C-c8ghY0.js";import"./chunk-DYH8GInZ.js";export{v as SectionHeading};

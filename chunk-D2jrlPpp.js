@@ -1,0 +1,1 @@
+import{c as E,t as d}from"./main-VK72ZXAM.js";import{v as E$1}from"./chunk-DYH8GInZ.js";import{t as k}from"./chunk-DJVAsKa_.js";function s(n,p){let t=E$1(d).content().seo[n];E$1(E).update(k(k(k({},p),t?.title?{title:t.title}:{}),t?.description?{description:t.description}:{}))}export{s as t};

@@ -1,0 +1,1 @@
+import{Or as uH,v as E}from"./chunk-DYH8GInZ.js";function e(){let t=E(uH,{optional:!0});return()=>{t&&(t.status=404)}}export{e as t};

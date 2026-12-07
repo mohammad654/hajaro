@@ -1,0 +1,1 @@
+function t(n){return Object.keys(n).map(r=>({value:r,label:n[r]}))}export{t};
