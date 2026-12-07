@@ -14,8 +14,7 @@ import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
 import { NotFoundContent } from '../../shared/ui/not-found-content';
 import { BILLING_PERIOD_LABELS, SERVICE_DELIVERY_LABELS } from '../../core/models';
-import { canonicalSlug } from '../../core/i18n/current-locale';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { LocalePathPipe, canonicalSlug } from '../../core/i18n/current-locale';
 
 @Component({
   selector: 'app-service-detail-page',

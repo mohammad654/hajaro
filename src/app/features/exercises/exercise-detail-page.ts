@@ -21,8 +21,7 @@ import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
 import { VideoEmbed } from '../../shared/ui/video-embed';
 import { NotFoundContent } from '../../shared/ui/not-found-content';
-import { canonicalSlug } from '../../core/i18n/current-locale';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { LocalePathPipe, canonicalSlug } from '../../core/i18n/current-locale';
 
 const RELATED_LIMIT = 3;
 

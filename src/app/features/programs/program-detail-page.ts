@@ -30,8 +30,7 @@ import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
 import { NotFoundContent } from '../../shared/ui/not-found-content';
 import { WorkoutDayTable } from '../../shared/ui/workout-day-table';
-import { canonicalSlug } from '../../core/i18n/current-locale';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { LocalePathPipe, canonicalSlug } from '../../core/i18n/current-locale';
 
 @Component({
   selector: 'app-program-detail-page',

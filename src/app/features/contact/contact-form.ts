@@ -15,7 +15,7 @@ import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ApiError } from '../../core/api/api-error';
 import { ContactGateway, ContactRequest } from '../../core/contact/contact-gateway';
-import { CURRENT_LOCALE } from '../../core/i18n/current-locale';
+import { CURRENT_LOCALE, LocalePathPipe } from '../../core/i18n/current-locale';
 import { SITE_CONFIG } from '../../core/config/site.config';
 import { PackageStore } from '../../core/data-access/package.store';
 import { ProgramStore } from '../../core/data-access/program.store';
@@ -30,7 +30,6 @@ import { FieldError } from '../../shared/forms/field-error';
 import { toOptions } from '../../shared/forms/options';
 import { phoneValidator } from '../../shared/forms/validation-messages';
 import { Icon } from '../../shared/ui/icon/icon';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
 import { GOAL_OPTIONS, PREFERRED_TIMES } from './contact.content';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
