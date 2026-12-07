@@ -7,11 +7,22 @@ import { ArticleCard } from '../../shared/cards/article-card';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 @Component({
   selector: 'app-nutrition-page',
-  imports: [LocalePathPipe, RouterLink, PageHero, Icon, ArticleCard, CtaSection],
+  imports: [
+    LocalePathPipe,
+    RouterLink,
+    PageHero,
+    Icon,
+    ArticleCard,
+    CtaSection,
+    Section,
+    SectionHeading,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -23,7 +34,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       lead="Clear information about eating to build muscle, lose fat and recover well. No extremes, no gimmicks."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/meal-prep-chicken-rice-broccoli.webp"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 60%"
     >
       <div class="cluster">
@@ -36,50 +47,44 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       </div>
     </app-page-hero>
 
-    <section class="section">
-      <div class="container">
-        <nav class="toc cluster" i18n-aria-label aria-label="Nutrition topics">
-          @for (topic of topics; track topic.id) {
-            <a class="chip" [routerLink]="[]" [fragment]="topic.id">{{ topic.title }}</a>
-          }
-        </nav>
-        <div class="grid grid--2 topics reveal-group">
-          @for (topic of topics; track topic.id) {
-            <section
-              class="card topic"
-              [id]="topic.id"
-              [attr.aria-labelledby]="topic.id + '-title'"
-            >
-              <span class="icon-tile topic__icon"
-                ><app-icon [name]="topic.icon" [size]="24"
-              /></span>
-              <h2 [id]="topic.id + '-title'">{{ topic.title }}</h2>
-              <p class="text-muted">{{ topic.summary }}</p>
-              <ul class="check-list text-small">
-                @for (point of topic.points; track point) {
-                  <li>{{ point }}</li>
-                }
-              </ul>
-            </section>
-          }
-        </div>
-        <p class="alert alert--info disclaimer-box" role="note">{{ disclaimer }}</p>
+    <section app-section>
+      <nav class="chip-row" i18n-aria-label aria-label="Nutrition topics">
+        @for (topic of topics; track topic.id) {
+          <a class="chip" [routerLink]="[]" [fragment]="topic.id">{{ topic.title }}</a>
+        }
+      </nav>
+      <div class="grid grid--2 reveal-group">
+        @for (topic of topics; track topic.id) {
+          <section class="card topic" [id]="topic.id" [attr.aria-labelledby]="topic.id + '-title'">
+            <span class="icon-tile topic__icon"><app-icon [name]="topic.icon" [size]="24" /></span>
+            <h2 [id]="topic.id + '-title'">{{ topic.title }}</h2>
+            <p class="text-muted">{{ topic.summary }}</p>
+            <ul class="check-list text-small">
+              @for (point of topic.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </section>
+        }
       </div>
+      <p class="alert alert--info disclaimer-box" role="note">{{ disclaimer }}</p>
     </section>
 
     @if (articles().length) {
-      <section class="section section--alt" aria-labelledby="nutrition-articles">
-        <div class="container">
-          <div class="section-head">
-            <h2 id="nutrition-articles" i18n>Articles about food</h2>
-          </div>
+      @defer (hydrate on viewport) {
+        <section app-section alt aria-labelledby="nutrition-articles">
+          <app-section-heading
+            i18n-title
+            title="Articles about food"
+            headingId="nutrition-articles"
+          />
           <div class="grid grid--3 reveal-group">
             @for (article of articles(); track article.id) {
               <app-article-card [article]="article" />
             }
           </div>
-        </div>
-      </section>
+        </section>
+      }
     }
 
     @defer (hydrate on viewport) {
@@ -94,15 +99,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
   `,
   styles: `
-    .toc {
-      margin-bottom: var(--sp-6);
-    }
-    .toc .chip {
-      text-decoration: none;
-    }
-    .topic {
-      scroll-margin-top: calc(var(--header-h) + var(--sp-4));
-    }
     .topic h2 {
       font-size: var(--fs-xl);
     }

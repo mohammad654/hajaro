@@ -3,12 +3,13 @@ import { RouterLink } from '@angular/router';
 import { applyPageSeo } from '../../core/seo/page-seo';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
 import { NutritionCalculator } from './nutrition-calculator';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 @Component({
   selector: 'app-calculators-page',
-  imports: [LocalePathPipe, RouterLink, PageHero, NutritionCalculator, CtaSection],
+  imports: [LocalePathPipe, RouterLink, PageHero, NutritionCalculator, CtaSection, Section],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -20,25 +21,23 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       lead="Estimate your BMI, daily calories, protein, macros and water. Fill in your details once and every calculator updates straight away."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/kitchen-scale-weighing-bowl.webp"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 55%"
     />
-    <section class="section section--tight">
-      <div class="container">
-        <nav class="jump cluster" i18n-aria-label aria-label="Jump to calculator">
-          <a [routerLink]="[]" fragment="bmi" class="chip">BMI</a>
-          <a [routerLink]="[]" fragment="calories" class="chip" i18n>Calories</a>
-          <a [routerLink]="[]" fragment="protein" class="chip" i18n>Protein</a>
-          <a [routerLink]="[]" fragment="macros" class="chip" i18n>Macros</a>
-          <a [routerLink]="[]" fragment="water" class="chip" i18n>Water</a>
-        </nav>
-        <app-nutrition-calculator />
-        <p class="more">
-          <a [routerLink]="'/nutrition' | localePath" class="link-arrow" i18n
-            >Learn how to use these numbers in the nutrition guide</a
-          >
-        </p>
-      </div>
+    <section app-section tight>
+      <nav class="chip-row" i18n-aria-label aria-label="Jump to calculator">
+        <a [routerLink]="[]" fragment="bmi" class="chip">BMI</a>
+        <a [routerLink]="[]" fragment="calories" class="chip" i18n>Calories</a>
+        <a [routerLink]="[]" fragment="protein" class="chip" i18n>Protein</a>
+        <a [routerLink]="[]" fragment="macros" class="chip" i18n>Macros</a>
+        <a [routerLink]="[]" fragment="water" class="chip" i18n>Water</a>
+      </nav>
+      <app-nutrition-calculator />
+      <p class="more">
+        <a [routerLink]="'/nutrition' | localePath" class="link-arrow" i18n
+          >Learn how to use these numbers in the nutrition guide</a
+        >
+      </p>
     </section>
     @defer (hydrate on viewport) {
       <app-cta-section
@@ -52,12 +51,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
   `,
   styles: `
-    .jump {
-      margin-bottom: var(--sp-6);
-    }
-    .jump .chip {
-      text-decoration: none;
-    }
     .more {
       margin-top: var(--sp-6);
     }

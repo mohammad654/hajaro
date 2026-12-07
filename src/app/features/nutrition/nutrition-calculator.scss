@@ -24,11 +24,6 @@
     margin: 0;
   }
 
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
 }
 
 .calc__results {
@@ -45,16 +40,9 @@
   }
 }
 
-.result {
-  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
-
-  h3 {
-    font-family: var(--font-body);
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    letter-spacing: var(--tracking-wide);
-    color: var(--c-accent);
-  }
+.result h3 {
+  @include eyebrow;
+  letter-spacing: var(--tracking-wide);
 }
 
 .result__value {
@@ -84,9 +72,8 @@
 }
 
 .macros {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--sp-4);
+  @include list-reset;
+  margin-bottom: var(--sp-4);
   display: grid;
   gap: var(--sp-2);
 
@@ -106,7 +93,7 @@
 
 .macro-bar {
   display: flex;
-  height: 10px;
+  height: 0.625rem;
   border-radius: var(--radius-pill);
   overflow: hidden;
   background: var(--c-surface-3);
