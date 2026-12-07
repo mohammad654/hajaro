@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, afterNextRender, effect, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SiteContentStore } from './core/data-access/site-content.store';
-import { AnalyticsService } from './core/services/analytics.service';
+import { Analytics } from './core/services/analytics';
 import { SeoService } from './core/seo/seo.service';
 import { organizationSchema, personSchema, websiteSchema } from './core/seo/schema.builders';
 import { ConsentBanner } from './shared/ui/consent-banner';
@@ -29,7 +29,7 @@ export class App {
     seo.setGlobalSchema('website', websiteSchema(abs));
     effect(() => seo.setGlobalSchema('person', personSchema(abs, content())));
 
-    const analytics = inject(AnalyticsService);
+    const analytics = inject(Analytics);
     afterNextRender(() => analytics.init());
   }
 }

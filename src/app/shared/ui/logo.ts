@@ -16,8 +16,8 @@ const RAY_COUNT = 21;
       <!-- textLength fixes the word's width, so the sun lines up whatever font is shown. -->
       <text class="logo__word" x="0" y="28" textLength="96">HAJAR</text>
       <g class="logo__sun" transform="translate(118 18)">
-        @for (angle of rays; track angle) {
-          <polygon points="0,-18 2,-11.5 -2,-11.5" [attr.transform]="'rotate(' + angle + ')'" />
+        @for (ray of rays; track ray) {
+          <polygon points="0,-18 2,-11.5 -2,-11.5" [attr.transform]="ray" />
         }
         <circle r="11.5" />
         <circle class="logo__ring" r="5.8" />
@@ -53,5 +53,9 @@ const RAY_COUNT = 21;
   `,
 })
 export class Logo {
-  protected readonly rays = Array.from({ length: RAY_COUNT }, (_, i) => (i * 360) / RAY_COUNT);
+  /** One rotate() transform per ray, evenly spaced around the sun. */
+  protected readonly rays = Array.from(
+    { length: RAY_COUNT },
+    (_, i) => `rotate(${(i * 360) / RAY_COUNT})`,
+  );
 }

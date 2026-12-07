@@ -3,9 +3,9 @@ import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { environment } from '../../../environments/environment';
+import { Analytics, ConsentChoice } from './analytics';
 import { BrowserStorage } from './browser-storage.service';
 
-type ConsentChoice = 'granted' | 'denied';
 const CONSENT_KEY = 'consent:analytics';
 
 declare global {
@@ -19,8 +19,8 @@ declare global {
  * GDPR-friendly analytics: Google Analytics 4 is only loaded when a measurement ID is configured
  * AND the visitor has explicitly consented. Without an ID, no banner is shown and nothing is tracked.
  */
-@Injectable({ providedIn: 'root' })
-export class AnalyticsService {
+@Injectable()
+export class GoogleAnalytics extends Analytics {
   private readonly storage = inject(BrowserStorage);
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
@@ -58,8 +58,10 @@ export class AnalyticsService {
     this.document.head.appendChild(script);
 
     const w = this.document.defaultView as Window;
-    w.dataLayer = w.dataLayer ?? [];
-    w.gtag = (...args: unknown[]) => w.dataLayer!.push(args);
+    const dataLayer = (w.dataLayer ??= []);
+    w.gtag = (...args: unknown[]) => {
+      dataLayer.push(args);
+    };
     w.gtag('js', new Date());
     // Page views are sent manually on each SPA navigation.
     w.gtag('config', this.measurementId, { anonymize_ip: true, send_page_view: false });

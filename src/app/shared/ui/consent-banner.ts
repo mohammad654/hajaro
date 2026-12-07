@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AnalyticsService } from '../../core/services/analytics.service';
+import { Analytics } from '../../core/services/analytics';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 @Component({
@@ -62,5 +62,5 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
   `,
 })
 export class ConsentBanner {
-  protected readonly analytics = inject(AnalyticsService);
+  protected readonly analytics = inject(Analytics);
 }
