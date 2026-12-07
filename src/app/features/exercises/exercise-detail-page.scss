@@ -1,24 +1,7 @@
-.content {
-  gap: var(--sp-7);
-
-  h2 {
-    font-size: var(--fs-xl);
-  }
-}
+@use 'mixins' as *;
 
 .exercise-photo {
-  max-width: 420px;
-}
-
-.demo-image {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-
-  img {
-    object-fit: cover;
-  }
+  max-width: 26.25rem;
 }
 
 .phases {
@@ -31,26 +14,10 @@
 }
 
 .phase__label {
+  @include eyebrow;
   display: block;
   margin-bottom: var(--sp-3);
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--c-accent);
-}
-
-.mistakes ul {
-  padding-left: 1.2em;
-  margin: 0;
-
-  li {
-    margin-bottom: var(--sp-2);
-  }
-
-  li::marker {
-    color: var(--c-danger);
-  }
 }
 
 .figures {
@@ -77,8 +44,8 @@
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 0.625rem;
+  height: 0.625rem;
   border-radius: var(--radius-round);
 
   &--primary {
@@ -102,10 +69,8 @@
   }
 
   dt {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--c-text-subtle);
+    @include meta-label;
+    font-weight: var(--fw-regular);
   }
 
   dd {

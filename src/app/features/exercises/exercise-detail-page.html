@@ -13,9 +13,9 @@
     </div>
   </app-page-hero>
 
-  <section class="section">
-    <div class="container split split--sidebar">
-      <div class="stack content">
+  <section app-section>
+    <div class="split split--sidebar">
+      <div class="content-stack">
         @if (exercise.media; as media) {
           @if (media.videoUrl) {
             <app-video-embed
@@ -24,9 +24,13 @@
               title="{{ exercise.name }}: demonstration"
             />
           } @else if (media.imageUrl) {
-            <div class="demo-image">
-              <img [ngSrc]="media.imageUrl" [alt]="media.imageAlt || demoAlt()" fill priority />
-            </div>
+            <app-media-frame
+              [src]="media.imageUrl"
+              [alt]="media.imageAlt || demoAlt()"
+              ratio="16 / 9"
+              [priority]="true"
+              sizes="(min-width: 1024px) 60vw, 100vw"
+            />
           }
         }
 
@@ -62,9 +66,9 @@
         </section>
 
         <div class="grid grid--2">
-          <section class="card mistakes" aria-labelledby="mistakes-title">
+          <section class="card" aria-labelledby="mistakes-title">
             <h2 id="mistakes-title" i18n>Common mistakes</h2>
-            <ul>
+            <ul class="mistake-list">
               @for (m of exercise.commonMistakes; track m) {
                 <li>{{ m }}</li>
               }
@@ -88,7 +92,6 @@
             [src]="photo.src"
             [alt]="photo.alt"
             ratio="3 / 2"
-            [priority]="true"
             sizes="(min-width: 1024px) 30vw, 100vw"
           />
         }
@@ -176,18 +179,20 @@
   </section>
 
   @if (related().length) {
-    <section class="section section--alt" aria-labelledby="related-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="related-title" i18n>Related exercises</h2>
-        </div>
+    @defer (hydrate on viewport) {
+      <section app-section alt aria-labelledby="related-title">
+        <app-section-heading
+          i18n-title
+          title="Related exercises"
+          headingId="related-title"
+        />
         <div class="grid grid--3 reveal-group">
           @for (r of related(); track r.id) {
             <app-exercise-card [exercise]="r" />
           }
         </div>
-      </div>
-    </section>
+      </section>
+    }
   }
 } @else {
   <app-not-found-content

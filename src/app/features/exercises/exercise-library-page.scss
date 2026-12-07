@@ -1,5 +1,6 @@
 @use 'mixins' as *;
 
+// Search first, then the three selects; search takes a full row on tablets.
 .toolbar {
   display: grid;
   gap: var(--sp-3);
@@ -39,28 +40,5 @@
 }
 
 .categories {
-  display: flex;
-  gap: var(--sp-2);
-  flex-wrap: wrap;
-  margin-top: var(--sp-5);
-}
-
-.results-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: var(--sp-4) 0;
-
-  p {
-    margin: 0;
-    color: var(--c-text-muted);
-  }
-}
-
-.empty {
-  text-align: center;
-
-  h2 {
-    font-size: var(--fs-xl);
-  }
+  margin: var(--sp-5) 0 0;
 }

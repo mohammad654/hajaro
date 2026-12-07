@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { EXERCISE_PHOTOS } from '../../core/data/photos.data';
 import { ExerciseStore } from '../../core/data-access/exercise.store';
@@ -18,6 +17,8 @@ import { ExerciseCard } from '../../shared/cards/exercise-card';
 import { LabelPipe, RestPipe } from '../../shared/pipes/format.pipes';
 import { MediaFrame } from '../../shared/ui/media-frame';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { VideoEmbed } from '../../shared/ui/video-embed';
 import { NotFoundContent } from '../not-found/not-found-content';
 import { canonicalSlug } from '../../core/i18n/current-locale';
@@ -30,7 +31,6 @@ const RELATED_LIMIT = 3;
   imports: [
     LocalePathPipe,
     RouterLink,
-    NgOptimizedImage,
     MediaFrame,
     PageHero,
     AnatomyFigure,
@@ -39,6 +39,8 @@ const RELATED_LIMIT = 3;
     RestPipe,
     VideoEmbed,
     NotFoundContent,
+    Section,
+    SectionHeading,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './exercise-detail-page.html',

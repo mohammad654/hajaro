@@ -9,62 +9,84 @@ import {
 } from '@angular/core';
 import { ExerciseStore } from '../../core/data-access/exercise.store';
 import { MuscleStore } from '../../core/data-access/muscle.store';
-import { ClientReady } from '../../core/services/client-ready';
 import {
   DIFFICULTY_LABELS,
-  DifficultyLevel,
   EQUIPMENT_LABELS,
   EXERCISE_CATEGORY_LABELS,
-  Equipment,
   Exercise,
-  ExerciseCategory,
 } from '../../core/models';
+import { ClientReady } from '../../core/services/client-ready';
 import { applyPageSeo } from '../../core/seo/page-seo';
 import { ExerciseCard } from '../../shared/cards/exercise-card';
+import { SelectFilter, toOptions } from '../../shared/forms/options';
+import { SelectFilters } from '../../shared/forms/select-filters';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
 import { Paginator, paginate } from '../../shared/ui/paginator';
+import { Section } from '../../shared/ui/section';
 
 const PAGE_SIZE = 12;
 
 @Component({
   selector: 'app-exercise-library-page',
-  imports: [PageHero, ExerciseCard, Icon, Paginator],
+  imports: [PageHero, ExerciseCard, Icon, Paginator, Section, SelectFilters],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './exercise-library-page.html',
   styleUrl: './exercise-library-page.scss',
 })
 export class ExerciseLibraryPage {
   private readonly exercises = inject(ExerciseStore);
-  protected readonly muscles = inject(MuscleStore);
+  private readonly muscles = inject(MuscleStore);
   private readonly ready = inject(ClientReady).ready;
 
   /** Deep-link support, e.g. /exercises?category=chest or ?muscle=lats */
   readonly categoryParam = input<string | undefined>(undefined, { alias: 'category' });
   readonly muscleParam = input<string | undefined>(undefined, { alias: 'muscle' });
 
-  protected readonly categories = Object.entries(EXERCISE_CATEGORY_LABELS) as [
-    ExerciseCategory,
-    string,
-  ][];
-  protected readonly equipmentOptions = Object.entries(EQUIPMENT_LABELS) as [Equipment, string][];
-  protected readonly difficultyOptions = Object.entries(DIFFICULTY_LABELS) as [
-    DifficultyLevel,
-    string,
-  ][];
-
+  protected readonly categories = toOptions(EXERCISE_CATEGORY_LABELS);
   protected readonly breadcrumbs = [{ label: $localize`Exercise library`, url: '/exercises' }];
+  protected readonly pageSize = PAGE_SIZE;
+
   protected readonly query = signal('');
-  protected readonly category = linkedSignal<ExerciseCategory | ''>(() => {
+  protected readonly category = linkedSignal<string>(() => {
     const param = this.ready() ? this.categoryParam() : undefined;
-    return param && param in EXERCISE_CATEGORY_LABELS ? (param as ExerciseCategory) : '';
+    return param && Object.hasOwn(EXERCISE_CATEGORY_LABELS, param) ? param : '';
   });
-  protected readonly muscle = linkedSignal<string>(() => {
+  private readonly muscle = linkedSignal<string>(() => {
     const param = this.ready() ? this.muscleParam() : undefined;
     return this.muscles.isMuscleId(param) ? param : '';
   });
-  protected readonly equipment = signal<Equipment | ''>('');
-  protected readonly difficulty = signal<DifficultyLevel | ''>('');
+  private readonly equipment = signal('');
+  private readonly difficulty = signal('');
+
+  protected readonly filters: readonly SelectFilter[] = [
+    {
+      id: 'ex-muscle',
+      label: $localize`Muscle`,
+      anyLabel: $localize`All muscles`,
+      options: this.muscles.all.map((m) => ({ value: m.id, label: m.name })),
+      value: this.muscle,
+    },
+    {
+      id: 'ex-equipment',
+      label: $localize`Equipment`,
+      anyLabel: $localize`All equipment`,
+      options: toOptions(EQUIPMENT_LABELS),
+      value: this.equipment,
+    },
+    {
+      id: 'ex-difficulty',
+      label: $localize`Difficulty`,
+      anyLabel: $localize`All levels`,
+      options: toOptions(DIFFICULTY_LABELS),
+      value: this.difficulty,
+    },
+  ];
+
+  protected readonly hasFilters = computed(
+    () => !!this.query() || !!this.category() || this.filters.some((f) => f.value() !== ''),
+  );
+
   protected readonly page = linkedSignal({
     source: () => [
       this.query(),
@@ -82,7 +104,6 @@ export class ExerciseLibraryPage {
   });
 
   protected readonly visible = computed(() => paginate(this.filtered(), this.page(), PAGE_SIZE));
-  protected readonly pageSize = PAGE_SIZE;
 
   constructor() {
     applyPageSeo('exercises', {
@@ -91,27 +112,22 @@ export class ExerciseLibraryPage {
     });
   }
 
-  protected toggleCategory(value: ExerciseCategory | ''): void {
+  /** Choosing the active category again shows all categories. */
+  protected toggleCategory(value: string): void {
     this.category.set(this.category() === value ? '' : value);
-  }
-
-  protected readValue(event: Event): string {
-    return (event.target as HTMLInputElement | HTMLSelectElement).value;
   }
 
   protected reset(): void {
     this.query.set('');
     this.category.set('');
-    this.muscle.set('');
-    this.equipment.set('');
-    this.difficulty.set('');
+    for (const filter of this.filters) filter.value.set('');
   }
 
   private matches(exercise: Exercise, q: string): boolean {
     if (this.category() && exercise.category !== this.category()) return false;
     if (this.difficulty() && exercise.difficulty !== this.difficulty()) return false;
     const equipment = this.equipment();
-    if (equipment && !exercise.equipment.includes(equipment)) return false;
+    if (equipment && !exercise.equipment.some((e) => e === equipment)) return false;
     const muscle = this.muscle();
     if (
       muscle &&
