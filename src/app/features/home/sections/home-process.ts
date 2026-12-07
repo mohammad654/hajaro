@@ -10,7 +10,7 @@ import { SectionHeading } from '../../../shared/ui/section-heading';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section app-section aria-labelledby="process-title">
-      <app-backdrop src="images/home/louisbauer-sports-1882719_1920.jpg" position="30% 70%" />
+      <app-backdrop src="images/home/louisbauer-sports-1882719.webp" position="30% 70%" />
       <app-section-heading
         center
         i18n-eyebrow

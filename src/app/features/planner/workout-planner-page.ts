@@ -17,7 +17,7 @@ import { WorkoutPlanner } from './workout-planner';
       i18n-lead
       lead="Build routines from any program or muscle group, set your own sets, reps and rest, then log weights and reps as you train and look back at every workout."
       [breadcrumbs]="breadcrumbs"
-      imageSrc="images/home/markusspiske-fitness-594143_1920.jpg"
+      imageSrc="images/home/markusspiske-fitness-594143.webp"
       imagePosition="center 55%"
     />
     <section app-section tight>

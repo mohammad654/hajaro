@@ -8,7 +8,7 @@ import { Article, Photo } from '../models';
 
 /** Temporary stock photo, shown only until a real trainer photo is set in the site content. */
 export const TRAINER_DEMO_PHOTO: Photo = {
-  src: 'images/home/luissantos2020-fitness-5991125_1920.jpg',
+  src: 'images/home/luissantos2020-fitness-5991125.webp',
   alt: $localize`Muscular man leaning forward and gripping a bar, in black and white`,
   position: '50% center',
 };
@@ -16,22 +16,22 @@ export const TRAINER_DEMO_PHOTO: Photo = {
 /** Card photos by service slug. A featured service without an entry shows the placeholder. */
 export const SERVICE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
   'personal-bodybuilding-coaching': {
-    src: 'images/home/useche360-ai-generated-8757611_1920.jpg',
+    src: 'images/home/useche360-ai-generated-8757611.webp',
     alt: $localize`Muscular man in a tank top standing in a gym`,
     position: 'center 5%',
   },
   'muscle-building-programs': {
-    src: 'images/home/andrey_braynsk-man-5886567_1920.jpg',
+    src: 'images/home/andrey_braynsk-man-5886567.webp',
     alt: $localize`Muscular man and woman posing together in a gym`,
     position: 'center 10%',
   },
   'fat-loss-coaching': {
-    src: 'images/home/jandersnunes-slimming-8748460_1920.png',
+    src: 'images/home/jandersnunes-slimming-8748460.webp',
     alt: $localize`Smiling woman in sportswear with a lean, defined midsection`,
     position: 'center 16%',
   },
   'online-personal-training': {
-    src: 'images/home/images%20(2).jpeg',
+    src: 'images/home/sit-ups-gym-floor.webp',
     alt: $localize`Woman doing sit-ups on her own on a gym floor`,
     position: 'center',
   },
@@ -40,12 +40,12 @@ export const SERVICE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
 /** Article photos by slug, used when an article has no image of its own. */
 export const ARTICLE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
   'progressive-overload-guide': {
-    src: 'images/home/u_pcjeppoe5t-bodybuilder-8017875_1920.jpg',
+    src: 'images/home/u_pcjeppoe5t-bodybuilder-8017875.webp',
     alt: $localize`Bronze statue of a muscular bodybuilder`,
     position: '50% 5%',
   },
   'squat-technique-guide': {
-    src: 'images/home/layers-sketch-4801606_1920.jpg',
+    src: 'images/home/layers-sketch-4801606.webp',
     alt: $localize`Sketch of a lifter in the bottom of a barbell back squat`,
     position: 'center',
   },
@@ -55,7 +55,7 @@ export const ARTICLE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
     position: '50% 0%',
   },
   'building-training-consistency': {
-    src: 'images/home/hansuan_fabregas-ai-generated-8706772_1920.jpg',
+    src: 'images/home/hansuan_fabregas-ai-generated-8706772.webp',
     alt: $localize`Determined athlete between battle ropes in a gym`,
     position: '50% 20%',
   },
@@ -87,7 +87,7 @@ export function articlePhoto(article: Article): Photo | null {
 /** Exercise photos by slug, shown in the exercise page sidebar. */
 export const EXERCISE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
   'dumbbell-curl': {
-    src: 'images/home/images.jpeg',
+    src: 'images/home/dumbbell-curl.webp',
     alt: $localize`Muscular man curling a heavy dumbbell`,
   },
 };
@@ -95,15 +95,15 @@ export const EXERCISE_PHOTOS: Readonly<Partial<Record<string, Photo>>> = {
 /** Photo strip in the homepage muscle chart preview. */
 export const MUSCLE_PREVIEW_PHOTOS: readonly Photo[] = [
   {
-    src: 'images/home/iamfosna-man-7847247_1920.jpg',
+    src: 'images/home/iamfosna-man-7847247.webp',
     alt: $localize`Tattooed man gripping a barbell in a rack, seen from behind`,
   },
   {
-    src: 'images/home/gomateyfitness-woman-9400023_1920.png',
+    src: 'images/home/gomateyfitness-woman-9400023.webp',
     alt: $localize`Woman doing a seated dumbbell shoulder press in a gym`,
   },
   {
-    src: 'images/home/bdmh-man-9330135_1920.jpg',
+    src: 'images/home/bdmh-man-9330135.webp',
     alt: $localize`Bodybuilder seen from behind with arms spread, showing back and shoulders`,
   },
 ];

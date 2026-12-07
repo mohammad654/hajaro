@@ -23,14 +23,14 @@ export const HERO_PILLARS: readonly HeroPillar[] = [
 
 /** Photo for the first hero slide; its text comes from the site content. */
 export const HERO_FIRST_PHOTO: Photo = {
-  src: 'images/home/hireink-fitness-3679464_1920.jpg',
+  src: 'images/home/hireink-fitness-3679464.webp',
   alt: $localize`Muscular man seen from behind, raising a dumbbell in each hand`,
   position: 'center 20%',
 };
 
 export const HERO_MORE_SLIDES: readonly HeroSlide[] = [
   {
-    src: 'images/home/johan_benitez99co-ai-generated-9372728_1920.png',
+    src: 'images/home/johan_benitez99co-ai-generated-9372728.webp',
     alt: $localize`Muscular man flexing both arms in a dim gym`,
     position: 'center 15%',
     headline: $localize`Build muscle`,
@@ -38,7 +38,7 @@ export const HERO_MORE_SLIDES: readonly HeroSlide[] = [
     text: $localize`Every session has a purpose, and your plan changes when your progress asks for it.`,
   },
   {
-    src: 'images/home/zuzyusa-dumbbell-3167417_1920.jpg',
+    src: 'images/home/zuzyusa-dumbbell-3167417.webp',
     alt: $localize`Chrome dumbbell and weight plates on a black background`,
     position: 'left center',
     headline: $localize`Honest feedback`,

@@ -12,3 +12,12 @@ Downloaded stock images in `images/`. One line each: file, photographer, source,
 - `chicken-salad-soft-boiled-eggs.webp` | Sergei Starostin | https://www.pexels.com/photo/delicious-caesar-salad-with-grilled-chicken-28618643/ | Pexels License (https://www.pexels.com/license/); cropped to 16:10 around the bowl
 - `empty-gym-rig-rings.webp` | Irandelson Salgueiro (TUBARONES PHOTOGRAPHY) | https://www.pexels.com/photo/an-empty-gym-9545907/ | Pexels License (https://www.pexels.com/license/)
 - `dumbbells-overhead-dark-floor.webp` | Anete Lusina | https://www.pexels.com/photo/view-of-dumbbells-lying-on-the-floor-16513597/ | Pexels License (https://www.pexels.com/license/)
+
+Pixabay photos keep their Pixabay name and ID in the file name; they were converted to WebP at the
+width the site shows them (the `_1920` suffix was dropped).
+
+Renamed files whose source and licence are still unconfirmed (see the Deferred list):
+
+- `dumbbell-curl.webp` (was `images.jpeg`)
+- `torso-black-and-white.webp` (was `images (1).jpeg`)
+- `sit-ups-gym-floor.webp` (was `images (2).jpeg`)
