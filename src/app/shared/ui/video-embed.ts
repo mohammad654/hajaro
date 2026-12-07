@@ -93,6 +93,13 @@ export function toSafeEmbedUrl(url: string | null | undefined): string | null {
         radial-gradient(circle at center, var(--c-accent-glow), transparent 60%), var(--c-surface);
       color: var(--c-text);
       font-weight: var(--fw-semibold);
+      transition: color var(--dur-fast) var(--ease);
+    }
+    .video__poster:hover {
+      color: var(--c-accent);
+    }
+    .video__poster:active .video__play {
+      transform: scale(0.96);
     }
     .video__poster small {
       color: var(--c-text-subtle);
@@ -106,6 +113,7 @@ export function toSafeEmbedUrl(url: string | null | undefined): string | null {
       border-radius: var(--radius-round);
       background: var(--c-accent);
       color: var(--c-on-accent);
+      transition: transform var(--dur-fast) var(--ease);
     }
   `,
 })

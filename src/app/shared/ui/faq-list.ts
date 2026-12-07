@@ -30,26 +30,27 @@ import { FaqItem } from '../../core/models';
       border-bottom: var(--border);
     }
     summary {
+      min-height: var(--tap);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--sp-4);
       padding: var(--sp-5) 0;
-      cursor: pointer;
-      list-style: none;
       font-weight: var(--fw-semibold);
       font-size: var(--fs-md);
+      transition: color var(--dur-fast) var(--ease);
     }
-    summary::-webkit-details-marker {
-      display: none;
-    }
-    summary:hover {
+    summary:hover,
+    details[open] summary {
       color: var(--c-accent);
+    }
+    summary:active {
+      opacity: 0.8;
     }
     .faq__icon {
       position: relative;
-      width: 14px;
-      height: 14px;
+      width: 0.875rem;
+      height: 0.875rem;
       flex-shrink: 0;
     }
     .faq__icon::before,
@@ -58,8 +59,8 @@ import { FaqItem } from '../../core/models';
       position: absolute;
       top: 50%;
       left: 0;
-      width: 14px;
-      height: 2px;
+      width: 100%;
+      height: var(--bw-thick);
       background: var(--c-accent);
       transition: transform var(--dur) var(--ease);
     }
@@ -73,7 +74,7 @@ import { FaqItem } from '../../core/models';
       color: var(--c-text-muted);
       padding-bottom: var(--sp-5);
       margin: 0;
-      max-width: 70ch;
+      max-width: var(--measure);
     }
   `,
 })

@@ -149,19 +149,12 @@ const CONSULTATION_MINUTES = 20;
   `,
   styleUrl: '../../dashboard/pages/dashboard-pages.scss',
   styles: `
-    summary {
-      cursor: pointer;
-      list-style: none;
-    }
-    summary::-webkit-details-marker {
-      display: none;
-    }
     summary p {
       margin: 0;
     }
     .details {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
       gap: var(--sp-3);
       margin: var(--sp-4) 0;
       padding-top: var(--sp-4);

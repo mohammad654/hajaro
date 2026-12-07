@@ -36,9 +36,9 @@ import { sessionStats } from './planner.utils';
                 </div>
               </summary>
               <div class="history__detail">
-                @for (ex of row.session.exercises; track $index) {
+                @for (ex of row.exercises; track $index) {
                   <div class="history__exercise">
-                    <strong>{{ exerciseName(ex.exerciseId) }}</strong>
+                    <strong>{{ ex.name }}</strong>
                     <span>
                       @for (set of ex.sets; track $index; let last = $last) {
                         <span [class.is-missed]="!set.completed"
@@ -76,10 +76,10 @@ import { sessionStats } from './planner.utils';
     }
   `,
   styles: `
+    @use 'mixins' as *;
+
     .history {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+      @include list-reset;
       display: grid;
       gap: var(--sp-3);
     }
@@ -92,12 +92,11 @@ import { sessionStats } from './planner.utils';
       align-items: center;
       justify-content: space-between;
       gap: var(--sp-3);
+      min-height: var(--tap);
       padding: var(--sp-4) var(--sp-5);
-      cursor: pointer;
-      list-style: none;
     }
-    summary::-webkit-details-marker {
-      display: none;
+    summary:hover strong {
+      color: var(--c-accent);
     }
     summary > div:first-child {
       display: grid;
@@ -141,10 +140,13 @@ export class SessionHistory {
   protected readonly rows = computed(() =>
     this.sessions()
       .filter((s) => s.completedAt)
-      .map((session) => ({ session, stats: sessionStats(session) })),
+      .map((session) => ({
+        session,
+        stats: sessionStats(session),
+        exercises: session.exercises.map((ex) => ({
+          name: this.exercises.get(ex.exerciseId)?.name ?? ex.exerciseId,
+          sets: ex.sets,
+        })),
+      })),
   );
-
-  protected exerciseName(id: string): string {
-    return this.exercises.get(id)?.name ?? id;
-  }
 }

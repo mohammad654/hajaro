@@ -1,5 +1,10 @@
 @use 'mixins' as *;
 
+// Slide timing: the photo zooms for as long as a slide shows, plus its fade.
+$zoom-duration: 8s;
+// If the page script never starts, the staged text shows after this delay.
+$no-script-reveal: 4s;
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -38,15 +43,15 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 0.6s ease,
-    visibility 0s linear 0.6s;
+    opacity var(--dur-fade) ease,
+    visibility 0s linear var(--dur-fade);
 
   &.active,
   &.carousel-item-next.carousel-item-start,
   &.carousel-item-prev.carousel-item-end {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.6s ease;
+    transition: opacity var(--dur-fade) ease;
   }
 
   &.active.carousel-item-start,
@@ -54,8 +59,8 @@
     opacity: 0;
     visibility: hidden;
     transition:
-      opacity 0.6s ease,
-      visibility 0s linear 0.6s;
+      opacity var(--dur-fade) ease,
+      visibility 0s linear var(--dur-fade);
   }
 
   // !important: the global reduced-motion rule shortens durations but not the visibility delay.
@@ -94,7 +99,7 @@
         90deg,
         var(--c-bg),
         var(--c-scrim-mid) 32%,
-        rgb(var(--c-bg-rgb) / 12%) 68%
+        var(--c-scrim-faint) 68%
       );
     }
   }
@@ -104,10 +109,10 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(var(--c-hover-tint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--c-hover-tint) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(70% 70% at 60% 40%, #000 30%, transparent 75%);
+    linear-gradient(var(--c-hover-tint) var(--bw), transparent var(--bw)),
+    linear-gradient(90deg, var(--c-hover-tint) var(--bw), transparent var(--bw));
+  background-size: 3.5rem 3.5rem;
+  mask-image: radial-gradient(70% 70% at 60% 40%, var(--c-bg) 30%, transparent 75%);
 }
 
 .hero__inner {
@@ -126,7 +131,7 @@
 
 .hero__title {
   font-size: var(--fs-hero);
-  line-height: 0.95;
+  line-height: var(--lh-display);
   margin-bottom: var(--sp-5);
 
   .highlight {
@@ -141,8 +146,13 @@
 .hero__lead {
   font-size: var(--fs-md);
   color: var(--c-text-muted);
-  max-width: 54ch;
+  max-width: var(--measure-narrow);
   margin-bottom: var(--sp-6);
+
+  // From here the text runs over the photo, where muted grey could drop below 4.5:1.
+  @include up($bp-lg) {
+    color: var(--c-text);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -151,7 +161,7 @@
   .carousel-item-next.carousel-item-start img,
   .carousel-item-prev.carousel-item-end img {
     transform-origin: center 30%;
-    animation: hero-zoom 8s linear both;
+    animation: hero-zoom $zoom-duration linear both;
   }
 
   .hero__carousel.is-held .carousel-item img {
@@ -168,15 +178,15 @@
   // Shows the text if the page script never starts.
   .hero__carousel:not(.is-running) .hero__lead,
   .hero__carousel:not(.is-running) .hero__cta {
-    animation: hero-fade 0.3s ease 4s forwards;
+    animation: hero-fade var(--dur) ease $no-script-reveal forwards;
   }
 
   .is-revealed .hero__lead {
-    animation: hero-fade 0.5s ease both;
+    animation: hero-fade var(--dur-slow) ease both;
   }
 
   .is-revealed .hero__cta {
-    animation: hero-rise 0.5s ease 0.35s both;
+    animation: hero-rise var(--dur-slow) ease calc(var(--dur-slow) * 0.7) both;
   }
 }
 
@@ -201,7 +211,7 @@
 @keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(var(--sp-3));
   }
   to {
     opacity: 1;
@@ -238,8 +248,7 @@
   cursor: pointer;
 
   &:focus-visible {
-    outline: var(--border-accent);
-    outline-offset: 2px;
+    @include focus-ring;
   }
 }
 
@@ -251,12 +260,17 @@
   background: var(--c-scrim);
   color: var(--c-text);
   transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease);
 
   &:hover {
     border-color: var(--c-accent);
     color: var(--c-accent);
+  }
+
+  &:active {
+    transform: translateY(1px);
   }
 }
 
@@ -264,21 +278,32 @@
   display: flex;
   align-items: center;
 
+  // Small dots, full tap size on touch screens.
   button {
-    width: 24px;
-    height: 24px;
+    width: var(--sp-5);
+    height: var(--sp-5);
     border: 0;
+    border-radius: var(--radius-round);
     background: none;
+
+    @media (pointer: coarse) {
+      width: var(--tap);
+      height: var(--tap);
+    }
 
     &::before {
       content: '';
-      width: 8px;
-      height: 8px;
+      width: var(--sp-2);
+      height: var(--sp-2);
       border-radius: var(--radius-round);
       background: var(--c-text-subtle);
       transition:
-        transform 0.2s ease,
-        background-color 0.2s ease;
+        transform var(--dur) var(--ease),
+        background-color var(--dur) var(--ease);
+    }
+
+    &:hover::before {
+      background: var(--c-text);
     }
 
     &.active::before {

@@ -20,9 +20,7 @@
   fill: var(--muscle-base);
   stroke: var(--c-bg);
   stroke-width: 0.6;
-  transition:
-    fill var(--dur) var(--ease),
-    filter var(--dur) var(--ease);
+  transition: fill var(--dur) var(--ease);
 }
 
 .muscle.is-secondary path {
@@ -34,7 +32,7 @@
 }
 
 .muscle.is-primary {
-  filter: drop-shadow(0 0 4px rgb(var(--c-accent-rgb) / 55%));
+  filter: var(--muscle-glow);
 }
 
 :host(.is-interactive) .muscle {
@@ -63,7 +61,7 @@
 
 .deep.is-active path {
   stroke: var(--c-accent);
-  fill: rgb(var(--c-accent-rgb) / 22%);
+  fill: var(--muscle-deep);
   opacity: 1;
 }
 
@@ -74,14 +72,15 @@
   pointer-events: none;
 }
 
+// A slow pulse on the highlighted muscles. Opacity only, so it never repaints the glow filter.
 @media (prefers-reduced-motion: no-preference) {
   :host(.is-animated) .muscle.is-primary {
-    animation: muscle-glow 3.2s ease-in-out infinite;
+    animation: muscle-pulse 3.2s ease-in-out infinite;
   }
 }
 
-@keyframes muscle-glow {
+@keyframes muscle-pulse {
   50% {
-    filter: drop-shadow(0 0 9px rgb(var(--c-accent-rgb) / 75%));
+    opacity: 0.7;
   }
 }

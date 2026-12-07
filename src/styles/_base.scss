@@ -52,8 +52,18 @@ select {
   color: inherit;
 }
 
-button {
+button,
+summary {
   cursor: pointer;
+}
+
+// Disclosure rows draw their own open/closed indicator.
+summary {
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
 }
 
 // Low specificity, so component states (.btn, .chip) still win.

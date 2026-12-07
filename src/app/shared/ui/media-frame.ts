@@ -33,6 +33,8 @@ import { NgOptimizedImage } from '@angular/common';
     </div>
   `,
   styles: `
+    @use 'mixins' as *;
+
     .frame {
       position: relative;
       overflow: hidden;
@@ -55,23 +57,25 @@ import { NgOptimizedImage } from '@angular/common';
       gap: var(--sp-3);
       background:
         radial-gradient(80% 60% at 50% 30%, var(--c-accent-soft), transparent 70%),
-        repeating-linear-gradient(135deg, var(--c-hover-tint) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(
+            135deg,
+            var(--c-hover-tint) 0 var(--bw-thick),
+            transparent var(--bw-thick) var(--sp-4)
+          ),
         var(--c-surface);
     }
     .frame__mark {
       font-family: var(--font-display);
       font-weight: var(--fw-black);
-      font-size: clamp(3rem, 2rem + 4vw, 6rem);
+      font-size: var(--fs-hero);
       line-height: var(--lh-none);
       letter-spacing: var(--tracking);
       color: transparent;
       -webkit-text-stroke: var(--bw-outline) var(--c-accent-line);
     }
     .frame__caption {
-      font-size: var(--fs-xs);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
-      color: var(--c-text-subtle);
+      @include meta-label;
+      font-weight: var(--fw-regular);
     }
   `,
 })

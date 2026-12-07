@@ -55,9 +55,9 @@ import { localeUrl } from '../../core/i18n/paths';
   styles: `
     .lang {
       display: inline-flex;
-      gap: 2px;
+      gap: var(--bw-thick);
       margin: 0;
-      padding: 2px;
+      padding: var(--bw-thick);
       list-style: none;
       border: var(--border-strong);
       border-radius: var(--radius-pill);
@@ -66,8 +66,8 @@ import { localeUrl } from '../../core/i18n/paths';
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      height: 32px;
+      gap: var(--sp-2);
+      height: 2rem;
       padding: 0 var(--sp-2);
       border-radius: var(--radius-pill);
       color: var(--c-text-muted);
@@ -82,17 +82,22 @@ import { localeUrl } from '../../core/i18n/paths';
     .lang__link:hover {
       color: var(--c-text);
     }
+    @media (pointer: coarse) {
+      .lang__link {
+        height: var(--tap);
+      }
+    }
     .lang__link[aria-current='true'] {
       background: var(--c-surface-3);
       color: var(--c-text);
     }
     .lang__flag {
       flex-shrink: 0;
-      width: 20px;
-      height: 14px;
+      width: 1.25rem;
+      height: 0.875rem;
       border-radius: var(--radius-xs);
       background: center / cover no-repeat;
-      box-shadow: 0 0 0 1px var(--c-border-strong);
+      box-shadow: 0 0 0 var(--bw) var(--c-border-strong);
       opacity: 0.75;
       transition: opacity var(--dur) var(--ease);
     }
@@ -115,7 +120,7 @@ import { localeUrl } from '../../core/i18n/paths';
     }
     .lang--block .lang__link {
       width: 100%;
-      height: 44px;
+      height: var(--tap);
       gap: var(--sp-2);
       font-size: var(--fs-sm);
       letter-spacing: 0;

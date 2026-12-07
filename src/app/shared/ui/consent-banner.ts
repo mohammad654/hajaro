@@ -39,13 +39,13 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       left: var(--sp-4);
       right: var(--sp-4);
       bottom: var(--sp-4);
-      z-index: 900;
+      z-index: var(--z-consent);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--sp-4);
-      max-width: 860px;
+      max-width: var(--container-narrow);
       margin-inline: auto;
       padding: var(--sp-4) var(--sp-5);
       border: var(--border-strong);
@@ -55,7 +55,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
     p {
       margin: 0;
-      flex: 1 1 320px;
+      flex: 1 1 20rem;
       font-size: var(--fs-sm);
       color: var(--c-text-muted);
     }

@@ -37,7 +37,7 @@ import { Icon } from './icon/icon';
       right: var(--sp-4);
       bottom: var(--sp-4);
       left: var(--sp-4);
-      z-index: 1000;
+      z-index: var(--z-toast);
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -49,7 +49,7 @@ import { Icon } from './icon/icon';
       display: flex;
       align-items: flex-start;
       gap: var(--sp-3);
-      width: min(420px, 100%);
+      width: min(26.25rem, 100%);
       padding: var(--sp-4);
       border-radius: var(--radius);
       background: var(--c-surface-3);
@@ -71,11 +71,22 @@ import { Icon } from './icon/icon';
       margin: 0;
       font-size: var(--fs-sm);
     }
+    /* Full tap size, pulled into the toast's padding so the toast keeps its height. */
     .toast__close {
-      background: none;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: var(--tap);
+      height: var(--tap);
+      margin: calc(-1 * var(--sp-3)) calc(-1 * var(--sp-3)) calc(-1 * var(--sp-3)) 0;
       border: 0;
+      border-radius: var(--radius-sm);
+      background: none;
       color: var(--c-text-muted);
-      padding: 2px;
+    }
+    .toast__close:hover {
+      color: var(--c-text);
+      background: var(--c-surface-2);
     }
   `,
 })

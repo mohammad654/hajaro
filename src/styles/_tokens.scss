@@ -154,6 +154,8 @@ $bp-xl: 1440px;
     --shadow-glow:
       0 0 0 1px var(--c-accent-line), 0 18px 40px -18px rgb(var(--c-accent-rgb) / 35%);
     --focus-ring: 0 0 0 3px var(--c-bg), 0 0 0 5px var(--c-accent);
+    // Frosted glass behind the sticky header.
+    --blur: 14px;
 
     // Stacking order of fixed and sticky layers.
     --z-float: 90;

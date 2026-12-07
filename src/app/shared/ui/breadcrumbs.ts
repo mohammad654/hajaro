@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo/seo.service';
 import { breadcrumbSchema } from '../../core/seo/schema.builders';
@@ -30,13 +30,15 @@ export interface Crumb {
     </nav>
   `,
   styles: `
+    @use 'mixins' as *;
+
     ol {
+      @include list-reset;
       display: flex;
       flex-wrap: wrap;
-      gap: var(--sp-2);
-      list-style: none;
-      margin: 0 0 var(--sp-5);
-      padding: 0;
+      align-items: center;
+      gap: 0 var(--sp-2);
+      margin-bottom: var(--sp-5);
       font-size: var(--fs-xs);
       letter-spacing: var(--tracking);
       text-transform: uppercase;
@@ -50,6 +52,8 @@ export interface Crumb {
     a {
       color: var(--c-text-muted);
       text-decoration: none;
+
+      @include touch-link;
     }
     a:hover {
       color: var(--c-accent);
@@ -64,9 +68,10 @@ export class Breadcrumbs {
   /** Items after "Home" — Home is prepended automatically. */
   readonly items = input.required<readonly Crumb[]>();
 
-  protected trail(): readonly Crumb[] {
-    return [{ label: $localize`Home`, url: '/' }, ...this.items()];
-  }
+  protected readonly trail = computed<readonly Crumb[]>(() => [
+    { label: $localize`Home`, url: '/' },
+    ...this.items(),
+  ]);
 
   constructor() {
     effect(() => {
