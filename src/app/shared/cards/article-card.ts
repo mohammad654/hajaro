@@ -70,5 +70,7 @@ import { MediaFrame } from '../ui/media-frame';
 export class ArticleCard {
   readonly article = input.required<Article>();
   protected readonly photo = computed(() => articlePhoto(this.article()));
-  protected readonly categoryLabel = computed(() => ARTICLE_CATEGORY_LABELS[this.article().category]);
+  protected readonly categoryLabel = computed(
+    () => ARTICLE_CATEGORY_LABELS[this.article().category],
+  );
 }

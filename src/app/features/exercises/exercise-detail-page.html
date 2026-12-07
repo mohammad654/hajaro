@@ -181,11 +181,7 @@
   @if (related().length) {
     @defer (hydrate on viewport) {
       <section app-section alt aria-labelledby="related-title">
-        <app-section-heading
-          i18n-title
-          title="Related exercises"
-          headingId="related-title"
-        />
+        <app-section-heading i18n-title title="Related exercises" headingId="related-title" />
         <div class="grid grid--3 reveal-group">
           @for (r of related(); track r.id) {
             <app-exercise-card [exercise]="r" />

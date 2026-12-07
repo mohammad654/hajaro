@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -66,18 +73,20 @@ export class LoginPage {
   private authenticate(request: ReturnType<AuthService['login']>): void {
     this.loading.set(true);
     this.error.set('');
-    request.pipe(
-      finalize(() => this.loading.set(false)),
-      takeUntilDestroyed(this.destroyRef),
-    ).subscribe({
-      next: (user: AuthUser) => void this.router.navigateByUrl(this.safeReturnUrl(user)),
-      error: (e: unknown) =>
-        this.error.set(
-          e instanceof ApiError
-            ? e.message
-            : $localize`Sign-in failed. Check your email and password and try again.`,
-        ),
-    });
+    request
+      .pipe(
+        finalize(() => this.loading.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (user: AuthUser) => void this.router.navigateByUrl(this.safeReturnUrl(user)),
+        error: (e: unknown) =>
+          this.error.set(
+            e instanceof ApiError
+              ? e.message
+              : $localize`Sign-in failed. Check your email and password and try again.`,
+          ),
+      });
   }
 
   /** Only allow same-site relative redirects (prevents open-redirect attacks). */

@@ -41,9 +41,7 @@ const SHOW_AFTER = 300;
       right: calc(
         var(--float-edge) + (var(--fab) - var(--tap)) / 2 + env(safe-area-inset-right, 0px)
       );
-      bottom: calc(
-        var(--float-edge) + var(--fab) + var(--sp-3) + env(safe-area-inset-bottom, 0px)
-      );
+      bottom: calc(var(--float-edge) + var(--fab) + var(--sp-3) + env(safe-area-inset-bottom, 0px));
       z-index: var(--z-float);
       display: grid;
       place-items: center;

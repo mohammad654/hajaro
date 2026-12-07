@@ -72,6 +72,9 @@ export class WorkoutDayTable {
   readonly day = input.required<WorkoutDay>();
 
   protected readonly rows = computed(() =>
-    this.day().exercises.map((item) => ({ ...item, exercise: this.exercises.get(item.exerciseId) })),
+    this.day().exercises.map((item) => ({
+      ...item,
+      exercise: this.exercises.get(item.exerciseId),
+    })),
   );
 }

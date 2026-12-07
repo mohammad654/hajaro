@@ -58,10 +58,10 @@ import { NgOptimizedImage } from '@angular/common';
       background:
         radial-gradient(80% 60% at 50% 30%, var(--c-accent-soft), transparent 70%),
         repeating-linear-gradient(
-            135deg,
-            var(--c-hover-tint) 0 var(--bw-thick),
-            transparent var(--bw-thick) var(--sp-4)
-          ),
+          135deg,
+          var(--c-hover-tint) 0 var(--bw-thick),
+          transparent var(--bw-thick) var(--sp-4)
+        ),
         var(--c-surface);
     }
     .frame__mark {

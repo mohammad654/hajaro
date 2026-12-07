@@ -169,9 +169,7 @@
           <ul class="examples">
             @for (exercise of exampleExercises(); track exercise.id) {
               <li>
-                <a [routerLink]="['/exercises', exercise.slug] | localePath">{{
-                  exercise.name
-                }}</a>
+                <a [routerLink]="['/exercises', exercise.slug] | localePath">{{ exercise.name }}</a>
               </li>
             }
           </ul>
@@ -183,11 +181,7 @@
   @if (related().length) {
     @defer (hydrate on viewport) {
       <section app-section alt aria-labelledby="related-title">
-        <app-section-heading
-          i18n-title
-          title="Related programs"
-          headingId="related-title"
-        />
+        <app-section-heading i18n-title title="Related programs" headingId="related-title" />
         <div class="grid grid--3 reveal-group">
           @for (p of related(); track p.id) {
             <app-program-card [program]="p" />
