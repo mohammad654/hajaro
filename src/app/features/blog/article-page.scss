@@ -3,13 +3,10 @@
 .article__header {
   padding: var(--sp-8) 0 var(--sp-6);
 
+  // Long article titles read better a step below the page-title size.
   h1 {
-    font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem);
+    font-size: var(--fs-2xl);
     margin-top: var(--sp-4);
-  }
-
-  .badge {
-    text-decoration: none;
   }
 }
 
@@ -52,9 +49,7 @@
   }
 
   ol {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+    @include list-reset;
     display: grid;
     gap: var(--sp-2);
     font-size: var(--fs-sm);
@@ -68,6 +63,8 @@
     color: var(--c-text-muted);
     text-decoration: none;
 
+    @include touch-link;
+
     &:hover {
       color: var(--c-accent);
     }
@@ -75,24 +72,13 @@
 }
 
 .toc__title {
-  font-size: var(--fs-xs);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--c-text-subtle);
-}
-
-.article__body {
-  h2,
-  h3 {
-    scroll-margin-top: calc(var(--header-h) + var(--sp-4));
-  }
+  @include meta-label;
 }
 
 .callout {
   margin: var(--sp-6) 0;
   padding: var(--sp-5);
-  border-left: 3px solid var(--c-accent);
+  border-left: var(--border-accent);
   border-radius: 0 var(--radius) var(--radius) 0;
   background: var(--c-accent-soft);
   color: var(--c-text);
@@ -109,11 +95,4 @@
   border-top: var(--border);
   display: grid;
   gap: var(--sp-5);
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0;
 }

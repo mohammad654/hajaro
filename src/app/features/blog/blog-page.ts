@@ -5,7 +5,7 @@ import {
   effect,
   inject,
   input,
-  signal,
+  linkedSignal,
 } from '@angular/core';
 import { LocationStrategy } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -15,16 +15,17 @@ import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { SeoService } from '../../core/seo/seo.service';
 import { ArticleCard } from '../../shared/cards/article-card';
 import { CtaSection } from '../../shared/ui/cta-section';
+import { toOptions } from '../../shared/forms/options';
 import { PageHero } from '../../shared/ui/page-hero';
 import { Paginator, paginate } from '../../shared/ui/paginator';
-import { canonicalSlug, lp } from '../../core/i18n/current-locale';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { Section } from '../../shared/ui/section';
+import { LocalePathPipe, canonicalSlug, lp } from '../../core/i18n/current-locale';
 
 const PAGE_SIZE = 9;
 
 @Component({
   selector: 'app-blog-page',
-  imports: [LocalePathPipe, RouterLink, PageHero, ArticleCard, Paginator, CtaSection],
+  imports: [LocalePathPipe, RouterLink, PageHero, ArticleCard, Paginator, CtaSection, Section],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -35,54 +36,44 @@ const PAGE_SIZE = 9;
       lead="Practical articles on strength training, building muscle and eating for performance, written by a coach who trains every day."
       [breadcrumbs]="crumbs()"
       imageSrc="images/home/dumbbells-apples-clipboard-flat-lay.webp"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 50%"
     />
 
-    <section class="section section--tight">
-      <div class="container">
-        <nav class="categories" i18n-aria-label aria-label="Blog categories">
+    <section app-section tight>
+      <nav class="chip-row" i18n-aria-label aria-label="Blog categories">
+        @for (chip of chips; track chip.path) {
+          @let active = activeKey() === chip.key;
           <a
             class="chip"
-            [attr.href]="href('/blog')"
-            (click)="go($event, '/blog')"
-            [class.is-active]="!category()"
-            [attr.aria-current]="!category() ? 'page' : null"
-            i18n
-            >All</a
+            [attr.href]="chip.href"
+            (click)="go($event, chip.path)"
+            [class.is-active]="active"
+            [attr.aria-current]="active ? 'page' : null"
+            >{{ chip.label }}</a
           >
-          @for (c of categories; track c[0]) {
-            <a
-              class="chip"
-              [attr.href]="href('/blog/category/' + c[0])"
-              (click)="go($event, '/blog/category/' + c[0])"
-              [class.is-active]="category() === c[0]"
-              [attr.aria-current]="category() === c[0] ? 'page' : null"
-              >{{ c[1] }}</a
-            >
-          }
-        </nav>
-
-        @if (visible().length) {
-          <div class="grid grid--3 reveal-group">
-            @for (article of visible(); track article.id) {
-              <app-article-card [article]="article" />
-            }
-          </div>
-          <app-paginator
-            [page]="page()"
-            [pageSize]="pageSize"
-            [total]="filtered().length"
-            (pageChange)="page.set($event)"
-          />
-        } @else {
-          <div class="card empty">
-            <h2 i18n>No articles in this category yet</h2>
-            <p class="text-muted" i18n>Have a look at all articles in the meantime.</p>
-            <a class="btn" [routerLink]="'/blog' | localePath" i18n>All articles</a>
-          </div>
         }
-      </div>
+      </nav>
+
+      @if (visible().length) {
+        <div class="grid grid--3 reveal-group">
+          @for (article of visible(); track article.id) {
+            <app-article-card [article]="article" />
+          }
+        </div>
+        <app-paginator
+          [page]="page()"
+          [pageSize]="pageSize"
+          [total]="filtered().length"
+          (pageChange)="page.set($event)"
+        />
+      } @else {
+        <div class="card empty-state">
+          <h2 i18n>No articles in this category yet</h2>
+          <p class="text-muted" i18n>Have a look at all articles in the meantime.</p>
+          <a class="btn" [routerLink]="'/blog' | localePath" i18n>All articles</a>
+        </div>
+      }
     </section>
 
     @defer (hydrate on viewport) {
@@ -94,20 +85,6 @@ const PAGE_SIZE = 9;
         i18n-text
         text="I turn what you read into a plan written for you, with feedback every week."
       />
-    }
-  `,
-  styles: `
-    .categories {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-2);
-      margin-bottom: var(--sp-6);
-    }
-    .categories .chip {
-      text-decoration: none;
-    }
-    .empty {
-      text-align: center;
     }
   `,
 })
@@ -126,18 +103,22 @@ export class BlogPage {
     return param === undefined ? undefined : canonicalSlug(param);
   });
 
-  protected readonly categories = Object.entries(ARTICLE_CATEGORY_LABELS) as [
-    ArticleCategory,
-    string,
-  ][];
   protected readonly pageSize = PAGE_SIZE;
-  protected readonly page = signal(1);
+  /** Back to the first page whenever the category changes. */
+  protected readonly page = linkedSignal({ source: () => this.category(), computation: () => 1 });
+
+  /** "All" plus one chip per category; the key is '' for all articles. */
+  protected readonly chips = [
+    { key: '', label: $localize`All`, path: '/blog' },
+    ...toOptions(ARTICLE_CATEGORY_LABELS).map((c) => ({
+      key: c.value,
+      label: c.label,
+      path: `/blog/category/${c.value}`,
+    })),
+  ].map((chip) => ({ ...chip, href: this.locationStrategy.prepareExternalUrl(lp(chip.path)) }));
+  protected readonly activeKey = computed(() => this.category() ?? '');
 
   /** Category chips switch the list without jumping back to the top of the page. */
-  protected href(canonicalPath: string): string {
-    return this.locationStrategy.prepareExternalUrl(lp(canonicalPath));
-  }
-
   protected go(event: MouseEvent, canonicalPath: string): void {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
       return;

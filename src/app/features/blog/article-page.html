@@ -6,7 +6,7 @@
         <a
           class="badge badge--accent"
           [routerLink]="['/blog/category', article.category] | localePath"
-          >{{ article.category | label: categories }}</a
+          >{{ categoryLabel() }}</a
         >
         <h1>{{ article.title }}</h1>
         <p class="lead">{{ article.excerpt }}</p>
@@ -46,8 +46,8 @@
         [position]="image()?.position ?? 'center'"
         ratio="16 / 9"
         [priority]="true"
-        [monogram]="(article.category | label: categories).slice(0, 1)"
-        [caption]="article.category | label: categories"
+        [monogram]="categoryLabel().slice(0, 1)"
+        [caption]="categoryLabel()"
         sizes="(min-width: 768px) 60vw, 100vw"
       />
     </div>
@@ -107,7 +107,7 @@
                 } @else {
                   <a
                     class="link-arrow"
-                    [href]="block.href!"
+                    [attr.href]="block.href"
                     target="_blank"
                     rel="noopener noreferrer"
                     >{{ block.text }}</a
@@ -119,7 +119,7 @@
         }
 
         <footer class="article__footer">
-          <p class="tags">
+          <p class="tag-list">
             @for (tag of article.tags; track tag) {
               <span class="badge">#{{ tag }}</span>
             }
@@ -136,18 +136,20 @@
   </article>
 
   @if (related().length) {
-    <section class="section section--alt" aria-labelledby="related-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="related-title" i18n>Related articles</h2>
-        </div>
+    @defer (hydrate on viewport) {
+      <section app-section alt aria-labelledby="related-title">
+        <app-section-heading
+          i18n-title
+          title="Related articles"
+          headingId="related-title"
+        />
         <div class="grid grid--3 reveal-group">
           @for (r of related(); track r.id) {
             <app-article-card [article]="r" />
           }
         </div>
-      </div>
-    </section>
+      </section>
+    }
   }
 
   @defer (hydrate on viewport) {

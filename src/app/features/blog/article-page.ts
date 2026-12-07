@@ -8,14 +8,14 @@ import { articleSchema } from '../../core/seo/schema.builders';
 import { SeoService } from '../../core/seo/seo.service';
 import { articlePhoto } from '../../core/data/photos.data';
 import { ArticleCard } from '../../shared/cards/article-card';
-import { LabelPipe } from '../../shared/pipes/format.pipes';
 import { Breadcrumbs } from '../../shared/ui/breadcrumbs';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { MediaFrame } from '../../shared/ui/media-frame';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { NotFoundContent } from '../not-found/not-found-content';
 import { ShareLinks } from './share-links';
-import { canonicalSlug } from '../../core/i18n/current-locale';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { LocalePathPipe, canonicalSlug } from '../../core/i18n/current-locale';
 
 type HeadingBlock = Extract<ArticleBlock, { type: 'h2' | 'h3' }>;
 
@@ -43,13 +43,14 @@ function internalRoute(href: string): ViewBlock['route'] {
     LocalePathPipe,
     RouterLink,
     DatePipe,
-    LabelPipe,
     Breadcrumbs,
     MediaFrame,
     ArticleCard,
     CtaSection,
     NotFoundContent,
     ShareLinks,
+    Section,
+    SectionHeading,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './article-page.html',
@@ -62,8 +63,11 @@ export class ArticlePage {
 
   readonly slug = input.required<string>();
 
-  protected readonly categories = ARTICLE_CATEGORY_LABELS;
   protected readonly article = computed(() => this.articles.bySlug(canonicalSlug(this.slug())));
+  protected readonly categoryLabel = computed(() => {
+    const article = this.article();
+    return article ? ARTICLE_CATEGORY_LABELS[article.category] : '';
+  });
   protected readonly image = computed(() => {
     const article = this.article();
     return article ? articlePhoto(article) : null;

@@ -27,17 +27,13 @@ import { Icon } from '../../shared/ui/icon/icon';
     </div>
   `,
   styles: `
+    @use 'mixins' as *;
+
     .share__title {
-      font-size: var(--fs-xs);
-      font-weight: var(--fw-semibold);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
-      color: var(--c-text-subtle);
+      @include meta-label;
     }
     ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+      @include list-reset;
       display: flex;
       flex-wrap: wrap;
       gap: var(--sp-2);
