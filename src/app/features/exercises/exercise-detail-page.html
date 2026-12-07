@@ -5,7 +5,7 @@
     [lead]="exercise.summary"
     [breadcrumbs]="breadcrumbs()"
   >
-    <div class="cluster hero-tags">
+    <div class="cluster">
       <span class="badge badge--accent">{{ exercise.difficulty | label: difficultyLabels }}</span>
       @for (item of exercise.equipment; track item) {
         <span class="badge">{{ item | label: equipmentLabels }}</span>

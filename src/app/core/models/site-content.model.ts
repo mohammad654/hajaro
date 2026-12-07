@@ -42,3 +42,8 @@ export interface PageSeo {
   readonly title: string;
   readonly description: string;
 }
+
+/** "Detail · 2021", or only the detail when there is no year. */
+export function credentialDetail(item: CredentialItem): string {
+  return item.year ? `${item.detail} · ${item.year}` : item.detail;
+}

@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { ICONS, IconName } from './icons';
+import { FILLED_ICONS, ICONS } from './icons';
+
+const STROKE_PATHS: Readonly<Record<string, readonly string[]>> = ICONS;
+const FILLED_PATHS: Readonly<Record<string, readonly string[]>> = FILLED_ICONS;
 
 @Component({
   selector: 'app-icon',
@@ -9,8 +12,8 @@ import { ICONS, IconName } from './icons';
       [attr.width]="size()"
       [attr.height]="size()"
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
+      [attr.fill]="filled() ? 'currentColor' : 'none'"
+      [attr.stroke]="filled() ? 'none' : 'currentColor'"
       stroke-width="1.75"
       stroke-linecap="round"
       stroke-linejoin="round"
@@ -33,13 +36,14 @@ import { ICONS, IconName } from './icons';
   `,
 })
 export class Icon {
-  /** Accepts any string so data-driven icon names work; unknown names render nothing. */
-  readonly name = input.required<IconName | string>();
+  /** An IconName; any string is accepted so data-driven names work. Unknown names render nothing. */
+  readonly name = input.required<string>();
   readonly size = input<number>(20);
   /** Provide a label only when the icon conveys meaning on its own. */
   readonly label = input<string>('');
 
+  protected readonly filled = computed(() => Object.hasOwn(FILLED_PATHS, this.name()));
   protected readonly paths = computed<readonly string[]>(
-    () => (ICONS as Record<string, readonly string[]>)[this.name()] ?? [],
+    () => STROKE_PATHS[this.name()] ?? FILLED_PATHS[this.name()] ?? [],
   );
 }

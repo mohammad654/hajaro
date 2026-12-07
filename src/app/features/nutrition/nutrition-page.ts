@@ -26,7 +26,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       [imageBackground]="true"
       imagePosition="center 60%"
     >
-      <div class="cluster hero-ctas">
+      <div class="cluster">
         <a class="btn btn--primary" [routerLink]="'/nutrition/calculators' | localePath" i18n
           >Open the calculators</a
         >
@@ -94,9 +94,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
   `,
   styles: `
-    .hero-ctas {
-      margin-top: var(--sp-6);
-    }
     .toc {
       margin-bottom: var(--sp-6);
     }

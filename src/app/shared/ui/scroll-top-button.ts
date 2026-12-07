@@ -37,10 +37,14 @@ const SHOW_AFTER = 300;
 
     .to-top {
       position: fixed;
-      /* Centred above the 3.5rem WhatsApp circle on phones. */
-      right: calc(var(--sp-4) + (3.5rem - var(--tap)) / 2 + env(safe-area-inset-right, 0px));
-      bottom: calc(var(--sp-4) + 3.5rem + var(--sp-3) + env(safe-area-inset-bottom, 0px));
-      z-index: 90;
+      /* Centred above the WhatsApp circle on phones. */
+      right: calc(
+        var(--float-edge) + (var(--fab) - var(--tap)) / 2 + env(safe-area-inset-right, 0px)
+      );
+      bottom: calc(
+        var(--float-edge) + var(--fab) + var(--sp-3) + env(safe-area-inset-bottom, 0px)
+      );
+      z-index: var(--z-float);
       display: grid;
       place-items: center;
       width: var(--tap);
@@ -82,7 +86,7 @@ const SHOW_AFTER = 300;
     /* From the tablet breakpoint the WhatsApp button is a wider pill; line up the right edges. */
     @include up($bp-md) {
       .to-top {
-        right: calc(var(--sp-4) + env(safe-area-inset-right, 0px));
+        right: calc(var(--float-edge) + env(safe-area-inset-right, 0px));
       }
     }
     :host-context(body.is-scroll-locked) .to-top {

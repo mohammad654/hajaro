@@ -37,7 +37,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       line-height: var(--lh-none);
       margin: 0;
       color: transparent;
-      -webkit-text-stroke: 2px var(--c-accent-line);
+      -webkit-text-stroke: var(--bw-thick) var(--c-accent-line);
     }
     .lead {
       margin-inline: auto;

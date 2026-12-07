@@ -139,6 +139,8 @@ $bp-xl: 1440px;
     // ---------- Shape & depth ----------
     --bw: 1px;
     --bw-thick: 2px;
+    // Outlined display numerals and monograms (text stroke).
+    --bw-outline: 1.5px;
     --border: var(--bw) solid var(--c-border);
     --border-strong: var(--bw) solid var(--c-border-strong);
     --border-accent: var(--bw-thick) solid var(--c-accent);

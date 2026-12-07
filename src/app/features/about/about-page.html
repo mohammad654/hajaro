@@ -4,17 +4,17 @@
   [lead]="content().trainerShortBio"
   [breadcrumbs]="breadcrumbs"
   imageSrc="images/home/empty-gym-rig-rings.webp"
-  [imageBackground]="true"
+  imageBackground
   imagePosition="right 60%"
 />
 
-<section class="section" aria-labelledby="bio-title">
-  <div class="container split split--top">
+<section app-section aria-labelledby="bio-title">
+  <div class="split bio">
     <app-media-frame
-      class="about-photo sticky-aside"
+      class="bio__photo sticky-aside"
       [src]="photo().src"
       [alt]="photo().alt"
-      [position]="photo().position"
+      [position]="photo().position ?? 'center'"
       ratio="4 / 5"
       [caption]="content().trainerName"
       sizes="(min-width: 1024px) 40vw, 100vw"
@@ -42,83 +42,80 @@
   </div>
 </section>
 
-<section class="section section--alt" aria-labelledby="method-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow" i18n>How I work</p>
-      <h2 id="method-title" i18n>The same four steps, a different plan for each person</h2>
-      <p i18n>
-        Everyone goes through the same process. What happens inside each step depends on you.
-      </p>
-    </div>
-    <ol class="method grid grid--4 reveal-group">
-      @for (pillar of content().methodology; track pillar.title; let i = $index) {
-        <li class="card method__step">
-          <div class="method__head">
-            <span class="method__num" aria-hidden="true">{{ i + 1 }}</span>
-            <span class="icon-tile" aria-hidden="true">
-              <app-icon [name]="methodIcons[i] ?? 'check'" [size]="24" />
-            </span>
-          </div>
-          <h3>{{ pillar.title }}</h3>
-          <p class="text-muted text-small">{{ pillar.description }}</p>
-        </li>
-      }
-    </ol>
-  </div>
+<section app-section alt aria-labelledby="method-title">
+  <app-section-heading
+    i18n-eyebrow
+    eyebrow="How I work"
+    i18n-title
+    title="The same four steps, a different plan for each person"
+    headingId="method-title"
+  >
+    <p i18n>
+      Everyone goes through the same process. What happens inside each step depends on you.
+    </p>
+  </app-section-heading>
+  <ol class="method grid grid--4 reveal-group">
+    @for (step of methodSteps(); track step.title; let i = $index) {
+      <li class="card">
+        <div class="method__head" aria-hidden="true">
+          <span class="method__num">{{ i + 1 }}</span>
+          <span class="icon-tile"><app-icon [name]="step.icon" [size]="24" /></span>
+        </div>
+        <h3 class="card__title">{{ step.title }}</h3>
+        <p class="text-muted text-small">{{ step.description }}</p>
+      </li>
+    }
+  </ol>
 </section>
 
 @if (credentialGroups().length) {
-  <section class="section" aria-labelledby="credentials-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" i18n>Experience</p>
-        <h2 id="credentials-title" i18n>Qualifications and achievements</h2>
-      </div>
-      <div class="grid grid--3 reveal-group">
-        @for (group of credentialGroups(); track group.title) {
-          <div class="card">
-            <h3>{{ group.title }}</h3>
-            <ul class="credential-list">
-              @for (item of group.items; track item.title) {
-                <li>
-                  <strong>{{ item.title }}</strong><span
-                    >{{ item.detail }}
-                    @if (item.year) {
-                      · {{ item.year }}
-                    }
-                  </span>
-                </li>
-              }
-            </ul>
-          </div>
-        }
-      </div>
+  <section app-section aria-labelledby="credentials-title">
+    <app-section-heading
+      i18n-eyebrow
+      eyebrow="Experience"
+      i18n-title
+      title="Qualifications and achievements"
+      headingId="credentials-title"
+    />
+    <div class="grid grid--3 reveal-group">
+      @for (group of credentialGroups(); track group.title) {
+        <div class="card">
+          <h3 class="card__title">{{ group.title }}</h3>
+          <ul class="accent-list">
+            @for (item of group.items; track item.title) {
+              <li>
+                <strong>{{ item.title }}</strong>
+                <span>{{ item.detail }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </div>
   </section>
 }
 
-<section class="section section--alt" aria-labelledby="why-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow" i18n>Why train with me</p>
-      <h2 id="why-title" i18n>What you can expect</h2>
-    </div>
-    <div class="grid grid--4 reveal-group">
-      @for (reason of reasons; track reason.title) {
-        <div class="card card--flat">
-          <span class="icon-tile reason__icon" aria-hidden="true">
-            <app-icon [name]="reason.icon" [size]="24" />
-          </span>
-          <h3 class="card__title">{{ reason.title }}</h3>
-          <p class="text-muted text-small">{{ reason.text }}</p>
-        </div>
-      }
-    </div>
-    <p class="about__links">
-      <a [routerLink]="'/services' | localePath" class="link-arrow" i18n>See coaching services</a>
-      <a [routerLink]="'/pricing' | localePath" class="link-arrow" i18n>See packages and prices</a>
-    </p>
+<section app-section alt aria-labelledby="why-title">
+  <app-section-heading
+    i18n-eyebrow
+    eyebrow="Why train with me"
+    i18n-title
+    title="What you can expect"
+    headingId="why-title"
+  />
+  <div class="grid grid--4 reveal-group">
+    @for (reason of reasons; track reason.title) {
+      <div class="card card--flat">
+        <span class="icon-tile reason__icon" aria-hidden="true">
+          <app-icon [name]="reason.icon ?? 'check'" [size]="24" />
+        </span>
+        <h3 class="card__title">{{ reason.title }}</h3>
+        <p class="text-muted text-small">{{ reason.text }}</p>
+      </div>
+    }
+  </div>
+  <div class="section-foot">
+    <a [routerLink]="'/services' | localePath" class="link-arrow" i18n>See coaching services</a>
   </div>
 </section>
 

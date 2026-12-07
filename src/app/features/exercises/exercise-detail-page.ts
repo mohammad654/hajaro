@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { EXERCISE_PHOTOS } from '../../core/data/photos.data';
 import { ExerciseStore } from '../../core/data-access/exercise.store';
 import { MuscleStore } from '../../core/data-access/muscle.store';
 import {
@@ -23,14 +24,6 @@ import { canonicalSlug } from '../../core/i18n/current-locale';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 const RELATED_LIMIT = 3;
-
-/** Display photos by exercise slug. Kept out of the seed data so structured data stays unchanged. */
-const EXERCISE_PHOTOS: Readonly<Record<string, { readonly src: string; readonly alt: string }>> = {
-  'dumbbell-curl': {
-    src: 'images/home/images.jpeg',
-    alt: $localize`Muscular man curling a heavy dumbbell`,
-  },
-};
 
 @Component({
   selector: 'app-exercise-detail-page',

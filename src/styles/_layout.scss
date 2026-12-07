@@ -41,13 +41,10 @@
     }
   }
 
-  p {
+  // Not the eyebrow: it keeps its own small accent style.
+  p:not(.eyebrow) {
     color: var(--c-text-muted);
     font-size: var(--fs-md);
-  }
-
-  > :last-child {
-    margin-bottom: 0;
   }
 }
 

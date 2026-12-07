@@ -6,7 +6,8 @@ import { ARTICLE_CATEGORY_LABELS, ArticleBlock } from '../../core/models';
 import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { articleSchema } from '../../core/seo/schema.builders';
 import { SeoService } from '../../core/seo/seo.service';
-import { ArticleCard, articleImage } from '../../shared/cards/article-card';
+import { articlePhoto } from '../../core/data/photos.data';
+import { ArticleCard } from '../../shared/cards/article-card';
 import { LabelPipe } from '../../shared/pipes/format.pipes';
 import { Breadcrumbs } from '../../shared/ui/breadcrumbs';
 import { CtaSection } from '../../shared/ui/cta-section';
@@ -65,7 +66,7 @@ export class ArticlePage {
   protected readonly article = computed(() => this.articles.bySlug(canonicalSlug(this.slug())));
   protected readonly image = computed(() => {
     const article = this.article();
-    return article ? articleImage(article) : null;
+    return article ? articlePhoto(article) : null;
   });
   protected readonly blocks = computed<readonly ViewBlock[]>(() =>
     (this.article()?.body ?? []).map((block: ViewBlock) =>

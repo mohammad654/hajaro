@@ -1,32 +1,28 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MUSCLE_PREVIEW_PHOTOS } from '../../../core/data/photos.data';
 import { LocalePathPipe } from '../../../core/i18n/current-locale';
 import { MuscleId } from '../../../core/models';
 import { AnatomyFigure } from '../../../shared/anatomy/anatomy-figure';
 import { MediaFrame } from '../../../shared/ui/media-frame';
+import { Section } from '../../../shared/ui/section';
 
-const MUSCLE_PHOTOS = [
-  {
-    src: 'images/home/iamfosna-man-7847247_1920.jpg',
-    alt: $localize`Tattooed man gripping a barbell in a rack, seen from behind`,
-  },
-  {
-    src: 'images/home/gomateyfitness-woman-9400023_1920.png',
-    alt: $localize`Woman doing a seated dumbbell shoulder press in a gym`,
-  },
-  {
-    src: 'images/home/bdmh-man-9330135_1920.jpg',
-    alt: $localize`Bodybuilder seen from behind with arms spread, showing back and shoulders`,
-  },
-] as const;
+const FRONT_FOCUS: readonly MuscleId[] = [
+  'chest',
+  'side-delts',
+  'front-delts',
+  'rectus-abdominis',
+  'quadriceps',
+];
+const BACK_FOCUS: readonly MuscleId[] = ['lats', 'traps', 'glutes', 'hamstrings', 'rear-delts'];
 
 @Component({
   selector: 'app-home-muscles',
-  imports: [LocalePathPipe, RouterLink, AnatomyFigure, MediaFrame],
+  imports: [LocalePathPipe, RouterLink, AnatomyFigure, MediaFrame, Section],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section section--alt" aria-labelledby="muscles-title">
-      <div class="container split">
+    <section app-section alt aria-labelledby="muscles-title">
+      <div class="split">
         <div class="muscles__figures" aria-hidden="true">
           <app-anatomy-figure view="front" [primary]="frontFocus" [animated]="true" />
           <app-anatomy-figure
@@ -84,19 +80,7 @@ const MUSCLE_PHOTOS = [
   `,
 })
 export class HomeMuscles {
-  protected readonly photos = MUSCLE_PHOTOS;
-  protected readonly frontFocus: readonly MuscleId[] = [
-    'chest',
-    'side-delts',
-    'front-delts',
-    'rectus-abdominis',
-    'quadriceps',
-  ];
-  protected readonly backFocus: readonly MuscleId[] = [
-    'lats',
-    'traps',
-    'glutes',
-    'hamstrings',
-    'rear-delts',
-  ];
+  protected readonly photos = MUSCLE_PREVIEW_PHOTOS;
+  protected readonly frontFocus = FRONT_FOCUS;
+  protected readonly backFocus = BACK_FOCUS;
 }

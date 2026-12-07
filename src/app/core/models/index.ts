@@ -7,3 +7,4 @@ export * from './article.model';
 export * from './client.model';
 export * from './workout-log.model';
 export * from './site-content.model';
+export * from './content.model';

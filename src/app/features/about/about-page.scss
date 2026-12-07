@@ -1,6 +1,7 @@
 @use 'mixins' as *;
 
-.split--top {
+// Photo column narrower than the text, so the story reads at a comfortable width.
+.bio {
   align-items: start;
 
   @include up($bp-lg) {
@@ -8,8 +9,8 @@
   }
 }
 
-.about-photo {
-  max-width: 440px;
+.bio__photo {
+  max-width: 27.5rem;
 
   @include up($bp-lg) {
     max-width: none;
@@ -17,9 +18,14 @@
 }
 
 .method {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  @include list-reset;
+}
+
+.method__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-5);
 }
 
 .method__num {
@@ -33,43 +39,6 @@
   font-family: var(--font-display);
   font-weight: var(--fw-bold);
   font-size: var(--fs-lg);
-}
-
-.method__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--sp-5);
-}
-
-.method h3 {
-  font-size: var(--fs-lg);
-}
-
-.credential-list {
-  list-style: none;
-  padding: 0;
-  margin: var(--sp-4) 0 0;
-  display: grid;
-  gap: var(--sp-3);
-
-  li {
-    display: grid;
-    padding-left: var(--sp-3);
-    border-left: var(--border-accent);
-  }
-
-  span {
-    color: var(--c-text-muted);
-    font-size: var(--fs-sm);
-  }
-}
-
-.about__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
-  margin-top: var(--sp-7);
 }
 
 .reason__icon {

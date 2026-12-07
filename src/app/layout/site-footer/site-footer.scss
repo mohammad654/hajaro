@@ -3,8 +3,18 @@
 .footer {
   background: var(--c-bg-elevated);
   border-top: var(--border);
-  padding: var(--sp-8) 0 var(--sp-6);
+  // The bottom keeps clear of the floating WhatsApp button; on phones the legal text is full
+  // width, so it also keeps clear of the back-to-top button stacked above it.
+  padding-top: var(--sp-8);
+  padding-bottom: calc(var(--sp-6) + var(--fab) + var(--sp-4) + env(safe-area-inset-bottom, 0px));
   font-size: var(--fs-sm);
+
+  @include down($bp-md) {
+    padding-bottom: calc(
+      var(--sp-6) + var(--fab) + var(--sp-3) + var(--tap) + var(--sp-4) +
+        env(safe-area-inset-bottom, 0px)
+    );
+  }
 }
 
 .footer__top {
@@ -21,6 +31,10 @@
 }
 
 .footer__brand {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+
   @include up($bp-md) {
     grid-column: 1 / -1;
   }
@@ -30,6 +44,7 @@
   }
 
   p {
+    margin: 0;
     color: var(--c-text-muted);
     max-width: 38ch;
   }
@@ -37,53 +52,20 @@
 
 .footer__logo {
   --logo-h: 2.25rem;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  margin-bottom: var(--sp-4);
+  transform-origin: left center;
 }
 
 ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.footer__contact {
-  display: grid;
-  gap: var(--sp-2);
-  color: var(--c-text-muted);
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: var(--sp-2);
-  }
-
-  app-icon,
-  .footer__wa-icon {
-    flex-shrink: 0;
-    color: var(--c-accent);
-  }
-}
-
-// Leave room at the very bottom so the fixed WhatsApp button never covers the legal text. On
-// phones the text is full width, so also leave room for the back-to-top button stacked above it.
-.footer--has-wa {
-  padding-bottom: calc(var(--sp-6) + 3.5rem + var(--sp-4) + env(safe-area-inset-bottom, 0px));
-
-  @include down($bp-md) {
-    padding-bottom: calc(
-      var(--sp-6) + 3.5rem + var(--sp-3) + var(--tap) + var(--sp-4) +
-        env(safe-area-inset-bottom, 0px)
-    );
-  }
+  @include list-reset;
 }
 
 .footer__social {
   display: flex;
   gap: var(--sp-2);
-  margin-top: var(--sp-4);
 
   a {
     display: grid;
@@ -112,17 +94,19 @@ ul {
 
 .footer__col li + li {
   margin-top: var(--sp-2);
+
+  @media (pointer: coarse) {
+    margin-top: 0;
+  }
 }
 
-.footer__col a,
-.footer__contact a {
+.footer__col a {
   display: inline-block;
   color: var(--c-text-muted);
   text-decoration: none;
   transform-origin: left center;
-  transition:
-    color var(--dur-fast) var(--ease),
-    transform var(--dur-fast) var(--ease);
+
+  @include touch-link;
 
   &:hover {
     color: var(--c-accent);
@@ -130,6 +114,7 @@ ul {
 }
 
 .footer__logo,
+.footer__col a,
 .footer__social a {
   transition:
     color var(--dur-fast) var(--ease),
@@ -137,14 +122,9 @@ ul {
     transform var(--dur-fast) var(--ease);
 }
 
-.footer__logo {
-  transform-origin: left center;
-}
-
 // Grow slightly on hover — only for real pointers, so taps on touch screens don't leave it stuck.
 @media (hover: hover) {
   .footer__col a:hover,
-  .footer__contact a:hover,
   .footer__logo:hover {
     transform: scale(1.08);
   }
@@ -155,32 +135,19 @@ ul {
 }
 
 .footer__bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-4);
+  display: grid;
+  gap: var(--sp-2);
   margin-top: var(--sp-8);
   padding-top: var(--sp-5);
   border-top: var(--border);
   color: var(--c-text-subtle);
   font-size: var(--fs-xs);
 
-  @include up($bp-md) {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
   p {
     margin: 0;
   }
 }
 
-.footer__bottom-text {
-  display: grid;
-  gap: var(--sp-2);
-}
-
 .footer__legal {
-  max-width: 90ch;
+  max-width: var(--measure);
 }

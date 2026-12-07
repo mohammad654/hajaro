@@ -65,7 +65,7 @@ import { NgOptimizedImage } from '@angular/common';
       line-height: var(--lh-none);
       letter-spacing: var(--tracking);
       color: transparent;
-      -webkit-text-stroke: 1.5px var(--c-accent-line);
+      -webkit-text-stroke: var(--bw-outline) var(--c-accent-line);
     }
     .frame__caption {
       font-size: var(--fs-xs);
