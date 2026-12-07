@@ -11,6 +11,8 @@ import { PackageCard } from '../../shared/cards/package-card';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { FaqList } from '../../shared/ui/faq-list';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 /** One row of cards on desktop. The first packages by their `order` are shown. */
@@ -23,7 +25,17 @@ type ComparisonKey = keyof Pick<
 
 @Component({
   selector: 'app-pricing-page',
-  imports: [LocalePathPipe, RouterLink, CurrencyPipe, PageHero, PackageCard, FaqList, CtaSection],
+  imports: [
+    LocalePathPipe,
+    RouterLink,
+    CurrencyPipe,
+    PageHero,
+    PackageCard,
+    FaqList,
+    CtaSection,
+    Section,
+    SectionHeading,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -35,90 +47,93 @@ type ComparisonKey = keyof Pick<
       lead="Prices are clear from the start. Pick a package, or ask me which one fits. Every package includes a plan written for you and access to the client dashboard."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/barbell-plate-rubber-floor.webp"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 45%"
     />
 
-    <section class="section" i18n-aria-label aria-label="Packages">
-      <div class="container packages reveal-group">
+    <section app-section i18n-aria-label aria-label="Packages">
+      <div class="packages reveal-group">
         @for (pkg of shown(); track pkg.id) {
-          <app-package-card [pkg]="pkg" [detailed]="true" />
+          <app-package-card [pkg]="pkg" />
         }
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="compare-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" i18n>Compare</p>
-          <h2 id="compare-title" i18n>Compare packages</h2>
-        </div>
-        <div class="table-wrap">
-          <table class="table compare">
-            <caption class="visually-hidden" i18n>
-              Coaching packages compared
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col" i18n>What's included</th>
-                @for (pkg of shown(); track pkg.id) {
-                  <th scope="col" [class.is-highlight]="pkg.highlighted">{{ pkg.name }}</th>
-                }
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row" i18n>Price</th>
-                @for (pkg of shown(); track pkg.id) {
-                  <td [class.is-highlight]="pkg.highlighted">
-                    <strong>{{ pkg.price | currency: pkg.currency : 'symbol' : '1.0-0' }}</strong>
-                    {{ periodLabels[pkg.billingPeriod] }}
-                  </td>
-                }
-              </tr>
-              @for (row of rows; track row.key) {
-                <tr>
-                  <th scope="row">{{ row.label }}</th>
-                  @for (pkg of shown(); track pkg.id) {
-                    <td [class.is-highlight]="pkg.highlighted">{{ pkg[row.key] }}</td>
-                  }
-                </tr>
+    <section app-section alt aria-labelledby="compare-title">
+      <app-section-heading
+        i18n-eyebrow
+        eyebrow="Compare"
+        i18n-title
+        title="Compare packages"
+        headingId="compare-title"
+      />
+      <div class="table-wrap">
+        <table class="table compare">
+          <caption class="visually-hidden" i18n>
+            Coaching packages compared
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" i18n>What's included</th>
+              @for (pkg of shown(); track pkg.id) {
+                <th scope="col" [class.is-highlight]="pkg.highlighted">{{ pkg.name }}</th>
               }
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" i18n>Price</th>
+              @for (pkg of shown(); track pkg.id) {
+                <td [class.is-highlight]="pkg.highlighted">
+                  <strong>{{ pkg.price | currency: pkg.currency : 'symbol' : '1.0-0' }}</strong>
+                  {{ periodLabels[pkg.billingPeriod] }}
+                </td>
+              }
+            </tr>
+            @for (row of rows; track row.key) {
               <tr>
-                <th scope="row"><span class="visually-hidden" i18n>Choose a package</span></th>
+                <th scope="row">{{ row.label }}</th>
                 @for (pkg of shown(); track pkg.id) {
-                  <td [class.is-highlight]="pkg.highlighted">
-                    <a
-                      class="btn btn--sm"
-                      [class.btn--primary]="pkg.highlighted"
-                      [routerLink]="'/contact' | localePath"
-                      [queryParams]="{ package: pkg.id }"
-                      >{{ pkg.ctaLabel }}</a
-                    >
-                  </td>
+                  <td [class.is-highlight]="pkg.highlighted">{{ pkg[row.key] }}</td>
                 }
               </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="disclaimer note" i18n>
-          Prices include VAT where applicable. You can also buy single training programs in the
-          <a [routerLink]="'/programs' | localePath">program overview</a>. Not sure which package
-          fits? <a [routerLink]="'/contact' | localePath">Book a free intro</a>.
-        </p>
+            }
+            <tr>
+              <th scope="row"><span class="visually-hidden" i18n>Choose a package</span></th>
+              @for (pkg of shown(); track pkg.id) {
+                <td [class.is-highlight]="pkg.highlighted">
+                  <a
+                    class="btn btn--sm"
+                    [class.btn--primary]="pkg.highlighted"
+                    [routerLink]="'/contact' | localePath"
+                    [queryParams]="{ package: pkg.id }"
+                    >{{ pkg.ctaLabel }}</a
+                  >
+                </td>
+              }
+            </tr>
+          </tbody>
+        </table>
       </div>
+      <p class="disclaimer note" i18n>
+        Prices include VAT where applicable. You can also buy single training programs in the
+        <a [routerLink]="'/programs' | localePath">program overview</a>. Not sure which package
+        fits? <a [routerLink]="'/contact' | localePath">Book a free intro</a>.
+      </p>
     </section>
 
-    <section class="section" aria-labelledby="pricing-faq">
-      <div class="container container--narrow">
-        <div class="section-head section-head--center">
-          <p class="eyebrow" i18n>FAQ</p>
-          <h2 id="pricing-faq" i18n>Questions about prices</h2>
-        </div>
-        @defer (hydrate on viewport) {
-          <app-faq-list [items]="faqs" />
-        }
-      </div>
+    <section app-section narrow aria-labelledby="pricing-faq">
+      <app-section-heading
+        center
+        i18n-eyebrow
+        eyebrow="FAQ"
+        i18n-title
+        title="Questions about prices"
+        headingId="pricing-faq"
+      />
+      @defer (hydrate on viewport) {
+        <app-faq-list [items]="faqs" />
+      }
     </section>
 
     @defer (hydrate on viewport) {
@@ -128,14 +143,24 @@ type ComparisonKey = keyof Pick<
   styles: `
     @use 'mixins' as *;
 
+    /* Four packages: one column, then 2 × 2, then one row of four, so none is left alone. */
     .packages {
       display: grid;
       gap: var(--sp-5);
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    }
+    @include up($bp-md) {
+      .packages {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @include up($bp-xl) {
+      .packages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
     }
     .compare td,
     .compare th {
-      min-width: 170px;
+      min-width: 10.625rem;
     }
     /* Keep the row labels in view while the packages scroll sideways. */
     .compare th[scope='row'],
@@ -145,6 +170,7 @@ type ComparisonKey = keyof Pick<
       z-index: 1;
     }
     .compare th[scope='row'] {
+      @include meta-label;
       background: var(--c-surface);
       white-space: nowrap;
     }

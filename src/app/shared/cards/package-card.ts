@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { BILLING_PERIOD_LABELS, CoachingPackage } from '../../core/models';
@@ -19,38 +19,11 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       }
       <h3 class="package__name" [id]="'pkg-' + pkg().id">{{ pkg().name }}</h3>
       <p class="text-muted text-small">{{ pkg().tagline }}</p>
-      <p class="package__price">
-        <span class="package__amount">{{
-          pkg().price | currency: pkg().currency : 'symbol' : '1.0-0'
-        }}</span>
-        <span class="package__period">{{ periodLabel() }}</span>
+      <p class="price package__price">
+        {{ pkg().price | currency: pkg().currency : 'symbol' : '1.0-0' }}
+        <small>{{ periodLabel() }}</small>
       </p>
       <p class="package__duration">{{ pkg().duration }}</p>
-
-      @if (detailed()) {
-        <dl class="package__details">
-          <div>
-            <dt i18n>Training plan</dt>
-            <dd>{{ pkg().trainingPlan }}</dd>
-          </div>
-          <div>
-            <dt i18n>Nutrition</dt>
-            <dd>{{ pkg().nutrition }}</dd>
-          </div>
-          <div>
-            <dt i18n>Check-ins</dt>
-            <dd>{{ pkg().checkIns }}</dd>
-          </div>
-          <div>
-            <dt i18n>Communication</dt>
-            <dd>{{ pkg().communication }}</dd>
-          </div>
-          <div>
-            <dt i18n>Support level</dt>
-            <dd>{{ pkg().support }}</dd>
-          </div>
-        </dl>
-      }
 
       <ul class="check-list package__features">
         @for (feature of pkg().features; track feature) {
@@ -96,37 +69,10 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       margin: 0;
     }
     .package__price {
-      display: flex;
-      align-items: baseline;
-      gap: var(--sp-2);
       margin-top: var(--sp-2);
     }
-    .package__amount {
-      font-family: var(--font-display);
-      font-size: var(--fs-2xl);
-      font-weight: var(--fw-bold);
-      line-height: var(--lh-none);
-    }
-    .package__period,
     .package__duration {
       color: var(--c-text-subtle);
-      font-size: var(--fs-sm);
-    }
-    .package__details {
-      display: grid;
-      gap: var(--sp-3);
-      margin: var(--sp-2) 0;
-      padding: var(--sp-4) 0;
-      border-block: var(--border);
-    }
-    dt {
-      font-size: var(--fs-xs);
-      text-transform: uppercase;
-      letter-spacing: var(--tracking-wide);
-      color: var(--c-text-subtle);
-    }
-    dd {
-      margin: 0;
       font-size: var(--fs-sm);
     }
     .package__features {
@@ -138,9 +84,5 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
 })
 export class PackageCard {
   readonly pkg = input.required<CoachingPackage>();
-  readonly detailed = input(false);
-
-  protected periodLabel(): string {
-    return BILLING_PERIOD_LABELS[this.pkg().billingPeriod];
-  }
+  protected readonly periodLabel = computed(() => BILLING_PERIOD_LABELS[this.pkg().billingPeriod]);
 }
