@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, input, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -21,6 +22,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
 export class LoginPage {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   protected readonly auth = inject(AuthService);
 
   readonly returnUrl = input<string | undefined>(undefined);
@@ -64,7 +66,10 @@ export class LoginPage {
   private authenticate(request: ReturnType<AuthService['login']>): void {
     this.loading.set(true);
     this.error.set('');
-    request.pipe(finalize(() => this.loading.set(false))).subscribe({
+    request.pipe(
+      finalize(() => this.loading.set(false)),
+      takeUntilDestroyed(this.destroyRef),
+    ).subscribe({
       next: (user: AuthUser) => void this.router.navigateByUrl(this.safeReturnUrl(user)),
       error: (e: unknown) =>
         this.error.set(

@@ -79,8 +79,8 @@
       <div class="field">
         <label for="experience" i18n>Training experience</label>
         <select id="experience" class="select" formControlName="experience">
-          @for (o of experienceLevels; track o[0]) {
-            <option [value]="o[0]">{{ o[1] }}</option>
+          @for (o of experienceLevels; track o.value) {
+            <option [value]="o.value">{{ o.label }}</option>
           }
         </select>
       </div>
@@ -88,12 +88,13 @@
       <fieldset class="field span-2" aria-describedby="goals-err">
         <legend class="field__label" i18n>What are you aiming for? *</legend>
         <div class="goals">
-          @for (goal of goalOptions; track goal.value) {
+          @for (goal of goalChoices(); track goal.value) {
             <label class="goal">
               <input
+                #goalBox
                 type="checkbox"
-                [checked]="form.controls.goals.value.includes(goal.value)"
-                (change)="toggleGoal(goal.value, isChecked($event))"
+                [checked]="goal.checked"
+                (change)="toggleGoal(goal.value, goalBox.checked)"
               />
               <span>{{ goal.label }}</span>
             </label>
@@ -110,8 +111,8 @@
       <div class="field span-2">
         <label for="coachingType" i18n>How would you like to train?</label>
         <select id="coachingType" class="select" formControlName="coachingType">
-          @for (o of coachingTypes; track o[0]) {
-            <option [value]="o[0]">{{ o[1] }}</option>
+          @for (o of coachingTypes; track o.value) {
+            <option [value]="o.value">{{ o.label }}</option>
           }
         </select>
       </div>

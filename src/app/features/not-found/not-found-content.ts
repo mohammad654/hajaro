@@ -1,25 +1,24 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { Section } from '../../shared/ui/section';
 
 @Component({
   selector: 'app-not-found-content',
-  imports: [LocalePathPipe, RouterLink],
+  imports: [LocalePathPipe, RouterLink, Section],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section class="section not-found">
-      <div class="container container--narrow">
-        <p class="not-found__code" aria-hidden="true">404</p>
-        <h1>{{ heading() }}</h1>
-        <p class="lead" i18n>
-          The page you're looking for doesn't exist or has moved. Try one of these instead, or
-          contact me if something is missing.
-        </p>
-        <div class="cluster">
-          <a class="btn btn--primary" [routerLink]="backLink() | localePath">{{ backLabel() }}</a>
-          <a class="btn" [routerLink]="'/' | localePath" i18n>Back to home</a>
-          <a class="btn btn--ghost" [routerLink]="'/contact' | localePath" i18n>Contact me</a>
-        </div>
+    <section app-section narrow class="not-found">
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1>{{ heading() }}</h1>
+      <p class="lead" i18n>
+        The page you're looking for doesn't exist or has moved. Try one of these instead, or contact
+        me if something is missing.
+      </p>
+      <div class="cluster">
+        <a class="btn btn--primary" [routerLink]="backLink() | localePath">{{ backLabel() }}</a>
+        <a class="btn" [routerLink]="'/' | localePath" i18n>Back to home</a>
+        <a class="btn btn--ghost" [routerLink]="'/contact' | localePath" i18n>Contact me</a>
       </div>
     </section>
   `,
@@ -32,7 +31,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
     .not-found__code {
       font-family: var(--font-display);
-      font-size: clamp(6rem, 4rem + 10vw, 12rem);
+      font-size: var(--fs-mega);
       font-weight: var(--fw-black);
       line-height: var(--lh-none);
       margin: 0;

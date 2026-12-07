@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { DatePipe } from '@angular/common';
 import { SeoService } from '../../core/seo/seo.service';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
 import { LEGAL_DOCUMENTS } from './legal-content';
 
 @Component({
   selector: 'app-legal-page',
-  imports: [DatePipe, PageHero],
+  imports: [DatePipe, PageHero, Section],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -16,8 +17,8 @@ import { LEGAL_DOCUMENTS } from './legal-content';
       [lead]="document().intro"
       [breadcrumbs]="breadcrumbs()"
     />
-    <section class="section">
-      <div class="container container--narrow prose">
+    <section app-section narrow>
+      <div class="prose">
         <p class="text-small text-muted">
           <ng-container i18n>Last updated:</ng-container>
           <time [attr.datetime]="document().updated">{{

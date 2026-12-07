@@ -1,12 +1,15 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
   computed,
   inject,
   input,
   signal,
-  OnInit,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
@@ -24,29 +27,13 @@ import {
   ExperienceLevel,
 } from '../../core/models';
 import { FieldError } from '../../shared/forms/field-error';
+import { toOptions } from '../../shared/forms/options';
 import { phoneValidator } from '../../shared/forms/validation-messages';
 import { Icon } from '../../shared/ui/icon/icon';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { GOAL_OPTIONS, PREFERRED_TIMES } from './contact.content';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
-
-/** Values are stable keys (sent to the server); labels are translated. */
-export const GOAL_OPTIONS: readonly { value: string; label: string }[] = [
-  { value: 'build-muscle', label: $localize`Build muscle` },
-  { value: 'lose-fat', label: $localize`Lose fat` },
-  { value: 'recomposition', label: $localize`Build muscle and lose fat` },
-  { value: 'get-stronger', label: $localize`Get stronger` },
-  { value: 'compete', label: $localize`Compete on stage` },
-  { value: 'fitness-health', label: $localize`Fitter and healthier` },
-];
-
-const PREFERRED_TIMES: readonly { value: string; label: string }[] = [
-  { value: 'weekday-mornings', label: $localize`Weekday mornings` },
-  { value: 'weekday-afternoons', label: $localize`Weekday afternoons` },
-  { value: 'weekday-evenings', label: $localize`Weekday evenings` },
-  { value: 'weekends', label: $localize`Weekends` },
-  { value: 'flexible', label: $localize`Any time` },
-];
 
 /** What went wrong, and what the visitor can do instead. Nothing they typed is lost. */
 function sendErrorMessage(status: number): string {
@@ -80,25 +67,25 @@ export class ContactForm implements OnInit {
   private readonly packages = inject(PackageStore);
   private readonly services = inject(ServiceCatalogStore);
   private readonly programs = inject(ProgramStore);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** Context from query params (?package=…, ?service=…, ?program=…). */
   readonly packageId = input<string | undefined>(undefined);
   readonly serviceSlug = input<string | undefined>(undefined);
   readonly programSlug = input<string | undefined>(undefined);
 
-  protected readonly goalOptions = GOAL_OPTIONS;
-  protected readonly coachingTypes = Object.entries(COACHING_TYPE_LABELS) as [
-    CoachingType,
-    string,
-  ][];
-  protected readonly experienceLevels = Object.entries(EXPERIENCE_LABELS) as [
-    ExperienceLevel,
-    string,
-  ][];
+  protected readonly coachingTypes = toOptions(COACHING_TYPE_LABELS);
+  protected readonly experienceLevels = toOptions(EXPERIENCE_LABELS);
   protected readonly preferredTimes = PREFERRED_TIMES;
   protected readonly responseTime = SITE_CONFIG.contact.responseTime;
 
   protected readonly state = signal<FormState>('idle');
+  /** Mirrors the goals control, so the checkboxes can show their state without template logic. */
+  private readonly selectedGoals = signal<readonly string[]>([]);
+  protected readonly goalChoices = computed(() =>
+    GOAL_OPTIONS.map((goal) => ({ ...goal, checked: this.selectedGoals().includes(goal.value) })),
+  );
   protected readonly errorMessage = signal('');
   protected readonly submittedName = signal('');
 
@@ -155,10 +142,7 @@ export class ContactForm implements OnInit {
     const next = checked ? [...control.value, goal] : control.value.filter((g) => g !== goal);
     control.setValue(next);
     control.markAsTouched();
-  }
-
-  protected isChecked(event: Event): boolean {
-    return (event.target as HTMLInputElement).checked;
+    this.selectedGoals.set(next);
   }
 
   protected submit(): void {
@@ -193,13 +177,17 @@ export class ContactForm implements OnInit {
     this.state.set('submitting');
     this.gateway
       .send(request)
-      .pipe(finalize(() => this.state() === 'submitting' && this.state.set('idle')))
+      .pipe(
+        finalize(() => this.state() === 'submitting' && this.state.set('idle')),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: () => {
           this.submittedName.set(request.name.split(' ')[0]);
           this.state.set('success');
           // The form stays filled in on errors, so nothing typed is lost; clear it only on success.
           this.form.reset();
+          this.selectedGoals.set([]);
         },
         error: (error: unknown) => {
           this.errorMessage.set(sendErrorMessage(error instanceof ApiError ? error.status : 0));
@@ -212,10 +200,10 @@ export class ContactForm implements OnInit {
     this.state.set('idle');
   }
 
+  /** Moves focus to the first field with an error, once the error messages have rendered. */
   private focusFirstInvalid(): void {
-    if (typeof document === 'undefined') return;
     setTimeout(() =>
-      document
+      this.host.nativeElement
         .querySelector<HTMLElement>('.contact-form .ng-invalid:not(form):not(fieldset)')
         ?.focus(),
     );

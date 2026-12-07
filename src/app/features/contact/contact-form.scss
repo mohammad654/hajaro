@@ -7,12 +7,6 @@
     margin: 0;
   }
 
-  fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
-
   .alert {
     align-items: center;
   }
@@ -20,7 +14,7 @@
 
 .goals {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
   gap: var(--sp-2);
 }
 
@@ -32,12 +26,19 @@
   border: var(--border-strong);
   border-radius: var(--radius);
   cursor: pointer;
+  min-height: var(--tap);
   font-size: var(--fs-sm);
-  transition: border-color var(--dur-fast) var(--ease);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
+
+  &:hover {
+    border-color: var(--c-text-subtle);
+  }
 
   input {
-    width: 18px;
-    height: 18px;
+    width: 1.125rem;
+    height: 1.125rem;
     accent-color: var(--c-accent);
   }
 
