@@ -65,7 +65,7 @@ import { MediaFrame } from './media-frame';
       background:
         radial-gradient(60% 120% at 85% 0%, var(--c-accent-glow), transparent 60%),
         linear-gradient(180deg, var(--c-bg-elevated), var(--c-bg));
-      border-bottom: 1px solid var(--c-border);
+      border-bottom: var(--border);
       overflow: hidden;
     }
     .page-hero::after {

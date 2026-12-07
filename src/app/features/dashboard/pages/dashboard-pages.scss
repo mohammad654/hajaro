@@ -37,7 +37,7 @@
 }
 
 .stat__text {
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 
 .stat__value small {
@@ -102,7 +102,7 @@ h2 {
 .feedback {
   margin-top: var(--sp-3);
   padding: var(--sp-3) var(--sp-4);
-  border-left: 2px solid var(--c-accent);
+  border-left: var(--border-accent);
   background: var(--c-accent-soft);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: var(--fs-sm);

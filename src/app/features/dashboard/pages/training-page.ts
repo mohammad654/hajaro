@@ -129,7 +129,7 @@ import { ClientPortal } from '../client-portal.service';
       width: 100%;
       min-height: 92px;
       padding: var(--sp-3);
-      border: 1px solid var(--c-border);
+      border: var(--border);
       border-radius: var(--radius);
       background: var(--c-surface);
       color: var(--c-text);
@@ -151,7 +151,7 @@ import { ClientPortal } from '../client-portal.service';
     }
     .week__focus {
       font-size: var(--fs-sm);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
     }
     .hint {
       margin: var(--sp-3) 0 0;

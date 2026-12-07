@@ -72,7 +72,7 @@ const DEMO_TRAINER_PHOTO = {
       display: grid;
       gap: var(--sp-1);
       padding-left: var(--sp-4);
-      border-left: 2px solid var(--c-accent);
+      border-left: var(--border-accent);
     }
     li span {
       color: var(--c-text-muted);

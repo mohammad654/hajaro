@@ -67,7 +67,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       border: 0;
       background: none;
       padding: var(--sp-1) 0;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       color: inherit;
     }
     .muscle-btn:hover {
@@ -78,7 +78,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       height: 10px;
       border-radius: var(--radius-xs);
       background: var(--muscle-base);
-      border: 1px solid var(--c-border-strong);
+      border: var(--border-strong);
     }
     tr.is-selected,
     tr.is-selected:hover {

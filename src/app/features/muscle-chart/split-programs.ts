@@ -73,7 +73,7 @@ const SPLIT_SLUGS = [
     th a {
       color: var(--c-text);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
     }
     th a:hover {
       color: var(--c-accent);
@@ -92,7 +92,7 @@ const SPLIT_SLUGS = [
       background: var(--c-accent-soft);
       color: var(--c-accent);
       font-size: var(--fs-2xs);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -101,7 +101,7 @@ const SPLIT_SLUGS = [
     .mini-week li.is-rest {
       background: var(--c-surface-3);
       color: var(--c-text-subtle);
-      font-weight: 400;
+      font-weight: var(--fw-regular);
     }
   `,
 })

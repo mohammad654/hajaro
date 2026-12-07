@@ -24,10 +24,10 @@ import { FaqItem } from '../../core/models';
   `,
   styles: `
     .faq {
-      border-top: 1px solid var(--c-border);
+      border-top: var(--border);
     }
     details {
-      border-bottom: 1px solid var(--c-border);
+      border-bottom: var(--border);
     }
     summary {
       display: flex;
@@ -37,7 +37,7 @@ import { FaqItem } from '../../core/models';
       padding: var(--sp-5) 0;
       cursor: pointer;
       list-style: none;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       font-size: var(--fs-md);
     }
     summary::-webkit-details-marker {

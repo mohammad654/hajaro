@@ -64,7 +64,7 @@ export const WHATSAPP_PATH =
       color: var(--c-on-whatsapp);
       box-shadow: var(--shadow);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       font-size: var(--fs-sm);
       transition:
         transform var(--dur) var(--ease),

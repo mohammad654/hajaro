@@ -112,7 +112,7 @@ import { sessionStats } from './planner.utils';
       display: grid;
       gap: var(--sp-3);
       padding: 0 var(--sp-5) var(--sp-5);
-      border-top: 1px solid var(--c-border);
+      border-top: var(--border);
       padding-top: var(--sp-4);
     }
     .history__exercise {

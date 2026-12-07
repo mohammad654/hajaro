@@ -71,7 +71,7 @@
             <h3>{{ pkg.name }}</h3>
             <p class="price">
               {{ pkg.price | currency: pkg.currency : 'symbol' : '1.0-0' }}
-              <span>{{ periodLabels[pkg.billingPeriod] }}</span>
+              <small>{{ periodLabels[pkg.billingPeriod] }}</small>
             </p>
             <p class="text-muted text-small">{{ pkg.tagline }}</p>
             <a [routerLink]="'/pricing' | localePath" class="link-arrow" i18n>Compare packages</a>

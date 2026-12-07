@@ -62,7 +62,7 @@
 
   th {
     font-size: var(--fs-xs);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
     color: var(--c-text-subtle);
@@ -93,7 +93,7 @@
   place-items: center;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--c-text-subtle);

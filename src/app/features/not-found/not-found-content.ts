@@ -33,8 +33,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     .not-found__code {
       font-family: var(--font-display);
       font-size: clamp(6rem, 4rem + 10vw, 12rem);
-      font-weight: 800;
-      line-height: 1;
+      font-weight: var(--fw-black);
+      line-height: var(--lh-none);
       margin: 0;
       color: transparent;
       -webkit-text-stroke: 2px var(--c-accent-line);

@@ -62,7 +62,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     .ex-card__prescription {
       margin-top: var(--sp-2);
       font-size: var(--fs-xs);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       letter-spacing: var(--tracking);
       text-transform: uppercase;
       color: var(--c-accent);

@@ -59,7 +59,7 @@ import { localeUrl } from '../../core/i18n/paths';
       margin: 0;
       padding: 2px;
       list-style: none;
-      border: 1px solid var(--c-border-strong);
+      border: var(--border-strong);
       border-radius: var(--radius-pill);
     }
     .lang__link {
@@ -72,7 +72,7 @@ import { localeUrl } from '../../core/i18n/paths';
       border-radius: var(--radius-pill);
       color: var(--c-text-muted);
       font-size: var(--fs-xs);
-      font-weight: 700;
+      font-weight: var(--fw-bold);
       letter-spacing: var(--tracking);
       text-decoration: none;
       transition:

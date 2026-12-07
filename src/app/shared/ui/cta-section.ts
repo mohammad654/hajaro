@@ -49,7 +49,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       overflow: hidden;
       padding: clamp(var(--sp-6), 1rem + 5vw, 5rem);
       border-radius: var(--radius-lg);
-      border: 1px solid var(--c-accent-line);
+      border: var(--bw) solid var(--c-accent-line);
       background:
         radial-gradient(70% 140% at 100% 0%, var(--c-accent-soft), transparent 60%),
         linear-gradient(135deg, var(--c-surface-2), var(--c-bg-elevated));

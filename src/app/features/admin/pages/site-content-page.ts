@@ -118,7 +118,7 @@ type CredentialKey = 'qualifications' | 'competitionHistory' | 'achievements';
       display: grid;
       gap: var(--sp-2);
       padding: var(--sp-3) 0;
-      border-bottom: 1px solid var(--c-border);
+      border-bottom: var(--border);
     }
     @include up($bp-md) {
       .item--credential {
@@ -138,7 +138,7 @@ type CredentialKey = 'qualifications' | 'competitionHistory' | 'achievements';
       display: grid;
       gap: var(--sp-2);
       padding: var(--sp-3) 0;
-      border-bottom: 1px solid var(--c-border);
+      border-bottom: var(--border);
     }
   `,
 })

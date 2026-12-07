@@ -22,7 +22,7 @@ $sidebar: 260px;
   padding: 0 var(--gutter);
   background: var(--c-scrim-strong);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--c-border);
+  border-bottom: var(--border);
 
   @include up($bp-lg) {
     display: none;
@@ -34,7 +34,7 @@ $sidebar: 260px;
   place-items: center;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius-sm);
   background: none;
   color: var(--c-text);
@@ -45,8 +45,8 @@ $sidebar: 260px;
   flex-direction: column;
   font-family: var(--font-display);
   font-size: var(--fs-lg);
-  font-weight: 800;
-  line-height: 1;
+  font-weight: var(--fw-black);
+  line-height: var(--lh-none);
   text-transform: uppercase;
   letter-spacing: var(--tracking);
   color: var(--c-text);
@@ -55,7 +55,7 @@ $sidebar: 260px;
   span {
     font-family: var(--font-body);
     font-size: var(--fs-2xs);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     letter-spacing: var(--tracking-wider);
     color: var(--c-accent);
     margin-top: 2px;
@@ -79,7 +79,7 @@ $sidebar: 260px;
   flex-direction: column;
   padding: var(--sp-5);
   background: var(--c-bg-elevated);
-  border-right: 1px solid var(--c-border);
+  border-right: var(--border);
   overflow-y: auto;
 
   .is-open & {
@@ -110,7 +110,7 @@ $sidebar: 260px;
     color: var(--c-text-muted);
     text-decoration: none;
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: var(--fw-medium);
 
     &:hover {
       background: var(--c-surface-2);
@@ -127,7 +127,7 @@ $sidebar: 260px;
 .portal__user {
   margin-top: auto;
   padding-top: var(--sp-5);
-  border-top: 1px solid var(--c-border);
+  border-top: var(--border);
   display: grid;
   gap: var(--sp-2);
 

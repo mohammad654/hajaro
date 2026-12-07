@@ -159,7 +159,7 @@ import { findResource } from '../resources/resource.registry';
   styles: `
     .row-link {
       color: var(--c-text);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       text-decoration: none;
     }
     .row-link:hover {

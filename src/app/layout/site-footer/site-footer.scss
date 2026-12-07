@@ -2,7 +2,7 @@
 
 .footer {
   background: var(--c-bg-elevated);
-  border-top: 1px solid var(--c-border);
+  border-top: var(--border);
   padding: var(--sp-8) 0 var(--sp-6);
   font-size: var(--fs-sm);
 }
@@ -90,7 +90,7 @@ ul {
     place-items: center;
     width: var(--tap);
     height: var(--tap);
-    border: 1px solid var(--c-border-strong);
+    border: var(--border-strong);
     border-radius: var(--radius-round);
     color: var(--c-text-muted);
 
@@ -104,7 +104,7 @@ ul {
 .footer__heading {
   font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-wider);
   color: var(--c-text);
   margin-bottom: var(--sp-4);
@@ -161,7 +161,7 @@ ul {
   gap: var(--sp-4);
   margin-top: var(--sp-8);
   padding-top: var(--sp-5);
-  border-top: 1px solid var(--c-border);
+  border-top: var(--border);
   color: var(--c-text-subtle);
   font-size: var(--fs-xs);
 

@@ -38,7 +38,7 @@ const RAY_COUNT = 21;
       fill: var(--c-text);
       font-family: var(--font-body);
       font-size: 26px;
-      font-weight: 500;
+      font-weight: var(--fw-medium);
       letter-spacing: 2px;
     }
     .logo__sun {

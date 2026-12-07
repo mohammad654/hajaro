@@ -45,7 +45,7 @@ const SHOW_AFTER = 300;
       place-items: center;
       width: var(--tap);
       height: var(--tap);
-      border: 1px solid var(--c-border-strong);
+      border: var(--border-strong);
       border-radius: var(--radius-round);
       background: var(--c-surface-2);
       color: var(--c-text);

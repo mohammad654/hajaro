@@ -98,16 +98,14 @@ export function articleImage(article: Article): ArticleImage | null {
     </article>
   `,
   styles: `
+    /* The photo takes the card's top corners, so the card itself never clips its hover shadow. */
     .article-card {
+      --frame-radius: calc(var(--radius-lg) - var(--bw)) calc(var(--radius-lg) - var(--bw)) 0 0;
+      --frame-border: 0;
       padding: 0;
-      overflow: hidden;
       height: 100%;
       display: flex;
       flex-direction: column;
-    }
-    .article-card {
-      --frame-radius: 0;
-      --frame-border: 0;
     }
     @media (prefers-reduced-motion: no-preference) {
       .article-card:hover,

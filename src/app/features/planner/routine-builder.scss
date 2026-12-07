@@ -18,7 +18,7 @@
 .row {
   margin: 0;
   padding: var(--sp-4);
-  border: 1px solid var(--c-border);
+  border: var(--border);
   border-radius: var(--radius);
   background: var(--c-surface);
   display: grid;
@@ -37,7 +37,7 @@
     gap: var(--sp-2);
     padding: 0;
     margin-bottom: var(--sp-2);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     grid-column: 1 / -1;
   }
 
@@ -65,7 +65,7 @@
 
   label {
     font-size: var(--fs-xs);
-    font-weight: 500;
+    font-weight: var(--fw-medium);
     color: var(--c-text-subtle);
   }
 }

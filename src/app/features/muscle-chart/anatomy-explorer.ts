@@ -149,7 +149,7 @@ import { Icon } from '../../shared/ui/icon/icon';
     .muscle-list h3 {
       font-family: var(--font-body);
       font-size: var(--fs-xs);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       letter-spacing: var(--tracking-wider);
       color: var(--c-text-subtle);
       margin-bottom: var(--sp-2);

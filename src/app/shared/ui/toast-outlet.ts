@@ -53,7 +53,7 @@ import { Icon } from './icon/icon';
       padding: var(--sp-4);
       border-radius: var(--radius);
       background: var(--c-surface-3);
-      border: 1px solid var(--c-border-strong);
+      border: var(--border-strong);
       box-shadow: var(--shadow);
       animation: reveal var(--dur) var(--ease) both;
     }

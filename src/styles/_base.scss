@@ -56,14 +56,26 @@ button {
   cursor: pointer;
 }
 
+// Low specificity, so component states (.btn, .chip) still win.
+:where(button):disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 a {
   color: var(--c-accent);
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: var(--bw);
   text-underline-offset: 3px;
-  transition: color var(--dur-fast) var(--ease);
+  transition:
+    color var(--dur-fast) var(--ease),
+    opacity var(--dur-fast) var(--ease);
 
   &:hover {
     color: var(--c-accent-strong);
+  }
+
+  &:active {
+    opacity: 0.8;
   }
 }
 
@@ -79,7 +91,7 @@ a {
 
 hr {
   border: 0;
-  border-top: 1px solid var(--c-border);
+  border-top: var(--border);
   margin: var(--sp-6) 0;
 }
 
@@ -104,17 +116,18 @@ body.is-scroll-locked {
 
 .skip-link {
   position: absolute;
-  top: -100px;
+  top: var(--sp-4);
   left: var(--sp-4);
-  z-index: 1000;
+  z-index: var(--z-toast);
   padding: var(--sp-3) var(--sp-5);
   border-radius: var(--radius-sm);
   background: var(--c-accent);
   color: var(--c-on-accent);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
+  transform: translateY(calc(-100% - var(--sp-6)));
 
   &:focus {
-    top: var(--sp-4);
     color: var(--c-on-accent);
+    transform: none;
   }
 }

@@ -2,7 +2,7 @@
   display: flex;
   gap: var(--sp-1);
   overflow-x: auto;
-  border-bottom: 1px solid var(--c-border);
+  border-bottom: var(--border);
   margin-bottom: var(--sp-5);
 }
 
@@ -15,7 +15,7 @@
   border: 0;
   background: none;
   color: var(--c-text-muted);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   font-size: var(--fs-sm);
   white-space: nowrap;
   border-bottom: 2px solid transparent;

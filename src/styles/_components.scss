@@ -3,6 +3,8 @@
 // ---------- Buttons ----------
 // .btn on its own is the secondary (outlined) button; modifiers: --primary, --ghost, --danger,
 // sizes --sm and --lg, --block. States: hover, focus-visible (global ring), active, disabled.
+// Buttons stay a CSS primitive on <a> and <button>: an Angular wrapper would add an element per
+// button and own no behaviour.
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--c-text);
@@ -13,13 +15,13 @@
   gap: var(--sp-2);
   min-height: 3rem;
   padding: 0 var(--sp-5);
-  border: 1px solid var(--btn-border);
+  border: var(--bw) solid var(--btn-border);
   border-radius: var(--radius-pill);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-family: var(--font-body);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking);
   text-transform: uppercase;
   text-decoration: none;
@@ -98,15 +100,19 @@
   }
 }
 
+// Text link with an arrow. On a <span> inside a card, it repeats the card's stretched link.
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  font-weight: 600;
+  color: var(--c-accent);
+  font-weight: var(--fw-semibold);
   font-size: var(--fs-sm);
   letter-spacing: var(--tracking);
   text-transform: uppercase;
   text-decoration: none;
+
+  @include touch-target;
 
   &::after {
     content: '→';
@@ -114,7 +120,7 @@
   }
 
   &:hover::after {
-    transform: translateX(4px);
+    transform: translateX(var(--sp-1));
   }
 }
 
@@ -122,19 +128,34 @@
 .card {
   position: relative;
   background: var(--c-surface);
-  border: 1px solid var(--c-border);
+  border: var(--border);
   border-radius: var(--radius-lg);
   padding: var(--sp-6);
   transition:
     border-color var(--dur) var(--ease),
-    transform var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
+    transform var(--dur) var(--ease);
+
+  // Hover lift for cards that are one big link. The shadow sits on a layer that fades in, so only
+  // transform and opacity animate.
+  &--interactive::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--bw));
+    border-radius: inherit;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+  }
 
   &--interactive:hover,
   &--interactive:focus-within {
     border-color: var(--c-accent-line);
     transform: translateY(-3px);
-    box-shadow: var(--shadow);
+
+    &::before {
+      opacity: 1;
+    }
   }
 
   &--featured {
@@ -174,6 +195,28 @@
   }
 }
 
+// Small heading inside a sidebar card.
+.aside-title {
+  font-size: var(--fs-lg);
+  margin: 0 0 var(--sp-3);
+}
+
+// Large price with its billing period.
+.price {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  margin: 0 0 var(--sp-2);
+
+  small {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    color: var(--c-text-subtle);
+  }
+}
+
 // ---------- Icon tile ----------
 // Accent square that holds a card's icon (services, nutrition topics, method steps).
 .icon-tile {
@@ -203,10 +246,11 @@
   padding: var(--sp-1) var(--sp-2);
   border-radius: var(--radius-pill);
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking);
   background: var(--c-surface-3);
   color: var(--c-text-muted);
+  text-decoration: none;
   white-space: nowrap;
 
   &--accent {
@@ -218,11 +262,6 @@
     background: var(--c-success-soft);
     color: var(--c-success);
   }
-
-  &--danger {
-    background: var(--c-danger-soft);
-    color: var(--c-danger);
-  }
 }
 
 .chip {
@@ -231,12 +270,13 @@
   gap: var(--sp-2);
   min-height: 2.375rem;
   padding: 0 var(--sp-4);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--c-text-muted);
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
+  text-decoration: none;
   transition:
     background var(--dur-fast) var(--ease),
     border-color var(--dur-fast) var(--ease),
@@ -272,11 +312,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 
   label,
   .field__label {
+    padding: 0;
     font-size: var(--fs-sm);
-    font-weight: 600;
+    font-weight: var(--fw-semibold);
     color: var(--c-text);
   }
 
@@ -301,7 +346,7 @@
   min-height: 3rem;
   padding: var(--sp-3) var(--sp-4);
   background: var(--c-bg-elevated);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius);
   color: var(--c-text);
   transition: border-color var(--dur-fast) var(--ease);
@@ -337,7 +382,7 @@
 }
 
 .textarea {
-  min-height: 140px;
+  min-height: 8.75rem;
   resize: vertical;
 }
 
@@ -347,9 +392,9 @@
     linear-gradient(45deg, transparent 50%, var(--c-text-muted) 50%),
     linear-gradient(135deg, var(--c-text-muted) 50%, transparent 50%);
   background-position:
-    calc(100% - 20px) 50%,
-    calc(100% - 15px) 50%;
-  background-size: 5px 5px;
+    calc(100% - 1.25rem) 50%,
+    calc(100% - 0.9375rem) 50%;
+  background-size: 0.3125rem 0.3125rem;
   background-repeat: no-repeat;
   padding-right: var(--sp-7);
 }
@@ -358,6 +403,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--sp-3);
+  min-height: var(--tap);
   font-size: var(--fs-sm);
   color: var(--c-text-muted);
   cursor: pointer;
@@ -399,10 +445,11 @@
 // ---------- Alerts ----------
 .alert {
   display: flex;
+  align-items: flex-start;
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-5);
   border-radius: var(--radius);
-  border: 1px solid var(--c-border);
+  border: var(--border);
   background: var(--c-surface-2);
   font-size: var(--fs-sm);
   color: var(--c-text-muted);
@@ -430,10 +477,27 @@
   }
 }
 
+// Empty list or "nothing yet" message, with an optional action.
+.empty-state {
+  max-width: var(--container-narrow);
+  margin-inline: auto;
+  text-align: center;
+
+  h2,
+  h3 {
+    font-size: var(--fs-xl);
+  }
+
+  p {
+    margin-inline: auto;
+    max-width: var(--measure-narrow);
+  }
+}
+
 // ---------- Tables ----------
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--c-border);
+  border: var(--border);
   border-radius: var(--radius);
   background: var(--c-surface);
 }
@@ -445,21 +509,40 @@
   td {
     text-align: left;
     padding: var(--sp-3) var(--sp-4);
-    border-bottom: 1px solid var(--c-border);
+    border-bottom: var(--border);
     vertical-align: middle;
   }
 
   th {
-    font-size: var(--fs-xs);
-    font-weight: 600;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--c-text-subtle);
+    @include meta-label;
     background: var(--c-surface-2);
     white-space: nowrap;
   }
 
-  tbody tr:last-child td {
+  // Row headers read as the first cell of the row, not as a column label.
+  th[scope='row'] {
+    background: none;
+    font-size: var(--fs-sm);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--c-text);
+    white-space: normal;
+  }
+
+  td a:not(.btn),
+  th a:not(.btn) {
+    color: var(--c-text);
+    font-weight: var(--fw-semibold);
+    text-decoration: none;
+
+    @include touch-link;
+
+    &:hover {
+      color: var(--c-accent);
+    }
+  }
+
+  tbody tr:last-child > * {
     border-bottom: 0;
   }
 
@@ -492,9 +575,9 @@
 }
 
 .spinner {
-  width: 18px;
-  height: 18px;
-  border: 2px solid currentColor;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: var(--bw-thick) solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-round);
   animation: spin 0.7s linear infinite;
@@ -514,32 +597,38 @@
   &__value {
     font-family: var(--font-display);
     font-size: var(--fs-2xl);
-    font-weight: 700;
-    line-height: 1;
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-none);
     color: var(--c-text);
   }
 
   &__label {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--c-text-subtle);
+    @include meta-label;
+    font-weight: var(--fw-regular);
   }
 }
 
 .disclaimer {
+  max-width: var(--measure);
   font-size: var(--fs-xs);
   color: var(--c-text-subtle);
-  border-left: 2px solid var(--c-border-strong);
+  border-left: var(--bw-thick) solid var(--c-border-strong);
   padding-left: var(--sp-3);
 }
 
 .placeholder-note {
-  border: 1px dashed var(--c-border-strong);
+  border: var(--bw) dashed var(--c-border-strong);
   border-radius: var(--radius);
   padding: var(--sp-4);
   color: var(--c-text-subtle);
   font-size: var(--fs-sm);
+}
+
+.noscript-note {
+  margin: 0;
+  padding: var(--sp-4);
+  background: var(--c-bg);
+  color: var(--c-text);
 }
 
 .reveal {
@@ -551,7 +640,7 @@
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(var(--sp-3));
   }
 }
 

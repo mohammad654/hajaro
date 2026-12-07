@@ -1,5 +1,6 @@
 @use 'mixins' as *;
 
+// ---------- Page frame ----------
 .container {
   width: 100%;
   max-width: calc(var(--container) + 2 * var(--gutter));
@@ -11,6 +12,7 @@
   }
 }
 
+// One section padding for every page (see shared/ui/section.ts).
 .section {
   padding-block: var(--section-y);
   position: relative;
@@ -21,10 +23,11 @@
 
   &--alt {
     background: var(--c-bg-elevated);
-    border-block: 1px solid var(--c-border);
+    border-block: var(--border);
   }
 }
 
+// Section heading (see shared/ui/section-heading.ts) and the closing row below a section.
 .section-head {
   max-width: 45rem;
   margin-bottom: var(--sp-7);
@@ -42,8 +45,21 @@
     color: var(--c-text-muted);
     font-size: var(--fs-md);
   }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
 }
 
+.section-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-3) var(--sp-6);
+  margin-top: var(--sp-7);
+}
+
+// ---------- Grids ----------
 .grid {
   display: grid;
   /* One column that may shrink below its content's min width (long words wrap, no page overflow). */
@@ -99,11 +115,46 @@
   gap: var(--sp-4);
 }
 
+// Main column of a detail page: roomy gaps between its sections, compact section titles.
+.content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-7);
+
+  h2 {
+    font-size: var(--fs-xl);
+  }
+}
+
 .cluster {
   display: flex;
   flex-wrap: wrap;
   gap: var(--sp-3);
   align-items: center;
+}
+
+// A row of filter or jump chips above a list.
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+
+// Result count and "clear filters" above a filtered list.
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--sp-7);
+  margin: var(--sp-5) 0;
+
+  p {
+    margin: 0;
+    color: var(--c-text-muted);
+  }
 }
 
 .sticky-aside {
@@ -117,10 +168,16 @@
   @include visually-hidden;
 }
 
+// ---------- Lists ----------
+.check-list,
+.numbered-list,
+.mistake-list,
+.accent-list,
+.tag-list {
+  @include list-reset;
+}
+
 .check-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: grid;
   gap: var(--sp-3);
 
@@ -136,17 +193,14 @@
     top: 0.45em;
     width: 0.9rem;
     height: 0.5rem;
-    border-left: 2px solid var(--c-accent);
-    border-bottom: 2px solid var(--c-accent);
+    border-left: var(--border-accent);
+    border-bottom: var(--border-accent);
     transform: rotate(-45deg);
   }
 }
 
 .numbered-list {
   counter-reset: step;
-  list-style: none;
-  padding: 0;
-  margin: 0;
   display: grid;
   gap: var(--sp-3);
 
@@ -162,7 +216,45 @@
     left: 0;
     top: 0.1em;
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     color: var(--c-accent);
   }
+}
+
+// Things to avoid: bulleted with a danger-coloured marker.
+.mistake-list {
+  padding-left: 1.2em;
+  list-style: disc;
+
+  li {
+    margin-bottom: var(--sp-2);
+  }
+
+  li::marker {
+    color: var(--c-danger);
+  }
+}
+
+// Title-and-detail items with an accent rule on the left (credentials, method steps).
+.accent-list {
+  display: grid;
+  gap: var(--sp-4);
+
+  li {
+    display: grid;
+    gap: var(--sp-1);
+    padding-left: var(--sp-4);
+    border-left: var(--border-accent);
+  }
+
+  li > span {
+    color: var(--c-text-muted);
+    font-size: var(--fs-sm);
+  }
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
 }

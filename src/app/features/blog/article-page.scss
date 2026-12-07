@@ -42,7 +42,7 @@
 .toc {
   align-self: start;
   padding: var(--sp-5);
-  border: 1px solid var(--c-border);
+  border: var(--border);
   border-radius: var(--radius);
   background: var(--c-surface);
 
@@ -76,7 +76,7 @@
 
 .toc__title {
   font-size: var(--fs-xs);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--c-text-subtle);
@@ -96,7 +96,7 @@
   border-radius: 0 var(--radius) var(--radius) 0;
   background: var(--c-accent-soft);
   color: var(--c-text);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
 }
 
 .internal-link {
@@ -106,7 +106,7 @@
 .article__footer {
   margin-top: var(--sp-8);
   padding-top: var(--sp-6);
-  border-top: 1px solid var(--c-border);
+  border-top: var(--border);
   display: grid;
   gap: var(--sp-5);
 }

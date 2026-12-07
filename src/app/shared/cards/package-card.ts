@@ -84,7 +84,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       background: var(--c-accent);
       color: var(--c-on-accent);
       font-size: var(--fs-xs);
-      font-weight: 700;
+      font-weight: var(--fw-bold);
       letter-spacing: var(--tracking-wide);
       text-transform: uppercase;
     }
@@ -104,8 +104,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     .package__amount {
       font-family: var(--font-display);
       font-size: var(--fs-2xl);
-      font-weight: 700;
-      line-height: 1;
+      font-weight: var(--fw-bold);
+      line-height: var(--lh-none);
     }
     .package__period,
     .package__duration {
@@ -117,7 +117,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       gap: var(--sp-3);
       margin: var(--sp-2) 0;
       padding: var(--sp-4) 0;
-      border-block: 1px solid var(--c-border);
+      border-block: var(--border);
     }
     dt {
       font-size: var(--fs-xs);

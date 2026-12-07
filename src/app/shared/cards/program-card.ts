@@ -56,7 +56,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       gap: var(--sp-3);
       margin: var(--sp-2) 0;
       padding-top: var(--sp-4);
-      border-top: 1px solid var(--c-border);
+      border-top: var(--border);
     }
     dt {
       display: flex;
@@ -69,7 +69,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
     dd {
       margin: 0;
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
     }
     .link-arrow {
       color: var(--c-accent);

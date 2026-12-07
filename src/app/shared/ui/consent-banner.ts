@@ -48,7 +48,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       max-width: 860px;
       margin-inline: auto;
       padding: var(--sp-4) var(--sp-5);
-      border: 1px solid var(--c-border-strong);
+      border: var(--border-strong);
       border-radius: var(--radius);
       background: var(--c-surface-2);
       box-shadow: var(--shadow);

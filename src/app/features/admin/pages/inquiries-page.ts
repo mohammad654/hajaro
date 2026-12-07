@@ -165,7 +165,7 @@ const CONSULTATION_MINUTES = 20;
       gap: var(--sp-3);
       margin: var(--sp-4) 0;
       padding-top: var(--sp-4);
-      border-top: 1px solid var(--c-border);
+      border-top: var(--border);
     }
     .details .wide {
       grid-column: 1 / -1;

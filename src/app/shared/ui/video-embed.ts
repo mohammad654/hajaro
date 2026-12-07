@@ -69,7 +69,7 @@ export function toSafeEmbedUrl(url: string | null | undefined): string | null {
       aspect-ratio: 16 / 9;
       border-radius: var(--radius-lg);
       overflow: hidden;
-      border: 1px solid var(--c-border);
+      border: var(--border);
       background: var(--c-surface-2);
     }
     iframe {
@@ -92,11 +92,11 @@ export function toSafeEmbedUrl(url: string | null | undefined): string | null {
       background:
         radial-gradient(circle at center, var(--c-accent-glow), transparent 60%), var(--c-surface);
       color: var(--c-text);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
     }
     .video__poster small {
       color: var(--c-text-subtle);
-      font-weight: 400;
+      font-weight: var(--fw-regular);
     }
     .video__play {
       display: grid;

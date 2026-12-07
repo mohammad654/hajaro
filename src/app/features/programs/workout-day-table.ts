@@ -62,7 +62,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
     td a {
       color: var(--c-text);
-      font-weight: 600;
+      font-weight: var(--fw-semibold);
       text-decoration: none;
     }
     td a:hover {

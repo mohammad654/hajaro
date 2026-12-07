@@ -38,7 +38,7 @@ import { NgOptimizedImage } from '@angular/common';
       overflow: hidden;
       border-radius: var(--frame-radius, var(--radius-lg));
       background: var(--c-surface-2);
-      border: var(--frame-border, 1px solid var(--c-border));
+      border: var(--frame-border, var(--border));
     }
     img {
       object-fit: cover;
@@ -60,9 +60,9 @@ import { NgOptimizedImage } from '@angular/common';
     }
     .frame__mark {
       font-family: var(--font-display);
-      font-weight: 800;
+      font-weight: var(--fw-black);
       font-size: clamp(3rem, 2rem + 4vw, 6rem);
-      line-height: 1;
+      line-height: var(--lh-none);
       letter-spacing: var(--tracking);
       color: transparent;
       -webkit-text-stroke: 1.5px var(--c-accent-line);

@@ -97,7 +97,7 @@
   background: none;
   color: var(--c-text-muted);
   font-size: var(--fs-sm);
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   text-decoration: none;
   transition:
     color var(--dur-fast) var(--ease),
@@ -133,7 +133,7 @@
   width: min(21rem, 90vw);
   padding: var(--sp-2);
   background: var(--c-surface-2);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   animation: reveal var(--dur) var(--ease) both;
@@ -212,7 +212,7 @@
   place-items: center;
   width: var(--tap);
   height: var(--tap);
-  border: 1px solid var(--c-border-strong);
+  border: var(--border-strong);
   border-radius: var(--radius-sm);
   background: none;
   color: var(--c-text);
@@ -245,11 +245,11 @@
   li a {
     display: block;
     padding: var(--sp-3) 0;
-    border-bottom: 1px solid var(--c-border);
+    border-bottom: var(--border);
     color: var(--c-text);
     font-family: var(--font-display);
     font-size: var(--fs-xl);
-    font-weight: 700;
+    font-weight: var(--fw-bold);
     text-transform: uppercase;
     text-decoration: none;
   }
