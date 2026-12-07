@@ -113,38 +113,40 @@
   }
 </section>
 
-<section app-section alt aria-labelledby="overview-title">
-  <div class="split">
-    <figure class="overview">
-      <img
-        ngSrc="images/anatomy/muscle-groups-overview.webp"
-        width="1200"
-        height="1200"
-        i18n-alt
-        alt="Seven anatomy illustrations highlighting the abs, quads, glutes, triceps, biceps, back and chest"
-        sizes="(min-width: 1024px) 50vw, 100vw"
-      />
-      <figcaption class="text-small text-muted" i18n>
-        The major muscle groups at a glance.
-      </figcaption>
-    </figure>
-    <div>
-      <p class="eyebrow" i18n>Muscle groups</p>
-      <h2 id="overview-title" i18n>Train every muscle group in balance</h2>
-      <p class="lead" i18n>
-        A balanced physique comes from training opposite muscle groups in proportion (chest and
-        back, quads and hamstrings, biceps and triceps), and giving each one enough work every week
-        to grow.
-      </p>
-      <ul class="check-list">
-        <li i18n>Aim for roughly 10 to 20 hard sets per muscle group per week</li>
-        <li i18n>Train each muscle at least twice a week for most goals</li>
-        <li i18n>Balance pushing with pulling to protect your shoulders</li>
-        <li i18n>Train muscles that lag behind early in the session</li>
-      </ul>
+@defer (hydrate on viewport) {
+  <section app-section alt aria-labelledby="overview-title">
+    <div class="split">
+      <figure class="overview">
+        <img
+          ngSrc="images/anatomy/muscle-groups-overview.webp"
+          width="1200"
+          height="1200"
+          i18n-alt
+          alt="Seven anatomy illustrations highlighting the abs, quads, glutes, triceps, biceps, back and chest"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+        <figcaption class="text-small text-muted" i18n>
+          The major muscle groups at a glance.
+        </figcaption>
+      </figure>
+      <div>
+        <p class="eyebrow" i18n>Muscle groups</p>
+        <h2 id="overview-title" i18n>Train every muscle group in balance</h2>
+        <p class="lead" i18n>
+          A balanced physique comes from training opposite muscle groups in proportion (chest and
+          back, quads and hamstrings, biceps and triceps), and giving each one enough work every week
+          to grow.
+        </p>
+        <ul class="check-list">
+          <li i18n>Aim for roughly 10 to 20 hard sets per muscle group per week</li>
+          <li i18n>Train each muscle at least twice a week for most goals</li>
+          <li i18n>Balance pushing with pulling to protect your shoulders</li>
+          <li i18n>Train muscles that lag behind early in the session</li>
+        </ul>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+}
 
 @defer (hydrate on viewport) {
   <app-cta-section

@@ -559,11 +559,21 @@
 }
 
 // ---------- Misc ----------
+// Loading placeholder: a highlight sweeps across with transform only.
 .skeleton {
-  background: linear-gradient(90deg, var(--c-surface-2), var(--c-surface-3), var(--c-surface-2));
-  background-size: 200% 100%;
-  animation: skeleton 1.4s ease infinite;
+  position: relative;
+  overflow: hidden;
+  background: var(--c-surface-2);
   border-radius: var(--radius-sm);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--c-surface-3), transparent);
+    transform: translateX(-100%);
+    animation: skeleton 1.4s ease infinite;
+  }
 }
 
 .skeleton--panel {
@@ -572,7 +582,7 @@
 
 @keyframes skeleton {
   to {
-    background-position: -200% 0;
+    transform: translateX(100%);
   }
 }
 

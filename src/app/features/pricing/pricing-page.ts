@@ -58,68 +58,70 @@ type ComparisonKey = keyof Pick<
       </div>
     </section>
 
-    <section app-section alt aria-labelledby="compare-title">
-      <app-section-heading
-        i18n-eyebrow
-        eyebrow="Compare"
-        i18n-title
-        title="Compare packages"
-        headingId="compare-title"
-      />
-      <div class="table-wrap">
-        <table class="table compare">
-          <caption class="visually-hidden" i18n>
-            Coaching packages compared
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" i18n>What's included</th>
-              @for (pkg of shown(); track pkg.id) {
-                <th scope="col" [class.is-highlight]="pkg.highlighted">{{ pkg.name }}</th>
-              }
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row" i18n>Price</th>
-              @for (pkg of shown(); track pkg.id) {
-                <td [class.is-highlight]="pkg.highlighted">
-                  <strong>{{ pkg.price | currency: pkg.currency : 'symbol' : '1.0-0' }}</strong>
-                  {{ periodLabels[pkg.billingPeriod] }}
-                </td>
-              }
-            </tr>
-            @for (row of rows; track row.key) {
+    @defer (hydrate on viewport) {
+      <section app-section alt aria-labelledby="compare-title">
+        <app-section-heading
+          i18n-eyebrow
+          eyebrow="Compare"
+          i18n-title
+          title="Compare packages"
+          headingId="compare-title"
+        />
+        <div class="table-wrap">
+          <table class="table compare">
+            <caption class="visually-hidden" i18n>
+              Coaching packages compared
+            </caption>
+            <thead>
               <tr>
-                <th scope="row">{{ row.label }}</th>
+                <th scope="col" i18n>What's included</th>
                 @for (pkg of shown(); track pkg.id) {
-                  <td [class.is-highlight]="pkg.highlighted">{{ pkg[row.key] }}</td>
+                  <th scope="col" [class.is-highlight]="pkg.highlighted">{{ pkg.name }}</th>
                 }
               </tr>
-            }
-            <tr>
-              <th scope="row"><span class="visually-hidden" i18n>Choose a package</span></th>
-              @for (pkg of shown(); track pkg.id) {
-                <td [class.is-highlight]="pkg.highlighted">
-                  <a
-                    class="btn btn--sm"
-                    [class.btn--primary]="pkg.highlighted"
-                    [routerLink]="'/contact' | localePath"
-                    [queryParams]="{ package: pkg.id }"
-                    >{{ pkg.ctaLabel }}</a
-                  >
-                </td>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" i18n>Price</th>
+                @for (pkg of shown(); track pkg.id) {
+                  <td [class.is-highlight]="pkg.highlighted">
+                    <strong>{{ pkg.price | currency: pkg.currency : 'symbol' : '1.0-0' }}</strong>
+                    {{ periodLabels[pkg.billingPeriod] }}
+                  </td>
+                }
+              </tr>
+              @for (row of rows; track row.key) {
+                <tr>
+                  <th scope="row">{{ row.label }}</th>
+                  @for (pkg of shown(); track pkg.id) {
+                    <td [class.is-highlight]="pkg.highlighted">{{ pkg[row.key] }}</td>
+                  }
+                </tr>
               }
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="disclaimer note" i18n>
-        Prices include VAT where applicable. You can also buy single training programs in the
-        <a [routerLink]="'/programs' | localePath">program overview</a>. Not sure which package
-        fits? <a [routerLink]="'/contact' | localePath">Book a free intro</a>.
-      </p>
-    </section>
+              <tr>
+                <th scope="row"><span class="visually-hidden" i18n>Choose a package</span></th>
+                @for (pkg of shown(); track pkg.id) {
+                  <td [class.is-highlight]="pkg.highlighted">
+                    <a
+                      class="btn btn--sm"
+                      [class.btn--primary]="pkg.highlighted"
+                      [routerLink]="'/contact' | localePath"
+                      [queryParams]="{ package: pkg.id }"
+                      >{{ pkg.ctaLabel }}</a
+                    >
+                  </td>
+                }
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="disclaimer note" i18n>
+          Prices include VAT where applicable. You can also buy single training programs in the
+          <a [routerLink]="'/programs' | localePath">program overview</a>. Not sure which package
+          fits? <a [routerLink]="'/contact' | localePath">Book a free intro</a>.
+        </p>
+      </section>
+    }
 
     <section app-section narrow aria-labelledby="pricing-faq">
       <app-section-heading

@@ -41,82 +41,84 @@
   </div>
 </section>
 
-<section app-section alt aria-labelledby="method-title">
-  <app-section-heading
-    i18n-eyebrow
-    eyebrow="How I work"
-    i18n-title
-    title="The same four steps, a different plan for each person"
-    headingId="method-title"
-  >
-    <p i18n>
-      Everyone goes through the same process. What happens inside each step depends on you.
-    </p>
-  </app-section-heading>
-  <ol class="method grid grid--4 reveal-group">
-    @for (step of methodSteps(); track step.title; let i = $index) {
-      <li class="card">
-        <div class="method__head" aria-hidden="true">
-          <span class="method__num">{{ i + 1 }}</span>
-          <span class="icon-tile"><app-icon [name]="step.icon" [size]="24" /></span>
-        </div>
-        <h3 class="card__title">{{ step.title }}</h3>
-        <p class="text-muted text-small">{{ step.description }}</p>
-      </li>
-    }
-  </ol>
-</section>
-
-@if (credentialGroups().length) {
-  <section app-section aria-labelledby="credentials-title">
+@defer (hydrate on viewport) {
+  <section app-section alt aria-labelledby="method-title">
     <app-section-heading
       i18n-eyebrow
-      eyebrow="Experience"
+      eyebrow="How I work"
       i18n-title
-      title="Qualifications and achievements"
-      headingId="credentials-title"
+      title="The same four steps, a different plan for each person"
+      headingId="method-title"
+    >
+      <p i18n>
+        Everyone goes through the same process. What happens inside each step depends on you.
+      </p>
+    </app-section-heading>
+    <ol class="method grid grid--4 reveal-group">
+      @for (step of methodSteps(); track step.title; let i = $index) {
+        <li class="card">
+          <div class="method__head" aria-hidden="true">
+            <span class="method__num">{{ i + 1 }}</span>
+            <span class="icon-tile"><app-icon [name]="step.icon" [size]="24" /></span>
+          </div>
+          <h3 class="card__title">{{ step.title }}</h3>
+          <p class="text-muted text-small">{{ step.description }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  @if (credentialGroups().length) {
+    <section app-section aria-labelledby="credentials-title">
+      <app-section-heading
+        i18n-eyebrow
+        eyebrow="Experience"
+        i18n-title
+        title="Qualifications and achievements"
+        headingId="credentials-title"
+      />
+      <div class="grid grid--3 reveal-group">
+        @for (group of credentialGroups(); track group.title) {
+          <div class="card">
+            <h3 class="card__title">{{ group.title }}</h3>
+            <ul class="accent-list">
+              @for (item of group.items; track item.title) {
+                <li>
+                  <strong>{{ item.title }}</strong>
+                  <span>{{ item.detail }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <section app-section alt aria-labelledby="why-title">
+    <app-section-heading
+      i18n-eyebrow
+      eyebrow="Why train with me"
+      i18n-title
+      title="What you can expect"
+      headingId="why-title"
     />
-    <div class="grid grid--3 reveal-group">
-      @for (group of credentialGroups(); track group.title) {
-        <div class="card">
-          <h3 class="card__title">{{ group.title }}</h3>
-          <ul class="accent-list">
-            @for (item of group.items; track item.title) {
-              <li>
-                <strong>{{ item.title }}</strong>
-                <span>{{ item.detail }}</span>
-              </li>
-            }
-          </ul>
+    <div class="grid grid--4 reveal-group">
+      @for (reason of reasons; track reason.title) {
+        <div class="card card--flat">
+          <span class="icon-tile reason__icon" aria-hidden="true">
+            <app-icon [name]="reason.icon ?? 'check'" [size]="24" />
+          </span>
+          <h3 class="card__title">{{ reason.title }}</h3>
+          <p class="text-muted text-small">{{ reason.text }}</p>
         </div>
       }
     </div>
+    <div class="section-foot">
+      <a [routerLink]="'/services' | localePath" class="link-arrow" i18n>See coaching services</a>
+    </div>
   </section>
 }
-
-<section app-section alt aria-labelledby="why-title">
-  <app-section-heading
-    i18n-eyebrow
-    eyebrow="Why train with me"
-    i18n-title
-    title="What you can expect"
-    headingId="why-title"
-  />
-  <div class="grid grid--4 reveal-group">
-    @for (reason of reasons; track reason.title) {
-      <div class="card card--flat">
-        <span class="icon-tile reason__icon" aria-hidden="true">
-          <app-icon [name]="reason.icon ?? 'check'" [size]="24" />
-        </span>
-        <h3 class="card__title">{{ reason.title }}</h3>
-        <p class="text-muted text-small">{{ reason.text }}</p>
-      </div>
-    }
-  </div>
-  <div class="section-foot">
-    <a [routerLink]="'/services' | localePath" class="link-arrow" i18n>See coaching services</a>
-  </div>
-</section>
 
 @defer (hydrate on viewport) {
   <app-cta-section />

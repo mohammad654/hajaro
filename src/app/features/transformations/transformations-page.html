@@ -83,28 +83,30 @@
   }
 </section>
 
-<section app-section alt aria-labelledby="principles-title">
-  <app-section-heading
-    i18n-eyebrow
-    eyebrow="Privacy and consent"
-    i18n-title
-    title="How I share client results"
-    headingId="principles-title"
-  />
-  <div class="grid grid--4 reveal-group">
-    @for (p of principles; track p.title) {
-      <div class="card">
-        <h3 class="card__title">{{ p.title }}</h3>
-        <p class="text-small text-muted">{{ p.text }}</p>
-      </div>
-    }
-  </div>
-  <p class="disclaimer note" i18n>
-    Results differ per person and depend on your starting point, consistency, food, sleep, genetics
-    and health. Someone else's result is no guarantee of yours. See the
-    <a [routerLink]="'/privacy' | localePath">privacy policy</a>.
-  </p>
-</section>
+@defer (hydrate on viewport) {
+  <section app-section alt aria-labelledby="principles-title">
+    <app-section-heading
+      i18n-eyebrow
+      eyebrow="Privacy and consent"
+      i18n-title
+      title="How I share client results"
+      headingId="principles-title"
+    />
+    <div class="grid grid--4 reveal-group">
+      @for (p of principles; track p.title) {
+        <div class="card">
+          <h3 class="card__title">{{ p.title }}</h3>
+          <p class="text-small text-muted">{{ p.text }}</p>
+        </div>
+      }
+    </div>
+    <p class="disclaimer note" i18n>
+      Results differ per person and depend on your starting point, consistency, food, sleep, genetics
+      and health. Someone else's result is no guarantee of yours. See the
+      <a [routerLink]="'/privacy' | localePath">privacy policy</a>.
+    </p>
+  </section>
+}
 
 @defer (hydrate on viewport) {
   <app-cta-section />
