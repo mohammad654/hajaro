@@ -19,7 +19,7 @@ const MAX_REPS = 200;
   styleUrl: './session-tracker.scss',
 })
 export class SessionTracker {
-  protected readonly exercises = inject(ExerciseStore);
+  private readonly exercises = inject(ExerciseStore);
 
   readonly session = input.required<WorkoutSession>();
   readonly saving = input(false);
@@ -28,6 +28,15 @@ export class SessionTracker {
   readonly discarded = output<void>();
 
   protected readonly stats = computed(() => sessionStats(this.session()));
+  /** Completed share, 0 to 1, for the progress bar. */
+  protected readonly progress = computed(() => this.stats().percent / 100);
+  /** The session's exercises with their library entry (for the name and link). */
+  protected readonly blocks = computed(() =>
+    this.session().exercises.map((exercise) => ({
+      ...exercise,
+      info: this.exercises.get(exercise.exerciseId),
+    })),
+  );
 
   protected updateSet(exerciseIndex: number, setIndex: number, changes: Partial<LoggedSet>): void {
     const session = this.session();

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   afterNextRender,
   computed,
   inject,
@@ -8,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
@@ -66,6 +68,7 @@ export class WorkoutPlanner {
   private readonly storage = inject(BrowserStorage);
   private readonly toast = inject(ToastService);
   private readonly ready = inject(ClientReady).ready;
+  private readonly destroyRef = inject(DestroyRef);
 
   /** Optional deep-link intents (from programs, exercises, the muscle chart). */
   readonly programId = input<string | undefined>(undefined);
@@ -84,14 +87,20 @@ export class WorkoutPlanner {
   protected readonly editing = signal<WorkoutRoutine | null>(null);
   protected readonly draft = signal<RoutineDraft | null>(null);
   protected readonly draftMuscle = signal<MuscleId | null>(null);
-  /** Incremented to remount the builder with fresh initial values. */
-  protected readonly builderKey = signal(0);
+  /** Incremented to remount the builder with fresh initial values (one-item list for @for). */
+  private readonly builderKey = signal(0);
+  protected readonly builderKeys = computed(() => [this.builderKey()]);
   protected readonly activeSession = signal<WorkoutSession | null>(null);
   protected readonly saving = signal(false);
 
   protected readonly ownerId = computed(() => this.auth.user()?.id ?? GUEST_OWNER);
   protected readonly isGuest = computed(() => this.ready() && !this.auth.user());
-  protected readonly myRoutines = computed(() => this.routines.forOwner(this.ownerId()));
+  protected readonly myRoutines = computed(() =>
+    this.routines.forOwner(this.ownerId()).map((routine) => ({
+      routine,
+      setCount: routine.exercises.reduce((sum, e) => sum + e.sets, 0),
+    })),
+  );
   protected readonly mySessions = computed(() => this.sessions.forOwner(this.ownerId()));
 
   private get activeKey(): string {
@@ -136,7 +145,10 @@ export class WorkoutPlanner {
     this.saving.set(true);
     this.routines
       .save(routine, !existing)
-      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(
+        finalize(() => this.saving.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: () => {
           this.toast.success($localize`“${routine.name}:NAME:” saved.`);
@@ -155,12 +167,14 @@ export class WorkoutPlanner {
     );
     this.routines
       .save(copy, true)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.toast.success($localize`Routine duplicated.`));
   }
 
   protected deleteRoutine(routine: WorkoutRoutine): void {
     this.routines
       .remove(routine.id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.toast.info($localize`“${routine.name}:NAME:” deleted.`));
   }
 
@@ -180,7 +194,10 @@ export class WorkoutPlanner {
     this.saving.set(true);
     this.sessions
       .save(session, true)
-      .pipe(finalize(() => this.saving.set(false)))
+      .pipe(
+        finalize(() => this.saving.set(false)),
+        takeUntilDestroyed(this.destroyRef),
+      )
       .subscribe({
         next: () => {
           this.updateSession(null);
@@ -198,11 +215,10 @@ export class WorkoutPlanner {
   }
 
   protected deleteSession(id: string): void {
-    this.sessions.remove(id).subscribe(() => this.toast.info($localize`Workout deleted.`));
-  }
-
-  protected setCount(routine: WorkoutRoutine): number {
-    return routine.exercises.reduce((sum, e) => sum + e.sets, 0);
+    this.sessions
+      .remove(id)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.toast.info($localize`Workout deleted.`));
   }
 
   private openBuilder(): void {

@@ -22,6 +22,7 @@ import { ProgramStore } from '../../core/data-access/program.store';
 import { FULL_BODY_WORKOUT_CHART } from '../../core/data/programs.data';
 import { MuscleId, RoutineExercise, WorkoutRoutine } from '../../core/models';
 import { FieldError } from '../../shared/forms/field-error';
+import { ExerciseNamePipe } from '../../shared/pipes/exercise-name.pipe';
 import { Icon } from '../../shared/ui/icon/icon';
 import { exercisesFromChart, exercisesFromDay, routineExerciseFrom } from './planner.utils';
 
@@ -47,7 +48,7 @@ export interface RoutineDraft {
 
 @Component({
   selector: 'app-routine-builder',
-  imports: [ReactiveFormsModule, FieldError, Icon],
+  imports: [ReactiveFormsModule, FieldError, Icon, ExerciseNamePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './routine-builder.html',
   styleUrl: './routine-builder.scss',
@@ -98,7 +99,8 @@ export class RoutineBuilder implements OnInit {
         (e) => !muscle || e.primaryMuscles.includes(muscle) || e.secondaryMuscles.includes(muscle),
       )
       .filter((e) => !q || e.name.toLowerCase().includes(q))
-      .slice(0, PICKER_LIMIT);
+      .slice(0, PICKER_LIMIT)
+      .map((e) => ({ id: e.id, name: e.name, added: this.selectedIds().includes(e.id) }));
   });
 
   get rows(): FormArray<ExerciseRow> {
@@ -156,12 +158,8 @@ export class RoutineBuilder implements OnInit {
     this.rows.insert(target, row);
   }
 
-  protected exerciseName(id: string): string {
-    return this.exercises.get(id)?.name ?? id;
-  }
-
-  protected readValue(event: Event): string {
-    return (event.target as HTMLInputElement | HTMLSelectElement).value;
+  protected setMuscleFilter(value: string): void {
+    this.muscleFilter.set(this.muscles.isMuscleId(value) ? value : '');
   }
 
   protected submit(): void {

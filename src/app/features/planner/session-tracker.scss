@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 .tracker {
   display: grid;
   gap: var(--sp-4);
@@ -20,16 +22,19 @@
 }
 
 .progress__bar {
-  height: 10px;
+  height: 0.625rem;
   border-radius: var(--radius-pill);
   background: var(--c-surface-3);
   overflow: hidden;
 
+  // Grows with transform (not width), so filling it never triggers layout.
   span {
     display: block;
     height: 100%;
     background: linear-gradient(90deg, var(--c-accent), var(--c-accent-strong));
-    transition: width var(--dur) var(--ease);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left center;
+    transition: transform var(--dur) var(--ease);
   }
 }
 
@@ -61,11 +66,7 @@
   margin-bottom: var(--sp-2);
 
   th {
-    font-size: var(--fs-xs);
-    font-weight: var(--fw-semibold);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
-    color: var(--c-text-subtle);
+    @include meta-label;
     text-align: left;
     padding: var(--sp-1) var(--sp-2);
   }
@@ -80,7 +81,7 @@
   }
 
   .input {
-    max-width: 110px;
+    max-width: 6.875rem;
   }
 
   tr.is-done td {
@@ -97,6 +98,19 @@
   border-radius: var(--radius-sm);
   background: transparent;
   color: var(--c-text-subtle);
+  transition:
+    background var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+
+  &:hover {
+    border-color: var(--c-success);
+    color: var(--c-success);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
 
   &[aria-pressed='true'] {
     background: var(--c-success);

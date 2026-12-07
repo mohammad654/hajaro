@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { applyPageSeo } from '../../core/seo/page-seo';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
 import { WorkoutPlanner } from './workout-planner';
 
 @Component({
   selector: 'app-workout-planner-page',
-  imports: [PageHero, WorkoutPlanner],
+  imports: [PageHero, Section, WorkoutPlanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -17,18 +18,16 @@ import { WorkoutPlanner } from './workout-planner';
       lead="Build routines from any program or muscle group, set your own sets, reps and rest, then log weights and reps as you train and look back at every workout."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/markusspiske-fitness-594143_1920.jpg"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 55%"
     />
-    <section class="section section--tight">
-      <div class="container">
-        <app-workout-planner
-          [programId]="program()"
-          [addExerciseId]="add()"
-          [muscleId]="muscle()"
-          [template]="template()"
-        />
-      </div>
+    <section app-section tight>
+      <app-workout-planner
+        [programId]="program()"
+        [addExerciseId]="add()"
+        [muscleId]="muscle()"
+        [template]="template()"
+      />
     </section>
   `,
 })

@@ -13,7 +13,7 @@
       i18n-aria-label
       aria-label="Workout completion"
     >
-      <div class="progress__bar"><span [style.width.%]="stats().percent"></span></div>
+      <div class="progress__bar"><span [style.--progress]="progress()"></span></div>
       <p i18n>
         {{ stats().completedSets }} / {{ stats().totalSets }} sets · {{ stats().volumeKg }} kg
         volume
@@ -21,11 +21,11 @@
     </div>
   </header>
 
-  @for (exercise of session().exercises; track $index; let ei = $index) {
+  @for (exercise of blocks(); track $index; let ei = $index) {
     <article class="card block">
       <header class="block__head">
         <h3>
-          @if (exercises.get(exercise.exerciseId); as info) {
+          @if (exercise.info; as info) {
             <a
               [routerLink]="['/exercises', info.slug] | localePath"
               target="_blank"

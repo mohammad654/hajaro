@@ -20,7 +20,12 @@
       </div>
       <div class="field">
         <label for="routine-template" i18n>Start from a template</label>
-        <select id="routine-template" class="select" (change)="applyTemplate(readValue($event))">
+        <select
+          #templateSelect
+          id="routine-template"
+          class="select"
+          (change)="applyTemplate(templateSelect.value)"
+        >
           <option value="" i18n>Choose a program day</option>
           @for (t of templates(); track t.id) {
             <option [value]="t.id">{{ t.label }}</option>
@@ -40,7 +45,7 @@
         <fieldset class="row" [formGroupName]="i">
           <legend>
             <span class="row__index">{{ i + 1 }}</span>
-            {{ exerciseName(row.controls.exerciseId.value) }}
+            {{ row.controls.exerciseId.value | exerciseName }}
           </legend>
           <div class="row__fields">
             <div class="field">
@@ -109,7 +114,7 @@
               class="btn btn--ghost btn--sm"
               (click)="removeRow(i)"
               i18n-aria-label
-              aria-label="Remove {{ exerciseName(row.controls.exerciseId.value) }}"
+              aria-label="Remove {{ row.controls.exerciseId.value | exerciseName }}"
             >
               <app-icon name="trash" [size]="16" />
             </button>
@@ -140,10 +145,11 @@
     <div class="field">
       <label for="picker-muscle" i18n>Muscle group</label>
       <select
+        #muscle
         id="picker-muscle"
         class="select"
         [value]="muscleFilter()"
-        (change)="muscleFilter.set($any(readValue($event)))"
+        (change)="setMuscleFilter(muscle.value)"
       >
         <option value="" i18n>All muscle groups</option>
         @for (m of muscles.all; track m.id) {
@@ -154,11 +160,12 @@
     <div class="field">
       <label for="picker-search" i18n>Search</label>
       <input
+        #query
         id="picker-search"
         class="input"
         type="search"
         [value]="search()"
-        (input)="search.set(readValue($event))"
+        (input)="search.set(query.value)"
         i18n-placeholder
         placeholder="Exercise name"
       />
@@ -175,7 +182,7 @@
             aria-label="Add {{ e.name }}"
           >
             <app-icon name="plus" [size]="16" />
-            @if (selectedIds().includes(e.id)) {
+            @if (e.added) {
               <ng-container i18n>Again</ng-container>
             } @else {
               <ng-container i18n>Add</ng-container>

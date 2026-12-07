@@ -45,7 +45,8 @@
         </div>
         @if (myRoutines().length) {
           <ul class="routines grid grid--3">
-            @for (routine of myRoutines(); track routine.id) {
+            @for (item of myRoutines(); track item.routine.id) {
+              @let routine = item.routine;
               <li class="card routine">
                 <h3>{{ routine.name }}</h3>
                 <p class="text-small text-muted" i18n>
@@ -54,7 +55,7 @@
                     other {{{ routine.exercises.length }} exercises}
                   }
                   ·
-                  {setCount(routine), plural, =1 {1 set} other {{{ setCount(routine) }} sets}}
+                  {item.setCount, plural, =1 {1 set} other {{{ item.setCount }} sets}}
                 </p>
                 <p class="text-small text-muted" i18n>
                   Updated {{ routine.updatedAt | date: 'mediumDate' }}
@@ -89,7 +90,7 @@
             }
           </ul>
         } @else {
-          <div class="card empty">
+          <div class="card empty-state">
             <h3 i18n>Create your first routine</h3>
             <p class="text-muted" i18n>
               Start from any program day or the full body workout chart, or pick exercises muscle by
@@ -109,7 +110,7 @@
             <h2 i18n>Build a routine</h2>
           }
         </div>
-        @for (key of [builderKey()]; track key) {
+        @for (key of builderKeys(); track key) {
           <app-routine-builder
             [routine]="editing()"
             [initial]="draft()"
@@ -130,7 +131,7 @@
             (discarded)="discard()"
           />
         } @else {
-          <div class="card empty">
+          <div class="card empty-state">
             <h3 i18n>No workout in progress</h3>
             <p class="text-muted" i18n>
               Choose a routine and press start to log your sets, weights and reps.
