@@ -10,7 +10,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
   imports: [LocalePathPipe, RouterLink, Icon, LabelPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="card card--interactive program-card" [class.card--featured]="highlight()">
+    <article class="card card--interactive program-card">
       <div class="cluster">
         <span class="badge badge--accent">{{ program().level | label: levels }}</span>
         <span class="badge">{{ program().goal | label: goals }}</span>
@@ -37,6 +37,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     </article>
   `,
   styles: `
+    @use 'mixins' as *;
+
     .program-card {
       display: flex;
       flex-direction: column;
@@ -59,26 +61,20 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       border-top: var(--border);
     }
     dt {
+      @include meta-label;
       display: flex;
       align-items: center;
       gap: var(--sp-1);
-      font-size: var(--fs-xs);
-      color: var(--c-text-subtle);
-      text-transform: uppercase;
-      letter-spacing: var(--tracking-wide);
+      font-weight: var(--fw-regular);
     }
     dd {
       margin: 0;
       font-weight: var(--fw-semibold);
     }
-    .link-arrow {
-      color: var(--c-accent);
-    }
   `,
 })
 export class ProgramCard {
   readonly program = input.required<TrainingProgram>();
-  readonly highlight = input(false);
   protected readonly levels = DIFFICULTY_LABELS;
   protected readonly goals = PROGRAM_GOAL_LABELS;
 }

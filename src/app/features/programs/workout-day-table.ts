@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ExerciseStore } from '../../core/data-access/exercise.store';
+import { LocalePathPipe } from '../../core/i18n/current-locale';
 import { WorkoutDay } from '../../core/models';
 import { RestPipe } from '../../shared/pipes/format.pipes';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
 
 /** Read-only table of a workout day's exercises (sets, reps, rest, notes). */
 @Component({
@@ -31,24 +31,24 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
           </tr>
         </thead>
         <tbody>
-          @for (item of day().exercises; track $index; let i = $index) {
+          @for (row of rows(); track $index; let i = $index) {
             <tr>
               <td class="idx">{{ i + 1 }}</td>
               <td>
-                @if (exercises.get(item.exerciseId); as exercise) {
+                @if (row.exercise; as exercise) {
                   <a [routerLink]="['/exercises', exercise.slug] | localePath">{{
                     exercise.name
                   }}</a>
                 } @else {
-                  {{ item.exerciseId }}
+                  {{ row.exerciseId }}
                 }
-                @if (item.notes) {
-                  <span class="note">{{ item.notes }}</span>
+                @if (row.notes) {
+                  <span class="note">{{ row.notes }}</span>
                 }
               </td>
-              <td class="num">{{ item.sets }}</td>
-              <td class="num">{{ item.reps }}</td>
-              <td class="num">{{ item.restSeconds | rest }}</td>
+              <td class="num">{{ row.sets }}</td>
+              <td class="num">{{ row.reps }}</td>
+              <td class="num">{{ row.restSeconds | rest }}</td>
             </tr>
           }
         </tbody>
@@ -60,14 +60,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       color: var(--c-text-subtle);
       width: 2.5rem;
     }
-    td a {
-      color: var(--c-text);
-      font-weight: var(--fw-semibold);
-      text-decoration: none;
-    }
-    td a:hover {
-      color: var(--c-accent);
-    }
     .note {
       display: block;
       font-size: var(--fs-xs);
@@ -76,6 +68,10 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
   `,
 })
 export class WorkoutDayTable {
-  protected readonly exercises = inject(ExerciseStore);
+  private readonly exercises = inject(ExerciseStore);
   readonly day = input.required<WorkoutDay>();
+
+  protected readonly rows = computed(() =>
+    this.day().exercises.map((item) => ({ ...item, exercise: this.exercises.get(item.exerciseId) })),
+  );
 }

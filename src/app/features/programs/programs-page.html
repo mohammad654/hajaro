@@ -7,102 +7,45 @@
   lead="Each program has a weekly schedule, exercises with sets, reps and rest times, a warm-up, rules for progress and tips for recovery. Filter by level, goal, length and style."
   [breadcrumbs]="breadcrumbs"
   imageSrc="images/home/arttower-man-4982014_1920.jpg"
-  [imageBackground]="true"
+  imageBackground
   imagePosition="center 30%"
 />
 
-<section class="section section--tight">
-  <div class="container">
-    <form
-      class="filters card card--flat"
-      role="search"
-      i18n-aria-label
-      aria-label="Filter programs"
-      (submit)="$event.preventDefault()"
-    >
-      <div class="field">
-        <label for="f-level" i18n>Level</label>
-        <select
-          id="f-level"
-          class="select"
-          [value]="level()"
-          (change)="level.set($any(readValue($event)))"
-        >
-          <option value="" i18n>All levels</option>
-          @for (o of levelOptions; track o.value) {
-            <option [value]="o.value">{{ o.label }}</option>
-          }
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-goal" i18n>Goal</label>
-        <select
-          id="f-goal"
-          class="select"
-          [value]="goal()"
-          (change)="goal.set($any(readValue($event)))"
-        >
-          <option value="" i18n>All goals</option>
-          @for (o of goalOptions; track o.value) {
-            <option [value]="o.value">{{ o.label }}</option>
-          }
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-type" i18n>Training style</label>
-        <select
-          id="f-type"
-          class="select"
-          [value]="type()"
-          (change)="type.set($any(readValue($event)))"
-        >
-          <option value="" i18n>All styles</option>
-          @for (o of typeOptions; track o.value) {
-            <option [value]="o.value">{{ o.label }}</option>
-          }
-        </select>
-      </div>
-      <div class="field">
-        <label for="f-duration" i18n>Length</label>
-        <select
-          id="f-duration"
-          class="select"
-          [value]="duration()"
-          (change)="duration.set($any(readValue($event)))"
-        >
-          <option value="" i18n>Any length</option>
-          @for (o of durationOptions; track o.value) {
-            <option [value]="o.value">{{ o.label }}</option>
-          }
-        </select>
-      </div>
-    </form>
+<section app-section tight>
+  <form
+    class="filters card card--flat"
+    role="search"
+    i18n-aria-label
+    aria-label="Filter programs"
+    (submit)="$event.preventDefault()"
+  >
+    <app-select-filters [filters]="filters" />
+  </form>
 
-    <div class="results-bar">
-      <p aria-live="polite" i18n>
-        {results().length, plural, =1 {1 program} other {{{ results().length }} programs}}
-      </p>
-      @if (hasFilters()) {
-        <button type="button" class="btn btn--ghost btn--sm" (click)="reset()" i18n>
-          Clear filters
-        </button>
-      }
-    </div>
-
-    @if (results().length) {
-      <div class="grid grid--3 reveal-group">
-        @for (program of results(); track program.id) {
-          <app-program-card [program]="program" />
-        }
-      </div>
-    } @else {
-      <div class="card empty">
-        <h2 i18n>No programs match these filters</h2>
-        <p class="text-muted" i18n>Remove a filter, or ask me for a program written for you.</p>
-        <button type="button" class="btn" (click)="reset()" i18n>Clear filters</button>
-      </div>
+  <div class="results-bar">
+    <p aria-live="polite" i18n>
+      {results().length, plural, =1 {1 program} other {{{ results().length }} programs}}
+    </p>
+    @if (hasFilters()) {
+      <button type="button" class="btn btn--ghost btn--sm" (click)="reset()" i18n>
+        Clear filters
+      </button>
     }
   </div>
+
+  @if (results().length) {
+    <div class="grid grid--3 reveal-group">
+      @for (program of results(); track program.id) {
+        <app-program-card [program]="program" />
+      }
+    </div>
+  } @else {
+    <div class="card empty-state">
+      <h2 i18n>No programs match these filters</h2>
+      <p class="text-muted" i18n>Remove a filter, or ask me for a program written for you.</p>
+      <button type="button" class="btn" (click)="reset()" i18n>Clear filters</button>
+    </div>
+  }
 </section>
 
 @defer (hydrate on viewport) {

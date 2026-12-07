@@ -2,17 +2,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ProgramStore } from '../../core/data-access/program.store';
 import {
   DIFFICULTY_LABELS,
-  DifficultyLevel,
   PROGRAM_GOAL_LABELS,
-  ProgramGoal,
   TRAINING_TYPE_LABELS,
   TrainingProgram,
-  TrainingType,
 } from '../../core/models';
 import { applyPageSeo } from '../../core/seo/page-seo';
 import { ProgramCard } from '../../shared/cards/program-card';
+import { SelectFilter, toOptions } from '../../shared/forms/options';
+import { SelectFilters } from '../../shared/forms/select-filters';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
 
 type DurationBucket = 'short' | 'medium';
 const DURATION_LABELS: Readonly<Record<DurationBucket, string>> = {
@@ -21,12 +21,9 @@ const DURATION_LABELS: Readonly<Record<DurationBucket, string>> = {
 };
 const SHORT_PROGRAM_MAX_WEEKS = 8;
 
-const entries = <K extends string>(labels: Readonly<Record<K, string>>) =>
-  (Object.keys(labels) as K[]).map((value) => ({ value, label: labels[value] }));
-
 @Component({
   selector: 'app-programs-page',
-  imports: [PageHero, ProgramCard, CtaSection],
+  imports: [PageHero, ProgramCard, CtaSection, Section, SelectFilters],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './programs-page.html',
   styleUrl: './programs-page.scss',
@@ -34,20 +31,43 @@ const entries = <K extends string>(labels: Readonly<Record<K, string>>) =>
 export class ProgramsPage {
   private readonly programs = inject(ProgramStore);
 
-  protected readonly levelOptions = entries(DIFFICULTY_LABELS);
-  protected readonly goalOptions = entries(PROGRAM_GOAL_LABELS);
-  protected readonly typeOptions = entries(TRAINING_TYPE_LABELS);
-  protected readonly durationOptions = entries(DURATION_LABELS);
+  private readonly level = signal('');
+  private readonly goal = signal('');
+  private readonly type = signal('');
+  private readonly duration = signal('');
 
-  protected readonly level = signal<DifficultyLevel | ''>('');
-  protected readonly goal = signal<ProgramGoal | ''>('');
-  protected readonly type = signal<TrainingType | ''>('');
-  protected readonly duration = signal<DurationBucket | ''>('');
+  protected readonly filters: readonly SelectFilter[] = [
+    {
+      id: 'f-level',
+      label: $localize`Level`,
+      anyLabel: $localize`All levels`,
+      options: toOptions(DIFFICULTY_LABELS),
+      value: this.level,
+    },
+    {
+      id: 'f-goal',
+      label: $localize`Goal`,
+      anyLabel: $localize`All goals`,
+      options: toOptions(PROGRAM_GOAL_LABELS),
+      value: this.goal,
+    },
+    {
+      id: 'f-type',
+      label: $localize`Training style`,
+      anyLabel: $localize`All styles`,
+      options: toOptions(TRAINING_TYPE_LABELS),
+      value: this.type,
+    },
+    {
+      id: 'f-duration',
+      label: $localize`Length`,
+      anyLabel: $localize`Any length`,
+      options: toOptions(DURATION_LABELS),
+      value: this.duration,
+    },
+  ];
 
-  protected readonly hasFilters = computed(
-    () => !!(this.level() || this.goal() || this.type() || this.duration()),
-  );
-
+  protected readonly hasFilters = computed(() => this.filters.some((f) => f.value() !== ''));
   protected readonly breadcrumbs = [{ label: $localize`Programs`, url: '/programs' }];
   protected readonly results = computed(() => this.programs.all().filter((p) => this.matches(p)));
 
@@ -59,14 +79,7 @@ export class ProgramsPage {
   }
 
   protected reset(): void {
-    this.level.set('');
-    this.goal.set('');
-    this.type.set('');
-    this.duration.set('');
-  }
-
-  protected readValue(event: Event): string {
-    return (event.target as HTMLSelectElement).value;
+    for (const filter of this.filters) filter.value.set('');
   }
 
   private matches(p: TrainingProgram): boolean {

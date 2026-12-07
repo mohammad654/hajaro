@@ -7,10 +7,8 @@
   margin: 0;
 
   dt {
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--c-text-subtle);
+    @include meta-label;
+    font-weight: var(--fw-regular);
   }
 
   dd {
@@ -19,28 +17,20 @@
   }
 }
 
-.content {
-  gap: var(--sp-7);
-
-  h2 {
-    font-size: var(--fs-xl);
-  }
-}
-
+// Week overview: one tile per day; training days are buttons that pick the table below.
 .week {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 var(--sp-5);
+  @include list-reset;
   display: grid;
   gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  margin-bottom: var(--sp-5);
 }
 
 .week__day {
+  min-height: 5.25rem;
   border-radius: var(--radius);
   border: var(--border);
   background: var(--c-surface);
-  min-height: 84px;
 
   &.is-rest {
     display: flex;
@@ -63,28 +53,31 @@
   background: none;
   text-align: left;
   color: var(--c-text);
+  transition: background var(--dur-fast) var(--ease);
 
   &:hover {
     background: var(--c-surface-2);
   }
 
+  &:active {
+    background: var(--c-surface-3);
+  }
+
   &[aria-pressed='true'] {
     background: var(--c-accent-soft);
-    box-shadow: inset 0 0 0 1px var(--c-accent);
+    box-shadow: inset 0 0 0 var(--bw) var(--c-accent);
   }
 }
 
 .week__label {
-  font-size: var(--fs-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--c-text-subtle);
+  @include meta-label;
+  font-weight: var(--fw-regular);
 }
 
 .week__focus {
   font-size: var(--fs-sm);
   font-weight: var(--fw-semibold);
-  line-height: 1.3;
+  line-height: var(--lh-snug);
 }
 
 .is-rest .week__focus {
@@ -101,26 +94,17 @@
   gap: var(--sp-3);
 }
 
-.aside-title {
-  font-size: var(--fs-md);
-  margin: var(--sp-4) 0 var(--sp-3);
-
-  &:first-child {
-    margin-top: 0;
-  }
+.examples-title {
+  margin-top: var(--sp-5);
 }
 
-.tags,
 .examples {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
+  @include list-reset;
+  display: grid;
   gap: var(--sp-2);
-}
-
-.examples {
-  flex-direction: column;
   font-size: var(--fs-sm);
+
+  a {
+    @include touch-link;
+  }
 }

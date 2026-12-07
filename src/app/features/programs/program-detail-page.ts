@@ -26,6 +26,8 @@ import { ProgramCard } from '../../shared/cards/program-card';
 import { LabelPipe } from '../../shared/pipes/format.pipes';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { NotFoundContent } from '../not-found/not-found-content';
 import { WorkoutDayTable } from './workout-day-table';
 import { canonicalSlug } from '../../core/i18n/current-locale';
@@ -43,6 +45,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     CtaSection,
     NotFoundContent,
     WorkoutDayTable,
+    Section,
+    SectionHeading,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './program-detail-page.html',
@@ -57,12 +61,15 @@ export class ProgramDetailPage {
   readonly slug = input.required<string>();
 
   protected readonly currency = SITE_CONFIG.currency;
-  protected readonly levels = DIFFICULTY_LABELS;
-  protected readonly goals = PROGRAM_GOAL_LABELS;
   protected readonly types = TRAINING_TYPE_LABELS;
   protected readonly equipmentLabels = EQUIPMENT_LABELS;
 
   protected readonly program = computed(() => this.programs.bySlug(canonicalSlug(this.slug())));
+  /** Level and goal, e.g. "Beginner · Muscle building". */
+  protected readonly eyebrow = computed(() => {
+    const p = this.program();
+    return p ? `${DIFFICULTY_LABELS[p.level]} · ${PROGRAM_GOAL_LABELS[p.goal]}` : '';
+  });
   protected readonly selectedDayId = signal<string | null>(null);
   protected readonly breadcrumbs = computed(() => {
     const p = this.program();
@@ -85,7 +92,7 @@ export class ProgramDetailPage {
     const ids = new Set(this.trainingDays().flatMap((d) => d.exercises.map((e) => e.exerciseId)));
     return [...ids]
       .map((id) => this.exercises.get(id))
-      .filter((e) => !!e)
+      .filter((e) => e !== undefined)
       .slice(0, 8);
   });
 

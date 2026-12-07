@@ -1,15 +1,11 @@
 @if (program(); as program) {
   <app-page-hero
-    [eyebrow]="(program.level | label: levels) + ' · ' + (program.goal | label: goals)"
+    [eyebrow]="eyebrow()"
     [title]="program.name"
     [lead]="program.tagline"
     [breadcrumbs]="breadcrumbs()"
   >
     <dl class="facts">
-      <div>
-        <dt i18n>Level</dt>
-        <dd>{{ program.level | label: levels }}</dd>
-      </div>
       <div>
         <dt i18n>Frequency</dt>
         <dd i18n>{{ program.daysPerWeek }} days / week</dd>
@@ -29,9 +25,9 @@
     </dl>
   </app-page-hero>
 
-  <section class="section">
-    <div class="container split split--sidebar">
-      <div class="stack content">
+  <section app-section>
+    <div class="split split--sidebar">
+      <div class="content-stack">
         <section aria-labelledby="overview-title">
           <h2 id="overview-title" i18n>About this program</h2>
           <p class="lead">{{ program.description }}</p>
@@ -164,17 +160,17 @@
 
         <div class="card">
           <h3 class="aside-title" i18n>Equipment</h3>
-          <ul class="tags">
+          <ul class="tag-list">
             @for (item of program.equipment; track item) {
               <li class="badge">{{ item | label: equipmentLabels }}</li>
             }
           </ul>
-          <h3 class="aside-title" i18n>Example exercises</h3>
+          <h3 class="aside-title examples-title" i18n>Example exercises</h3>
           <ul class="examples">
-            @for (exercise of exampleExercises(); track exercise!.id) {
+            @for (exercise of exampleExercises(); track exercise.id) {
               <li>
-                <a [routerLink]="['/exercises', exercise!.slug] | localePath">{{
-                  exercise!.name
+                <a [routerLink]="['/exercises', exercise.slug] | localePath">{{
+                  exercise.name
                 }}</a>
               </li>
             }
@@ -185,18 +181,20 @@
   </section>
 
   @if (related().length) {
-    <section class="section section--alt" aria-labelledby="related-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="related-title" i18n>Related programs</h2>
-        </div>
+    @defer (hydrate on viewport) {
+      <section app-section alt aria-labelledby="related-title">
+        <app-section-heading
+          i18n-title
+          title="Related programs"
+          headingId="related-title"
+        />
         <div class="grid grid--3 reveal-group">
           @for (p of related(); track p.id) {
             <app-program-card [program]="p" />
           }
         </div>
-      </div>
-    </section>
+      </section>
+    }
   }
 
   @defer (hydrate on viewport) {
