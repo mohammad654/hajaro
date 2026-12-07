@@ -14,6 +14,7 @@ import {
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs';
+import { mediaUp } from '../../core/config/breakpoints';
 import { PRIMARY_NAV } from '../../core/config/navigation.config';
 import { SITE_CONFIG } from '../../core/config/site.config';
 import { AuthService } from '../../core/auth/auth.service';
@@ -70,9 +71,9 @@ export class SiteHeader {
       window.addEventListener('scroll', onScroll, { passive: true });
       destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
 
-      // The toggle is hidden from the desktop breakpoint up (keep in sync with $bp-lg in styles/_mixins.scss), so an open
-      // mobile menu would be stuck open with the page scroll-locked; close it when we get there.
-      const desktop = window.matchMedia('(min-width: 1024px)');
+      // The toggle is hidden from the desktop breakpoint up, so an open mobile menu would be stuck
+      // open with the page scroll-locked; close it when we get there.
+      const desktop = mediaUp(window, 'lg');
       const onBreakpoint = (e: MediaQueryListEvent) => e.matches && this.closeAll(false);
       desktop.addEventListener('change', onBreakpoint);
       destroyRef.onDestroy(() => desktop.removeEventListener('change', onBreakpoint));

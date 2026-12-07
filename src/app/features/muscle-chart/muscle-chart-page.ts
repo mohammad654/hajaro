@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { NgOptimizedImage, isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
+import { mediaUp } from '../../core/config/breakpoints';
 import { MuscleStore } from '../../core/data-access/muscle.store';
 import { ClientReady } from '../../core/services/client-ready';
 import { FULL_BODY_WORKOUT_CHART } from '../../core/data/programs.data';
@@ -97,7 +98,7 @@ export class MuscleChartPage {
   private scrollToDetail(): void {
     if (!this.isBrowser) return;
     // On desktop the detail panel sits beside the chart; only scroll when it is stacked below.
-    if (!window.matchMedia('(max-width: 1023.98px)').matches) return;
+    if (mediaUp(window, 'lg').matches) return;
     setTimeout(() => this.detailAnchor()?.nativeElement.scrollIntoView({ block: 'start' }));
   }
 }
