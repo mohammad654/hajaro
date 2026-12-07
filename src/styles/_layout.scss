@@ -57,6 +57,15 @@
 }
 
 // ---------- Grids ----------
+// A lone card on the last row of a two-column grid sits centred, at the width of the others.
+@mixin centre-lone-card-of-two {
+  > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--sp-5)) / 2);
+  }
+}
+
 .grid {
   display: grid;
   /* One column that may shrink below its content's min width (long words wrap, no page overflow). */
@@ -66,22 +75,32 @@
   &--2 {
     @include up($bp-md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      @include centre-lone-card-of-two;
     }
   }
 
-  &--3 {
-    @include up($bp-md) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    @include up($bp-lg) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
+  &--3,
   &--4 {
     @include up($bp-md) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    @media (min-width: $bp-md) and (max-width: ($bp-lg - 0.02px)) {
+      @include centre-lone-card-of-two;
+    }
+  }
+
+  &--3 {
+    @include up($bp-lg) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      // A lone card on the last row takes the middle column.
+      > :last-child:nth-child(3n + 1) {
+        grid-column: 2;
+      }
+    }
+  }
+
+  &--4 {
     @include up($bp-lg) {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }

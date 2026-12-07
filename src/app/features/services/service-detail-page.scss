@@ -1,15 +1,7 @@
-.detail {
-  gap: var(--sp-7);
-
-  h2 {
-    font-size: var(--fs-xl);
-  }
-}
+@use 'mixins' as *;
 
 .other {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  @include list-reset;
   display: grid;
   gap: var(--sp-2);
 
@@ -20,6 +12,8 @@
     color: var(--c-text-muted);
     text-decoration: none;
     font-size: var(--fs-sm);
+
+    @include touch-target;
 
     &:hover {
       color: var(--c-accent);

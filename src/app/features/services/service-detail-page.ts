@@ -8,9 +8,10 @@ import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { serviceSchema } from '../../core/seo/schema.builders';
 import { SeoService } from '../../core/seo/seo.service';
 import { ProgramCard } from '../../shared/cards/program-card';
-import { CtaSection } from '../../shared/ui/cta-section';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
 import { NotFoundContent } from '../not-found/not-found-content';
 import { BILLING_PERIOD_LABELS, SERVICE_DELIVERY_LABELS } from '../../core/models';
 import { canonicalSlug } from '../../core/i18n/current-locale';
@@ -25,8 +26,9 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     PageHero,
     Icon,
     ProgramCard,
-    CtaSection,
     NotFoundContent,
+    Section,
+    SectionHeading,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './service-detail-page.html',
@@ -50,7 +52,7 @@ export class ServiceDetailPage {
   protected readonly relatedPrograms = computed(() =>
     (this.service()?.relatedProgramSlugs ?? [])
       .map((slug) => this.programs.bySlug(slug))
-      .filter((p) => !!p),
+      .filter((p) => p !== undefined),
   );
   protected readonly breadcrumbs = computed(() => {
     const service = this.service();

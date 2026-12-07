@@ -18,7 +18,10 @@ import { HomeServices } from './sections/home-services';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-home-hero />
-    <app-home-services />
+
+    @defer (hydrate on viewport) {
+      <app-home-services />
+    }
 
     @defer (hydrate on viewport) {
       <app-home-process />

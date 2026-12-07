@@ -1,18 +1,30 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ServiceCatalogStore } from '../../core/data-access/service-catalog.store';
 import { GENERAL_FAQS } from '../../core/data/faqs.data';
+import { ServiceCatalogStore } from '../../core/data-access/service-catalog.store';
+import { LocalePathPipe } from '../../core/i18n/current-locale';
 import { CoachingService, SERVICE_DELIVERY_LABELS } from '../../core/models';
 import { applyPageSeo } from '../../core/seo/page-seo';
 import { CtaSection } from '../../shared/ui/cta-section';
 import { FaqList } from '../../shared/ui/faq-list';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
-import { LocalePathPipe } from '../../core/i18n/current-locale';
+import { Section } from '../../shared/ui/section';
+import { SectionHeading } from '../../shared/ui/section-heading';
+import { SERVICE_FIT_GUIDE } from './services.content';
 
 @Component({
   selector: 'app-services-page',
-  imports: [LocalePathPipe, RouterLink, PageHero, Icon, FaqList, CtaSection],
+  imports: [
+    LocalePathPipe,
+    RouterLink,
+    PageHero,
+    Icon,
+    FaqList,
+    CtaSection,
+    Section,
+    SectionHeading,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -24,12 +36,12 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       lead="In-person training, online coaching, contest prep and food guidance. Pick what fits your goal, or ask me and we'll work it out together."
       [breadcrumbs]="breadcrumbs"
       imageSrc="images/home/louisbauer-sports-1882719_1920.jpg"
-      [imageBackground]="true"
+      imageBackground
       imagePosition="center 60%"
     />
 
-    <section class="section" i18n-aria-label aria-label="All services">
-      <div class="container grid grid--3 reveal-group">
+    <section app-section i18n-aria-label aria-label="All services">
+      <div class="grid grid--3 reveal-group">
         @for (service of services.all(); track service.id) {
           <article class="card card--interactive service">
             <div class="service__top">
@@ -48,12 +60,15 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       </div>
     </section>
 
-    <section class="section section--alt" aria-labelledby="compare-title">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow" i18n>Not sure where to start?</p>
-          <h2 id="compare-title" i18n>Find what fits you</h2>
-        </div>
+    @defer (hydrate on viewport) {
+      <section app-section alt aria-labelledby="compare-title">
+        <app-section-heading
+          i18n-eyebrow
+          eyebrow="Not sure where to start?"
+          i18n-title
+          title="Find what fits you"
+          headingId="compare-title"
+        />
         <div class="table-wrap">
           <table class="table">
             <caption class="visually-hidden" i18n>
@@ -81,19 +96,21 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
+    }
 
-    <section class="section" aria-labelledby="faq-title">
-      <div class="container container--narrow">
-        <div class="section-head section-head--center">
-          <p class="eyebrow" i18n>FAQ</p>
-          <h2 id="faq-title" i18n>Frequently asked questions</h2>
-        </div>
-        @defer (hydrate on viewport) {
-          <app-faq-list [items]="faqs" />
-        }
-      </div>
+    <section app-section narrow aria-labelledby="faq-title">
+      <app-section-heading
+        center
+        i18n-eyebrow
+        eyebrow="FAQ"
+        i18n-title
+        title="Frequently asked questions"
+        headingId="faq-title"
+      />
+      @defer (hydrate on viewport) {
+        <app-faq-list [items]="faqs" />
+      }
     </section>
 
     @defer (hydrate on viewport) {
@@ -119,9 +136,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       flex: 1;
       margin: 0;
     }
-    .link-arrow {
-      color: var(--c-accent);
-    }
   `,
 })
 export class ServicesPage {
@@ -130,30 +144,8 @@ export class ServicesPage {
   protected readonly faqs = GENERAL_FAQS;
   protected readonly breadcrumbs = [{ label: $localize`Services`, url: '/services' }];
 
-  private static readonly GUIDE: readonly { situation: string; slug: string }[] = [
-    {
-      situation: $localize`I'm new to lifting and want to learn it properly`,
-      slug: 'beginner-bodybuilding',
-    },
-    { situation: $localize`I want to build muscle`, slug: 'muscle-building-programs' },
-    { situation: $localize`I want to lose fat and keep my muscle`, slug: 'fat-loss-coaching' },
-    {
-      situation: $localize`I want to build muscle and lose fat at the same time`,
-      slug: 'body-recomposition',
-    },
-    {
-      situation: $localize`I've trained for years and stopped progressing`,
-      slug: 'advanced-bodybuilding',
-    },
-    { situation: $localize`I want to compete on stage`, slug: 'competition-preparation' },
-    {
-      situation: $localize`I want a coach, but I live too far away to train together`,
-      slug: 'online-personal-training',
-    },
-  ];
-
   protected readonly guide = computed(() =>
-    ServicesPage.GUIDE.map((row) => ({
+    SERVICE_FIT_GUIDE.map((row) => ({
       situation: row.situation,
       service: this.services.bySlug(row.slug),
     })).filter((row): row is { situation: string; service: CoachingService } => !!row.service),
