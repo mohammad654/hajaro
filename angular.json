@@ -55,22 +55,7 @@
               {
                 "glob": "*",
                 "input": "images",
-                "output": "images/home",
-                "ignore": [
-                  "*.pdf",
-                  "Pasted*",
-                  "Complete muscle group*",
-                  "images (3).jpeg",
-                  "images (4).jpeg",
-                  "b0red-*",
-                  "clker-*",
-                  "davector-*",
-                  "handsome-*",
-                  "jensenartofficial-*",
-                  "mcvec-*",
-                  "mohamed_hassan-*",
-                  "u_40rcbxqe6b-*"
-                ]
+                "output": "images/home"
               }
             ],
             "styles": ["src/styles.scss"],
