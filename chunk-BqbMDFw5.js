@@ -1,0 +1,1 @@
+function o(n){return window.confirm(n)}export{o as t};

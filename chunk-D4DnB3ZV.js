@@ -1,1 +1,0 @@
-import{Ut as y}from"./main-LWTGADCQ.js";import"./chunk-DYH8GInZ.js";export{y as Icon};

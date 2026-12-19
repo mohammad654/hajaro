@@ -1,0 +1,1 @@
+import{m as E,u as BV}from"./chunk-0oFSwM7U.js";function e(){let t=E(BV,{optional:!0});return()=>{t&&(t.status=404)}}export{e as t};

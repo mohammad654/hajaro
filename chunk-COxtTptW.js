@@ -1,0 +1,1 @@
+var t={production:!0,siteUrl:`https://mohammad654.github.io/hajaro`,apiBaseUrl:`/api`,contactEndpoint:``,useMockApi:!0,dataVersion:1,analytics:{gaMeasurementId:``,searchConsoleVerification:``}};export{t};

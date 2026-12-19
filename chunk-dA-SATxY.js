@@ -1,0 +1,1 @@
+function n(t=/* @__PURE__ */ new Date){let e=new Date(t);return(/* @__PURE__ */ new Date(e.getTime()-e.getTimezoneOffset()*6e4)).toISOString().slice(0,16)}function i(){return n().slice(0,10)}export{n,i as t};
