@@ -6,11 +6,12 @@ import { ContactDetails } from '../../shared/ui/contact-details';
 import { Icon } from '../../shared/ui/icon/icon';
 import { PageHero } from '../../shared/ui/page-hero';
 import { Section } from '../../shared/ui/section';
+import { SocialLinks } from '../../shared/ui/social-links';
 import { ContactForm } from './contact-form';
 
 @Component({
   selector: 'app-contact-page',
-  imports: [PageHero, ContactForm, ContactDetails, Icon, Section],
+  imports: [PageHero, ContactForm, ContactDetails, Icon, Section, SocialLinks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
@@ -51,6 +52,7 @@ import { ContactForm } from './contact-form';
           <div class="card card--flat">
             <h2 class="aside-title" i18n>Direct contact</h2>
             <app-contact-details showResponseTime />
+            <app-social-links class="socials" />
           </div>
           <p class="disclaimer secure">
             <app-icon name="shield" [size]="16" />
@@ -64,6 +66,9 @@ import { ContactForm } from './contact-form';
     </section>
   `,
   styles: `
+    .socials {
+      margin-top: var(--sp-4);
+    }
     .secure {
       display: flex;
       align-items: flex-start;

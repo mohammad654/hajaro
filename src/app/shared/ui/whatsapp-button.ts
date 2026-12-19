@@ -4,8 +4,8 @@ import { Icon } from './icon/icon';
 
 /**
  * Click-to-chat link (https://wa.me/<digits>?text=…).
- * Until `SITE_CONFIG.contact.whatsapp.number` is set, the link has no number, so WhatsApp asks
- * the visitor to pick a contact instead of opening a chat with the coach.
+ * Without `SITE_CONFIG.contact.whatsapp.number` the link has no number, so WhatsApp asks the
+ * visitor to pick a contact instead of opening a chat with the coach.
  */
 export function whatsappHref(message: string = SITE_CONFIG.contact.whatsapp.message): string {
   const digits = SITE_CONFIG.contact.whatsapp.number.replace(/\D/g, '');

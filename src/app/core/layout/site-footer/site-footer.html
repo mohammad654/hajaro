@@ -15,22 +15,7 @@
           about their physique.
         </p>
         <app-contact-details />
-        @if (socials.length) {
-          <ul class="footer__social" i18n-aria-label aria-label="Social media">
-            @for (social of socials; track social.label) {
-              <li>
-                <a
-                  [href]="social.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  [attr.aria-label]="social.label"
-                >
-                  <app-icon [name]="social.icon" />
-                </a>
-              </li>
-            }
-          </ul>
-        }
+        <app-social-links />
       </div>
 
       @for (column of columns; track column.title) {

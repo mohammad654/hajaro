@@ -323,6 +323,7 @@ Format: `YYYY-MM-DD | task | files`
 - 2026-12-07 | Layout, every page: shared sections; lone cards centred; pricing 1 → 2 → 4 columns without repeated package details; service detail drops its third CTA; About drops the repeated pricing link; results empty state drops its duplicate button; article title on the type scale; tap sizes in the muscle chart, planner and calculator | `src/app/features/*`, `src/styles/_layout.scss`
 - 2026-12-07 | Code: content in typed data files (`core/data/photos.data.ts`, `coaching-steps.data.ts`, feature `*.content.ts`); no `$any()` or helper calls in public templates; analytics behind the `Analytics` token; `layout/` moved to `core/layout`; NotFoundContent and WorkoutDayTable moved to `shared/ui`; takeUntilDestroyed on public-page requests | `src/app/**`
 - 2026-12-07 | Cleanup and performance: 47 unused images deleted and the angular.json ignore list removed; 20 photos converted to sized WebP (11 MB → 1.3 MB); more sections hydrate on viewport; transform-only progress bar, skeleton and anatomy pulse | `images/`, `angular.json`, `IMAGE_CREDITS.md`, `src/app/**`
+- 2026-12-19 | Phone and WhatsApp number, Instagram, TikTok and Facebook links added; profile icons are one shared `SocialLinks` component in the footer and the contact page's Direct contact card; Facebook icon; `tel:` links drop the spaces | `src/app/core/config/site.config.ts`, `src/app/shared/ui/{social-links (new),contact-details,whatsapp-button,icon/icons}.ts`, `src/app/core/layout/site-footer/*`, `src/app/features/contact/contact-page.ts`
 
 ---
 

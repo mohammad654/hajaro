@@ -17,7 +17,7 @@ import { whatsappHref } from './whatsapp-button';
       @if (contact.phone) {
         <li>
           <app-icon name="phone" [size]="18" />
-          <a [href]="'tel:' + contact.phone">{{ contact.phone }}</a>
+          <a [href]="phoneHref">{{ contact.phone }}</a>
         </li>
       }
       <li>
@@ -68,5 +68,7 @@ export class ContactDetails {
   /** Adds the promised reply time (contact page). */
   readonly showResponseTime = input(false, { transform: booleanAttribute });
   protected readonly contact = SITE_CONFIG.contact;
+  /** tel: links take the number without the spaces shown on the page. */
+  protected readonly phoneHref = `tel:${SITE_CONFIG.contact.phone.replace(/\s/g, '')}`;
   protected readonly whatsapp = whatsappHref();
 }

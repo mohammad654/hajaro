@@ -13,14 +13,14 @@ export const SITE_CONFIG = {
   currency: 'EUR',
   contact: {
     email: 'hello@example.com',
-    phone: '',
+    phone: '+31 6 26475941',
     /**
      * WhatsApp chat. `number` in international format with country code (e.g. '+49 151 2345678').
      * The floating chat button, footer and contact-page links are always shown; without a number
      * WhatsApp makes the visitor pick a contact, so set this before launch.
      */
     whatsapp: {
-      number: '',
+      number: '+31 6 26475941',
       /** Pre-filled first message the visitor can edit before sending. */
       message: $localize`Hi Hajaro, I would like to know more about your coaching.`,
     },
@@ -39,9 +39,10 @@ export const SITE_CONFIG = {
     readonly addressCountry: string;
   },
   social: [
-    { label: 'Instagram', url: '', icon: 'instagram' },
+    { label: 'Instagram', url: 'https://www.instagram.com/hishalhussei', icon: 'instagram' },
+    { label: 'TikTok', url: 'https://www.tiktok.com/@hajaro327', icon: 'tiktok' },
+    { label: 'Facebook', url: 'https://www.facebook.com/share/1KZ9dCt5rp/', icon: 'facebook' },
     { label: 'YouTube', url: '', icon: 'youtube' },
-    { label: 'TikTok', url: '', icon: 'tiktok' },
   ],
   defaultOgImage: '/images/og/og-default.png',
 } as const;
