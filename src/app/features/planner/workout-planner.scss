@@ -13,7 +13,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
+  // Narrow enough for all four tabs to fit on a phone.
+  padding: var(--sp-3) var(--sp-2);
   border: 0;
   background: none;
   color: var(--c-text-muted);
@@ -27,6 +28,10 @@
     border-color var(--dur-fast) var(--ease);
 
   @include touch-target;
+
+  @include up($bp-md) {
+    padding-inline: var(--sp-4);
+  }
 
   &:hover {
     color: var(--c-text);

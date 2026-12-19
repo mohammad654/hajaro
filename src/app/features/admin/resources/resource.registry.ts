@@ -1,3 +1,4 @@
+import { formatDate } from '@angular/common';
 import { newId } from '../../../core/api/entity-repository';
 import { SITE_CONFIG } from '../../../core/config/site.config';
 import { ArticleStore } from '../../../core/data-access/article.store';
@@ -12,8 +13,10 @@ import {
   ARTICLE_CATEGORY_LABELS,
   Article,
   ArticleCategory,
+  BOOKING_STATUS_LABELS,
   BOOKING_TYPE_LABELS,
   Booking,
+  CLIENT_STATUS_LABELS,
   ClientProfile,
   CoachingPackage,
   CoachingService,
@@ -27,17 +30,18 @@ import {
   ExerciseCategory,
   MuscleId,
   PROGRAM_GOAL_LABELS,
+  SERVICE_DELIVERY_LABELS,
   Testimonial,
   TrainingProgram,
   Transformation,
 } from '../../../core/models';
+import { localDate } from '../../../shared/forms/local-date';
 import { slugify } from '../../../shared/forms/validation-messages';
 import { bool, list, num, optStr, optionsFrom, str } from '../forms/schema-form';
-import { blocksToMarkup, markupToBlocks, readingMinutes } from './article-markup';
+import { blocksToMarkup, markupToBlocks } from './article-markup';
 import { ResourceConfig, defineResource } from './resource.model';
 
 const muscleOptions = MUSCLES.map((m) => ({ value: m.id, label: m.name }));
-const today = () => new Date().toISOString().slice(0, 10);
 const yesNo = (v: boolean) => (v ? 'Yes' : 'No');
 
 // ---------------------------------------------------------------- Exercises
@@ -62,6 +66,7 @@ const exercises = defineResource<Exercise>({
   searchText: (e) => `${e.name} ${e.category} ${e.primaryMuscles.join(' ')}`,
   filter: {
     label: 'Category',
+    allLabel: 'All categories',
     options: optionsFrom(EXERCISE_CATEGORY_LABELS),
     matches: (e, v) => e.category === v,
   },
@@ -143,7 +148,7 @@ const exercises = defineResource<Exercise>({
       key: 'imageUrl',
       label: 'Demonstration image path or URL',
       type: 'url',
-      hint: 'e.g. /images/exercises/bench-press.webp',
+      hint: 'e.g. images/home/dumbbell-curl.webp',
     },
     { key: 'imageAlt', label: 'Image alt text', type: 'text', maxLength: 140 },
   ],
@@ -308,7 +313,7 @@ const services = defineResource<CoachingService>({
   store: ServiceCatalogStore,
   columns: [
     { label: 'Name', value: (s) => s.name },
-    { label: 'Delivery', value: (s) => s.delivery },
+    { label: 'Delivery', value: (s) => SERVICE_DELIVERY_LABELS[s.delivery] },
     {
       label: 'Featured',
       value: (s) => yesNo(!!s.featured),
@@ -329,11 +334,7 @@ const services = defineResource<CoachingService>({
       label: 'Delivery',
       type: 'select',
       required: true,
-      options: [
-        { value: 'online', label: 'Online' },
-        { value: 'in-person', label: 'In person' },
-        { value: 'hybrid', label: 'Online or in person' },
-      ],
+      options: optionsFrom(SERVICE_DELIVERY_LABELS),
     },
     { key: 'icon', label: 'Icon name', type: 'text', hint: 'e.g. dumbbell, flame, trophy, users' },
     {
@@ -385,7 +386,11 @@ const articles = defineResource<Article>({
   columns: [
     { label: 'Title', value: (a) => a.title },
     { label: 'Category', value: (a) => ARTICLE_CATEGORY_LABELS[a.category] },
-    { label: 'Published', value: (a) => a.publishedAt },
+    {
+      label: 'Published',
+      value: (a) => formatDate(a.publishedAt, 'd MMM y', 'en'),
+      nowrap: true,
+    },
     {
       label: 'Status',
       value: (a) => (a.published ? 'Live' : 'Draft'),
@@ -395,6 +400,7 @@ const articles = defineResource<Article>({
   searchText: (a) => `${a.title} ${a.tags.join(' ')}`,
   filter: {
     label: 'Category',
+    allLabel: 'All categories',
     options: optionsFrom(ARTICLE_CATEGORY_LABELS),
     matches: (a, v) => a.category === v,
   },
@@ -449,7 +455,6 @@ const articles = defineResource<Article>({
   toForm: (a) => ({ ...a, body: blocksToMarkup(a.body) }),
   fromForm: (v, existing) => {
     const slug = str(v['slug']) || slugify(str(v['title']));
-    const body = markupToBlocks(str(v['body']));
     return {
       id: existing?.id ?? slug,
       slug,
@@ -460,11 +465,10 @@ const articles = defineResource<Article>({
       category: str(v['category']) as ArticleCategory,
       author: str(v['author']),
       publishedAt: str(v['publishedAt']),
-      updatedAt: today(),
-      readingMinutes: readingMinutes(body),
+      updatedAt: localDate(),
       featuredImageUrl: optStr(v['featuredImageUrl']),
       featuredImageAlt: optStr(v['featuredImageAlt']),
-      body,
+      body: markupToBlocks(str(v['body'])),
       tags: list(v['tags']),
       featured: bool(v['featured']),
       published: bool(v['published']),
@@ -473,7 +477,7 @@ const articles = defineResource<Article>({
   blank: () => ({
     category: 'bodybuilding',
     author: 'Coach Hajaro',
-    publishedAt: today(),
+    publishedAt: localDate(),
     published: false,
   }),
   publicUrl: (a) => (a.published ? `/blog/${a.slug}` : null),
@@ -617,12 +621,16 @@ const bookings = defineResource<Booking>({
   icon: 'calendar',
   store: BookingStore,
   columns: [
-    { label: 'When', value: (b) => new Date(b.startsAt).toLocaleString() },
+    {
+      label: 'When',
+      value: (b) => formatDate(b.startsAt, 'd MMM y, HH:mm', 'en'),
+      nowrap: true,
+    },
     { label: 'Name', value: (b) => b.name },
     { label: 'Type', value: (b) => BOOKING_TYPE_LABELS[b.type] },
     {
       label: 'Status',
-      value: (b) => b.status,
+      value: (b) => BOOKING_STATUS_LABELS[b.status],
       tone: (b) =>
         b.status === 'confirmed'
           ? 'success'
@@ -636,10 +644,8 @@ const bookings = defineResource<Booking>({
   searchText: (b) => `${b.name} ${b.email}`,
   filter: {
     label: 'Status',
-    options: ['requested', 'confirmed', 'completed', 'cancelled'].map((s) => ({
-      value: s,
-      label: s,
-    })),
+    allLabel: 'All statuses',
+    options: optionsFrom(BOOKING_STATUS_LABELS),
     matches: (b, v) => b.status === v,
   },
   fields: [
@@ -669,10 +675,7 @@ const bookings = defineResource<Booking>({
       label: 'Status',
       type: 'select',
       required: true,
-      options: ['requested', 'confirmed', 'completed', 'cancelled'].map((s) => ({
-        value: s,
-        label: s,
-      })),
+      options: optionsFrom(BOOKING_STATUS_LABELS),
     },
     { key: 'notes', label: 'Notes', type: 'textarea', rows: 3 },
   ],
@@ -711,7 +714,7 @@ const clients = defineResource<ClientProfile>({
     { label: 'Goal', value: (c) => c.goal },
     {
       label: 'Status',
-      value: (c) => c.status,
+      value: (c) => CLIENT_STATUS_LABELS[c.status],
       tone: (c) =>
         c.status === 'active' ? 'success' : c.status === 'onboarding' ? 'accent' : null,
     },
@@ -719,7 +722,8 @@ const clients = defineResource<ClientProfile>({
   searchText: (c) => `${c.name} ${c.email}`,
   filter: {
     label: 'Status',
-    options: ['active', 'onboarding', 'paused', 'archived'].map((s) => ({ value: s, label: s })),
+    allLabel: 'All statuses',
+    options: optionsFrom(CLIENT_STATUS_LABELS),
     matches: (c, v) => c.status === v,
   },
   fields: [
@@ -738,7 +742,7 @@ const clients = defineResource<ClientProfile>({
     startDate: str(v['startDate']),
     status: existing?.status ?? 'onboarding',
   }),
-  blank: () => ({ startDate: today() }),
+  blank: () => ({ startDate: localDate() }),
   editPath: (id) => `/admin/clients/${id}`,
 });
 

@@ -29,19 +29,17 @@ const PAGE_SIZE = 9;
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
-      i18n-eyebrow
-      eyebrow="Blog"
-      [title]="pageTitle()"
+      [heading]="pageTitle()"
       i18n-lead
       lead="Practical articles on strength training, building muscle and eating for performance, written by a coach who trains every day."
       [breadcrumbs]="crumbs()"
-      imageSrc="images/home/dumbbells-apples-clipboard-flat-lay.webp"
+      imageSrc="images/home/dumbbells-apples-clipboard-flat-lay-large.webp"
       imagePosition="center 50%"
     />
 
     <section app-section tight>
       <nav class="chip-row" i18n-aria-label aria-label="Blog categories">
-        @for (chip of chips; track chip.path) {
+        @for (chip of chips(); track chip.path) {
           @let active = activeKey() === chip.key;
           <a
             class="chip"
@@ -55,6 +53,7 @@ const PAGE_SIZE = 9;
       </nav>
 
       @if (visible().length) {
+        <h2 class="visually-hidden" i18n>Articles</h2>
         <div class="grid grid--3 reveal-group">
           @for (article of visible(); track article.id) {
             <app-article-card [article]="article" />
@@ -79,8 +78,8 @@ const PAGE_SIZE = 9;
       <app-cta-section
         i18n-eyebrow
         eyebrow="Put it into practice"
-        i18n-title
-        title="Want a plan instead of more reading?"
+        i18n-heading
+        heading="Want a plan instead of more reading?"
         i18n-text
         text="I turn what you read into a plan written for you, with feedback every week."
       />
@@ -106,15 +105,15 @@ export class BlogPage {
   /** Back to the first page whenever the category changes. */
   protected readonly page = linkedSignal({ source: () => this.category(), computation: () => 1 });
 
-  /** "All" plus one chip per category; the key is '' for all articles. */
-  protected readonly chips = [
-    { key: '', label: $localize`All`, path: '/blog' },
-    ...toOptions(ARTICLE_CATEGORY_LABELS).map((c) => ({
-      key: c.value,
-      label: c.label,
-      path: `/blog/category/${c.value}`,
-    })),
-  ].map((chip) => ({ ...chip, href: this.locationStrategy.prepareExternalUrl(lp(chip.path)) }));
+  /** "All" plus one chip per category that has articles; the key is '' for all articles. */
+  protected readonly chips = computed(() =>
+    [
+      { key: '', label: $localize`All`, path: '/blog' },
+      ...toOptions(ARTICLE_CATEGORY_LABELS)
+        .filter((c) => this.articles.byCategory(c.value).length > 0)
+        .map((c) => ({ key: c.value, label: c.label, path: `/blog/category/${c.value}` })),
+    ].map((chip) => ({ ...chip, href: this.locationStrategy.prepareExternalUrl(lp(chip.path)) })),
+  );
   protected readonly activeKey = computed(() => this.category() ?? '');
 
   /** Category chips switch the list without jumping back to the top of the page. */
@@ -170,6 +169,7 @@ export class BlogPage {
               title: this.pageTitle(),
               description: $localize`Practical articles about ${this.categoryLabel().toLowerCase()}:CATEGORY: for people who lift: what works, and how to apply it.`,
               path: `/blog/category/${c}`,
+              noindex: this.filtered().length === 0,
             }
           : {
               title: $localize`Training & Nutrition Blog`,

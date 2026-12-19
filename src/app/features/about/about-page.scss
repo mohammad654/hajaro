@@ -4,41 +4,9 @@
 .bio {
   align-items: start;
 
-  @include up($bp-lg) {
+  @include up($bp-md) {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
-}
-
-.bio__photo {
-  max-width: 27.5rem;
-
-  @include up($bp-lg) {
-    max-width: none;
-  }
-}
-
-.method {
-  @include list-reset;
-}
-
-.method__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--sp-5);
-}
-
-.method__num {
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: var(--radius-round);
-  border: var(--bw) solid var(--c-accent-line);
-  color: var(--c-accent);
-  font-family: var(--font-display);
-  font-weight: var(--fw-bold);
-  font-size: var(--fs-lg);
 }
 
 .reason__icon {

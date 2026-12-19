@@ -1,7 +1,19 @@
 @use 'mixins' as *;
 
+// Title, photo and text share one column. On desktop the contents list sits beside the text.
+.article {
+  padding-block: var(--sp-8);
+
+  @include up($bp-lg) {
+    display: grid;
+    grid-template-columns: minmax(0, var(--container-narrow)) minmax(0, 15rem);
+    justify-content: space-between;
+    column-gap: var(--sp-8);
+  }
+}
+
 .article__header {
-  padding: var(--sp-8) 0 var(--sp-6);
+  padding-bottom: var(--sp-6);
 
   // Long article titles read better a step below the page-title size.
   h1 {
@@ -24,26 +36,29 @@
   margin-bottom: var(--sp-7);
 }
 
-.article__layout {
-  display: grid;
-  gap: var(--sp-6);
-  padding-bottom: var(--sp-8);
-
-  @include up($bp-lg) {
-    grid-template-columns: minmax(0, 15rem) minmax(0, var(--container-narrow));
-    justify-content: center;
-    gap: var(--sp-8);
-  }
+.article__header,
+.article__image,
+.article__body {
+  grid-column: 1;
 }
 
+.article__body,
 .toc {
-  align-self: start;
+  grid-row: 3;
+}
+
+// Only on desktop: on a phone the list would push the first sentence off the screen.
+.toc {
+  display: none;
   padding: var(--sp-5);
   border: var(--border);
   border-radius: var(--radius);
   background: var(--c-surface);
 
   @include up($bp-lg) {
+    display: block;
+    grid-column: 2;
+    align-self: start;
     position: sticky;
     top: calc(var(--header-h) + var(--sp-5));
   }
@@ -62,8 +77,6 @@
   a {
     color: var(--c-text-muted);
     text-decoration: none;
-
-    @include touch-link;
 
     &:hover {
       color: var(--c-accent);

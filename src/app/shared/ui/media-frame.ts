@@ -86,7 +86,7 @@ export class MediaFrame {
   readonly ratio = input('4 / 5');
   readonly position = input('center');
   readonly priority = input(false);
-  readonly sizes = input('(min-width: 1024px) 50vw, 100vw');
+  readonly sizes = input('(min-width: 768px) 50vw, 100vw');
   readonly monogram = input('H');
   readonly caption = input('');
 }

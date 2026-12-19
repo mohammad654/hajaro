@@ -6,7 +6,7 @@ import { credentialDetail } from '../../../core/models';
 import { MediaFrame } from '../../../shared/ui/media-frame';
 import { Section } from '../../../shared/ui/section';
 
-/** Trainer teaser: photo, short bio, and verified credentials or, until there are any, the method. */
+/** Trainer teaser: photo, short bio, and verified credentials or, until there are any, principles. */
 @Component({
   selector: 'app-home-coach',
   imports: [LocalePathPipe, RouterLink, MediaFrame, Section],
@@ -29,7 +29,9 @@ import { Section } from '../../../shared/ui/section';
             @for (point of points(); track point.title) {
               <li>
                 <strong>{{ point.title }}</strong>
-                <span>{{ point.detail }}</span>
+                @if (point.detail) {
+                  <span>{{ point.detail }}</span>
+                }
               </li>
             }
           </ul>
@@ -49,15 +51,11 @@ export class HomeCoach {
   protected readonly content = this.site.content;
   protected readonly photo = this.site.trainerPhoto;
 
-  /** Up to four verified credentials; the method steps until any are verified. */
+  /** Up to four verified credentials; what the coach believes in until any are verified. */
   protected readonly points = computed(() => {
     const credentials = [...this.site.qualifications(), ...this.site.achievements()].slice(0, 4);
-    if (!credentials.length) {
-      return this.content().methodology.map((step) => ({
-        title: step.title,
-        detail: step.description,
-      }));
-    }
-    return credentials.map((item) => ({ title: item.title, detail: credentialDetail(item) }));
+    return credentials.length
+      ? credentials.map((item) => ({ title: item.title, detail: credentialDetail(item) }))
+      : this.content().philosophy.map((belief) => ({ title: belief, detail: '' }));
   });
 }

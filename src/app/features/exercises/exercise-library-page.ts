@@ -17,6 +17,7 @@ import {
 } from '../../core/models';
 import { ClientReady } from '../../core/services/client-ready';
 import { applyPageSeo } from '../../core/seo/page-seo';
+import { ExerciseIndex } from './exercise-index';
 import { ExerciseCard } from '../../shared/cards/exercise-card';
 import { SelectFilter, toOptions } from '../../shared/forms/options';
 import { SelectFilters } from '../../shared/forms/select-filters';
@@ -29,7 +30,7 @@ const PAGE_SIZE = 12;
 
 @Component({
   selector: 'app-exercise-library-page',
-  imports: [PageHero, ExerciseCard, Icon, Paginator, Section, SelectFilters],
+  imports: [PageHero, ExerciseCard, ExerciseIndex, Icon, Paginator, Section, SelectFilters],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './exercise-library-page.html',
   styleUrl: './exercise-library-page.scss',

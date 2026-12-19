@@ -1,12 +1,10 @@
 <app-page-hero
-  i18n-eyebrow
-  eyebrow="Training programs"
-  i18n-title
-  title="Training programs that make you progress"
+  i18n-heading
+  heading="Training programs that make you progress"
   i18n-lead
   lead="Each program has a weekly schedule, exercises with sets, reps and rest times, a warm-up, rules for progress and tips for recovery. Filter by level, goal, length and style."
   [breadcrumbs]="breadcrumbs"
-  imageSrc="images/home/arttower-man-4982014.webp"
+  imageSrc="images/home/arttower-man-4982014-large.webp"
   imagePosition="center 30%"
 />
 
@@ -21,6 +19,7 @@
     <app-select-filters [filters]="filters" />
   </form>
 
+  <h2 class="visually-hidden" i18n>Programs</h2>
   <div class="results-bar">
     <p aria-live="polite" i18n>
       {results().length, plural, =1 {1 program} other {{{ results().length }} programs}}
@@ -51,8 +50,8 @@
   <app-cta-section
     i18n-eyebrow
     eyebrow="Want it made for you?"
-    i18n-title
-    title="A program written around you"
+    i18n-heading
+    heading="A program written around you"
     i18n-text
     text="A ready-made program is a good start. With coaching, I fit every exercise, set and rep to your body, recovery and goal, and adjust it every week."
   />

@@ -78,6 +78,15 @@ export interface Testimonial extends Entity {
 }
 
 export type InquiryStatus = 'new' | 'contacted' | 'booked' | 'closed';
+
+/** Status labels appear only in the client and coach areas, which are in English. */
+export const INQUIRY_STATUS_LABELS: Readonly<Record<InquiryStatus, string>> = {
+  new: 'New',
+  contacted: 'Contacted',
+  booked: 'Booked',
+  closed: 'Closed',
+};
+
 export type ExperienceLevel = 'beginner' | 'intermediate' | 'advanced' | 'competitor';
 export type CoachingType = 'online' | 'in-person' | 'hybrid' | 'competition-prep' | 'not-sure';
 
@@ -111,6 +120,13 @@ export interface Inquiry extends Entity {
 }
 
 export type BookingStatus = 'requested' | 'confirmed' | 'completed' | 'cancelled';
+
+export const BOOKING_STATUS_LABELS: Readonly<Record<BookingStatus, string>> = {
+  requested: 'Requested',
+  confirmed: 'Confirmed',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
 
 export const BOOKING_TYPE_LABELS: Readonly<Record<Booking['type'], string>> = {
   consultation: $localize`Consultation`,

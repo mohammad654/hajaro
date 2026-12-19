@@ -1,13 +1,16 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { DOCUMENT, Injectable, inject } from '@angular/core';
+import { Observable, map, of } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { CoachingType, ExperienceLevel } from '../models';
+import { enquiryMessage } from './enquiry-message';
+import { whatsappHref } from './whatsapp';
 
-/** An enquiry from the contact form, as sent to the server. */
+/** An enquiry from the contact form. */
 export interface ContactRequest {
   readonly name: string;
-  readonly email: string;
+  /** Left out on the WhatsApp route: the chat itself is the reply address. */
+  readonly email?: string;
   readonly phone?: string;
   readonly goals: readonly string[];
   readonly coachingType: CoachingType;
@@ -25,9 +28,11 @@ export interface ContactRequest {
 
 /**
  * Delivers contact-form enquiries. The form depends on this abstraction only, so the delivery
- * channel (own server endpoint, CRM, booking tool) can be swapped in app.config.ts.
+ * channel (own server endpoint, WhatsApp, CRM, booking tool) can be swapped in app.config.ts.
  */
 export abstract class ContactGateway {
+  /** 'server': the message is sent for the visitor. 'whatsapp': the visitor sends it from the app. */
+  abstract readonly channel: 'server' | 'whatsapp';
   abstract send(request: ContactRequest): Observable<void>;
 }
 
@@ -35,8 +40,29 @@ export abstract class ContactGateway {
 @Injectable()
 export class HttpContactGateway extends ContactGateway {
   private readonly http = inject(HttpClient);
+  readonly channel = 'server';
 
   send(request: ContactRequest): Observable<void> {
     return this.http.post(environment.contactEndpoint, request).pipe(map(() => undefined));
+  }
+}
+
+/**
+ * For a host without a server (GitHub Pages): opens WhatsApp with the enquiry written out. The
+ * website itself sends and stores nothing.
+ */
+@Injectable()
+export class WhatsappContactGateway extends ContactGateway {
+  private readonly document = inject(DOCUMENT);
+  readonly channel = 'whatsapp';
+
+  /** Call it straight from the submit event, or the browser blocks the new tab. */
+  send(request: ContactRequest): Observable<void> {
+    const link = this.document.createElement('a');
+    link.href = whatsappHref(enquiryMessage(request));
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.click();
+    return of(undefined);
   }
 }

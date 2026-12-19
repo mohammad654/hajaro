@@ -1,9 +1,9 @@
 <app-page-hero
   [eyebrow]="content().trainerRole"
-  [title]="content().trainerName"
+  [heading]="content().trainerName"
   [lead]="content().trainerShortBio"
   [breadcrumbs]="breadcrumbs"
-  imageSrc="images/home/empty-gym-rig-rings.webp"
+  imageSrc="images/home/empty-gym-rig-rings-large.webp"
   imagePosition="right 60%"
 />
 
@@ -16,7 +16,7 @@
       [position]="photo().position ?? 'center'"
       ratio="4 / 5"
       [caption]="content().trainerName"
-      sizes="(min-width: 1024px) 40vw, 100vw"
+      sizes="(min-width: 768px) 40vw, 100vw"
     />
     <div class="prose">
       <h2 id="bio-title" i18n>About me</h2>
@@ -46,35 +46,18 @@
     <app-section-heading
       i18n-eyebrow
       eyebrow="How I work"
-      i18n-title
-      title="The same four steps, a different plan for each person"
+      i18n-heading
+      heading="The same four steps, a different plan for each person"
       headingId="method-title"
-    >
-      <p i18n>
-        Everyone goes through the same process. What happens inside each step depends on you.
-      </p>
-    </app-section-heading>
-    <ol class="method grid grid--4 reveal-group">
-      @for (step of methodSteps(); track step.title; let i = $index) {
-        <li class="card">
-          <div class="method__head" aria-hidden="true">
-            <span class="method__num">{{ i + 1 }}</span>
-            <span class="icon-tile"><app-icon [name]="step.icon" [size]="24" /></span>
-          </div>
-          <h3 class="card__title">{{ step.title }}</h3>
-          <p class="text-muted text-small">{{ step.description }}</p>
-        </li>
-      }
-    </ol>
+    />
+    <app-step-cards [steps]="content().methodology" />
   </section>
 
   @if (credentialGroups().length) {
     <section app-section aria-labelledby="credentials-title">
       <app-section-heading
-        i18n-eyebrow
-        eyebrow="Experience"
-        i18n-title
-        title="Qualifications and achievements"
+        i18n-heading
+        heading="Qualifications and achievements"
         headingId="credentials-title"
       />
       <div class="grid grid--3 reveal-group">
@@ -99,8 +82,8 @@
     <app-section-heading
       i18n-eyebrow
       eyebrow="Why train with me"
-      i18n-title
-      title="What you can expect"
+      i18n-heading
+      heading="What you can expect"
       headingId="why-title"
     />
     <div class="grid grid--4 reveal-group">

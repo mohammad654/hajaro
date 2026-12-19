@@ -1,82 +1,46 @@
 #!/usr/bin/env bash
-# deploy-hajaro.sh — Push Angular app to GitHub & deploy to GitHub Pages
-# Usage: bash deploy-hajaro.sh
-# Requires: git, node/npm, Angular CLI, angular-cli-ghpages, curl, gh (optional)
+# Publishes the site to GitHub Pages (https://mohammad654.github.io/hajaro/).
+#
+# Usage: commit your changes on main, then run: bash deploy-hajaro.sh
+#
+# It publishes exactly what is committed on main and never commits for you.
 
 set -euo pipefail
+cd "$(dirname "$0")"
 
-REPO_USER="mohammad654"
-REPO_NAME="hajaro"
-REMOTE_URL="https://github.com/${REPO_USER}/${REPO_NAME}.git"
-BASE_HREF="/${REPO_NAME}/"
-LIVE_URL="https://${REPO_USER}.github.io/${REPO_NAME}/"
+LIVE_URL="https://mohammad654.github.io/hajaro/"
+OUTPUT="dist/hajaro/browser"
 
-echo "==> 1/6 Checking environment"
-command -v git >/dev/null || { echo "git not found"; exit 1; }
-command -v npx >/dev/null || { echo "npx (Node.js) not found"; exit 1; }
-[ -f "angular.json" ] || { echo "ERROR: run this inside the Angular project root (angular.json not found)"; exit 1; }
+fail() {
+  echo "Stopped: $1" >&2
+  exit 1
+}
 
-echo "==> 2/6 Ensuring Git repo + remote"
-if [ ! -d ".git" ]; then
-  git init
-  git branch -M main
-fi
+echo "==> 1/5 Checking the repository"
+[ "$(git branch --show-current)" = "main" ] || fail "switch to main first (git switch main)."
+[ -z "$(git status --porcelain)" ] || fail "there are uncommitted changes. Commit or stash them first."
+[ -d node_modules ] || npm ci
 
-if ! git remote get-url origin >/dev/null 2>&1; then
-  git remote add origin "$REMOTE_URL"
-else
-  git remote set-url origin "$REMOTE_URL"
-fi
+echo "==> 2/5 Checking and building"
+npm run verify
+npm run build:pages
 
-# Ensure a README exists (safe if already present)
-[ -f README.md ] || echo "# ${REPO_NAME}" > README.md
+echo "==> 3/5 Pushing main"
+git push origin main
 
-echo "==> 3/6 Committing and pushing source to 'main'"
-git add .
-git diff --cached --quiet || git commit -m "Deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-git branch -M main
-git push -u origin main
+echo "==> 4/5 Publishing to the gh-pages branch"
+# --no-notfound keeps our own 404.html; without it the deployer replaces it with the home page.
+npx ng deploy --no-build --no-notfound --dir="$OUTPUT" --message="Deploy $(git rev-parse --short HEAD)"
 
-echo "==> 4/6 Building & deploying to 'gh-pages'"
-# Install gh-pages deployer if not already present
-if ! npx --no-install angular-cli-ghpages --version >/dev/null 2>&1; then
-  echo "    Installing angular-cli-ghpages..."
-  npm install --save-dev angular-cli-ghpages
-fi
-
-# Build + deploy (creates/updates the gh-pages branch)
-npx ng deploy --base-href="${BASE_HREF}" --no-silent
-
-echo "==> 5/6 Verifying GitHub Pages config"
-if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
-  # If Pages isn't enabled yet, enable it from the gh-pages branch
-  if ! gh api "repos/${REPO_USER}/${REPO_NAME}/pages" >/dev/null 2>&1; then
-    echo "    Enabling GitHub Pages from gh-pages branch..."
-    gh api -X POST "repos/${REPO_USER}/${REPO_NAME}/pages" \
-      -f source[branch]=gh-pages -f source[path]=/ >/dev/null
+echo "==> 5/5 Waiting until the new version is live"
+# The name of the main script changes with every change to the code.
+VERSION="$(basename "$OUTPUT"/main-*.js)"
+for _ in $(seq 1 40); do
+  page="$(curl -fsS "$LIVE_URL?check=$RANDOM" 2>/dev/null || true)"
+  if [[ "$page" == *"$VERSION"* ]]; then
+    echo "Live: $LIVE_URL"
+    exit 0
   fi
-  gh api "repos/${REPO_USER}/${REPO_NAME}/pages" --jq '{status, html_url, source}'
-else
-  echo "    (gh CLI not available/logged in — enable Pages manually:"
-  echo "     Settings > Pages > Source: 'gh-pages' branch, folder '/ (root)')"
-fi
-
-echo "==> 6/6 Waiting for live site and verifying"
-for i in $(seq 1 20); do
-  CODE=$(curl -s -o /dev/null -w "%{http_code}" "$LIVE_URL" || echo "000")
-  if [ "$CODE" = "200" ]; then
-    echo "    Live! HTTP $CODE — $LIVE_URL"
-    break
-  fi
-  echo "    Attempt $i/20: HTTP $CODE — retrying in 15s..."
   sleep 15
 done
-
-echo
-echo "Done. Live URL: $LIVE_URL"
-echo "If you still see a 404 in the browser, hard-refresh (Ctrl+Shift+R) or use an incognito window."
-
-
-
-
-# chmod +x deploy-hajaro.sh & ./deploy-hajaro.sh
+fail "published, but $LIVE_URL still shows the old version after 10 minutes. Check the Actions tab on GitHub."

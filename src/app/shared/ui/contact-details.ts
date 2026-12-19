@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, booleanAttribute, input } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site.config';
+import { whatsappHref } from '../../core/contact/whatsapp';
 import { Icon } from './icon/icon';
-import { whatsappHref } from './whatsapp-button';
 
 /** Email, phone, WhatsApp and service area, as one list (footer and contact page). */
 @Component({
@@ -10,10 +10,12 @@ import { whatsappHref } from './whatsapp-button';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ul class="contact">
-      <li>
-        <app-icon name="mail" [size]="18" />
-        <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
-      </li>
+      @if (contact.email) {
+        <li>
+          <app-icon name="mail" [size]="18" />
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+        </li>
+      }
       @if (contact.phone) {
         <li>
           <app-icon name="phone" [size]="18" />

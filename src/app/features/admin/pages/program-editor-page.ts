@@ -154,12 +154,6 @@ const DEFAULT_WEEK = [
     }
   `,
   styleUrl: '../../dashboard/pages/dashboard-pages.scss',
-  styles: `
-    .back {
-      display: inline-flex;
-      margin-bottom: var(--sp-3);
-    }
-  `,
 })
 export class ProgramEditorPage {
   private readonly programs = inject(ProgramStore);

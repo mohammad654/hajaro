@@ -10,7 +10,8 @@ import { MediaFrame } from '../../shared/ui/media-frame';
 import { PageHero } from '../../shared/ui/page-hero';
 import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
-import { ABOUT_REASONS, METHOD_ICONS } from './about.content';
+import { StepCards } from '../../shared/ui/step-cards';
+import { ABOUT_REASONS } from './about.content';
 
 @Component({
   selector: 'app-about-page',
@@ -23,6 +24,7 @@ import { ABOUT_REASONS, METHOD_ICONS } from './about.content';
     Icon,
     Section,
     SectionHeading,
+    StepCards,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './about-page.html',
@@ -36,10 +38,6 @@ export class AboutPage {
   protected readonly journey = this.site.journey;
   protected readonly reasons = ABOUT_REASONS;
   protected readonly breadcrumbs = [{ label: $localize`About`, url: '/about' }];
-
-  protected readonly methodSteps = computed(() =>
-    this.content().methodology.map((step, i) => ({ ...step, icon: METHOD_ICONS[i] ?? 'check' })),
-  );
 
   /** Verified credentials by kind; kinds without any are left out. */
   protected readonly credentialGroups = computed(() =>

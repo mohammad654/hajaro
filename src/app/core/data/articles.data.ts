@@ -22,7 +22,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-03-02',
     updatedAt: '2026-09-18',
-    readingMinutes: 7,
     tags: [$localize`progressive overload`, 'hypertrophy', 'programming'],
     featured: true,
     published: true,
@@ -77,7 +76,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-04-11',
     updatedAt: '2026-08-30',
-    readingMinutes: 6,
     tags: ['protein', 'nutrition', $localize`muscle growth`],
     featured: true,
     published: true,
@@ -122,7 +120,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-05-06',
     updatedAt: '2026-05-06',
-    readingMinutes: 8,
     tags: ['squat', 'technique', 'legs'],
     published: true,
     body: [
@@ -172,7 +169,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-06-14',
     updatedAt: '2026-10-02',
-    readingMinutes: 7,
     tags: [$localize`fat loss`, $localize`calorie deficit`, 'cutting'],
     featured: true,
     published: true,
@@ -218,7 +214,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-07-20',
     updatedAt: '2026-07-20',
-    readingMinutes: 5,
     tags: ['sleep', 'recovery', 'deload'],
     published: true,
     body: [
@@ -257,7 +252,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-08-08',
     updatedAt: '2026-08-08',
-    readingMinutes: 5,
     tags: ['creatine', 'supplements', 'evidence'],
     published: true,
     body: [
@@ -295,7 +289,6 @@ export const ARTICLES: readonly Article[] = [
     author: AUTHOR,
     publishedAt: '2026-09-25',
     updatedAt: '2026-09-25',
-    readingMinutes: 4,
     tags: ['motivation', 'habits', 'consistency'],
     published: true,
     body: [
@@ -322,3 +315,7 @@ export const ARTICLES: readonly Article[] = [
     ],
   },
 ];
+
+/** What visitors can open. Prerendering and the sitemap use these. */
+export const publishedArticles = () => ARTICLES.filter((a) => a.published);
+export const publishedCategories = () => [...new Set(publishedArticles().map((a) => a.category))];

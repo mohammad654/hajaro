@@ -77,6 +77,8 @@ export class RoutineBuilder implements OnInit {
   protected readonly muscleFilter = signal<MuscleId | ''>('');
   protected readonly search = signal('');
   protected readonly selectedIds = signal<readonly string[]>([]);
+  /** The visitor tried to save a routine without exercises. */
+  protected readonly emptySubmit = signal(false);
   private sourceProgramId: string | undefined;
 
   protected readonly templates = computed(() => [
@@ -163,7 +165,8 @@ export class RoutineBuilder implements OnInit {
   }
 
   protected submit(): void {
-    if (this.form.invalid || this.rows.length === 0) {
+    this.emptySubmit.set(this.rows.length === 0);
+    if (this.form.invalid || this.emptySubmit()) {
       this.form.markAllAsTouched();
       return;
     }
@@ -213,5 +216,6 @@ export class RoutineBuilder implements OnInit {
 
   private syncSelected(): void {
     this.selectedIds.set(this.rows.controls.map((r) => r.controls.exerciseId.value));
+    if (this.rows.length) this.emptySubmit.set(false);
   }
 }

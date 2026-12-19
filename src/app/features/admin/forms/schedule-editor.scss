@@ -18,18 +18,39 @@
   align-items: end;
 
   @include up($bp-md) {
+    grid-template-columns: 1fr auto auto;
+
+    .day__focus {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @include up($bp-xl) {
     grid-template-columns: 10rem 1fr auto auto;
+
+    .day__focus {
+      grid-area: auto;
+    }
   }
 }
 
 .day__rest {
-  padding-bottom: var(--sp-2);
+  align-items: center;
+
+  input {
+    margin-top: 0;
+  }
 }
 
-.day__actions,
-.row-actions {
+.day__actions {
   display: flex;
   gap: var(--bw-thick);
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
 }
 
 .exercises {

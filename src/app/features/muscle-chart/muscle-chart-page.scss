@@ -1,22 +1,33 @@
 @use 'mixins' as *;
 
-// Explorer beside the detail panel on desktop; stacked below it on smaller screens.
+// Figure, muscle list and details below each other; from the desktop breakpoint the figure stays in
+// view on the left while the list and details scroll past it.
 .chart-layout {
   display: grid;
-  gap: var(--sp-7);
+  gap: var(--sp-6) var(--sp-7);
   align-items: start;
 
   @include up($bp-lg) {
-    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    grid-template:
+      'figure list' auto
+      'figure detail' 1fr
+      / minmax(0, 25rem) minmax(0, 1fr);
   }
 }
 
-.chart-layout__explorer {
-  scroll-margin-top: calc(var(--header-h) + var(--sp-4));
-
-  @include up($bp-lg) {
+@include up($bp-lg) {
+  .chart-layout__figure {
+    grid-area: figure;
     position: sticky;
     top: calc(var(--header-h) + var(--sp-4));
+  }
+
+  .chart-layout__list {
+    grid-area: list;
+  }
+
+  .chart-layout__detail {
+    grid-area: detail;
   }
 }
 
@@ -35,7 +46,7 @@
   }
 
   h2 {
-    font-size: var(--fs-2xl);
+    font-size: var(--fs-xl);
   }
 
   .numbered-list {
@@ -45,7 +56,9 @@
 }
 
 .intro__photo {
-  max-width: 15rem;
+  @include down($bp-md) {
+    display: none;
+  }
 }
 
 .chart-actions {

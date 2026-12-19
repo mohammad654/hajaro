@@ -67,13 +67,6 @@ import { findResource } from '../resources/resource.registry';
     }
   `,
   styleUrl: '../../dashboard/pages/dashboard-pages.scss',
-  styles: `
-    .back {
-      display: inline-flex;
-      margin-bottom: var(--sp-3);
-      flex-direction: row-reverse;
-    }
-  `,
 })
 export class ResourceEditPage {
   private readonly injector = inject(Injector);

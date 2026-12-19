@@ -72,6 +72,8 @@ $no-script-reveal: 4s;
 // Stacked above the copy on small screens, beside it from the desktop breakpoint.
 .hero__photo {
   position: relative;
+  // Without the width, the height limit would also narrow the photo on tablets.
+  width: 100%;
   aspect-ratio: 3 / 2;
   max-height: 28rem;
   overflow: hidden;

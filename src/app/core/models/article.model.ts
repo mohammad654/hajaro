@@ -34,6 +34,18 @@ export type ArticleBlock =
   | { readonly type: 'callout'; readonly text: string }
   | { readonly type: 'link'; readonly text: string; readonly href: string };
 
+const WORDS_PER_MINUTE = 220;
+
+/** Reading time worked out from the text, so it always matches the article. */
+export function readingMinutes(blocks: readonly ArticleBlock[]): number {
+  const words = blocks
+    .flatMap((block) => ('items' in block ? block.items : block.text))
+    .join(' ')
+    .split(/\s+/)
+    .filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 export interface Article extends Sluggable {
   readonly title: string;
   readonly seoTitle: string;
@@ -43,7 +55,6 @@ export interface Article extends Sluggable {
   readonly author: string;
   readonly publishedAt: string;
   readonly updatedAt: string;
-  readonly readingMinutes: number;
   readonly featuredImageUrl?: string;
   readonly featuredImageAlt?: string;
   readonly body: readonly ArticleBlock[];

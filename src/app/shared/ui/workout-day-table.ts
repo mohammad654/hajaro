@@ -56,9 +56,22 @@ import { RestPipe } from '../pipes/format.pipes';
     </div>
   `,
   styles: `
+    @use 'mixins' as *;
+
     .idx {
       color: var(--c-text-subtle);
       width: 2.5rem;
+    }
+    /* The order is clear without numbers, and phones need the width for the names. */
+    @include down($bp-md) {
+      .idx,
+      th:first-child {
+        display: none;
+
+        + * {
+          padding-left: var(--sp-3);
+        }
+      }
     }
     .note {
       display: block;

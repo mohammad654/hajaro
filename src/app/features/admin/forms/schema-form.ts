@@ -1,5 +1,6 @@
 import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { Option } from '../../../core/models';
+import { localDateTime } from '../../../shared/forms/local-date';
 import {
   linesToList,
   listToLines,
@@ -65,7 +66,7 @@ function toControlValue(field: FieldDef, value: unknown): unknown {
     case 'number':
       return value === undefined || value === null || value === '' ? null : Number(value);
     case 'datetime':
-      return typeof value === 'string' && value ? value.slice(0, 16) : '';
+      return typeof value === 'string' && value ? localDateTime(value) : '';
     default:
       return value ?? '';
   }

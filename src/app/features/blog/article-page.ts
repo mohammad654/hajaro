@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input } f
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ArticleStore } from '../../core/data-access/article.store';
-import { ARTICLE_CATEGORY_LABELS, ArticleBlock } from '../../core/models';
+import { ARTICLE_CATEGORY_LABELS, ArticleBlock, readingMinutes } from '../../core/models';
 import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { articleSchema } from '../../core/seo/schema.builders';
 import { SeoService } from '../../core/seo/seo.service';
-import { articlePhoto } from '../../core/data/photos.data';
+import { articlePhoto, articleShareImage } from '../../core/data/photos.data';
 import { ArticleCard } from '../../shared/cards/article-card';
 import { Breadcrumbs } from '../../shared/ui/breadcrumbs';
 import { CtaSection } from '../../shared/ui/cta-section';
@@ -72,6 +72,7 @@ export class ArticlePage {
     const article = this.article();
     return article ? articlePhoto(article) : null;
   });
+  protected readonly minutes = computed(() => readingMinutes(this.article()?.body ?? []));
   protected readonly blocks = computed<readonly ViewBlock[]>(() =>
     (this.article()?.body ?? []).map((block: ViewBlock) =>
       block.href ? { ...block, route: internalRoute(block.href) } : block,
@@ -116,8 +117,8 @@ export class ArticlePage {
         description: article.metaDescription,
         path: `/blog/${article.slug}`,
         type: 'article',
-        image: article.featuredImageUrl,
-        imageAlt: article.featuredImageAlt,
+        image: articleShareImage(article),
+        imageAlt: articlePhoto(article)?.alt,
         publishedTime: article.publishedAt,
         modifiedTime: article.updatedAt,
       });

@@ -11,16 +11,14 @@ import { LEGAL_DOCUMENTS } from './legal-content';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
-      i18n-eyebrow
-      eyebrow="Legal"
-      [title]="document().title"
+      [heading]="document().title"
       [lead]="document().intro"
       [breadcrumbs]="breadcrumbs()"
     />
     <section app-section narrow>
       <div class="prose">
-        <p class="text-small text-muted">
-          <ng-container i18n>Last updated:</ng-container>
+        <p class="text-small text-muted" i18n>
+          Last updated:
           <time [attr.datetime]="document().updated">{{
             document().updated | date: 'longDate'
           }}</time>

@@ -7,12 +7,15 @@
         class="tab"
         [id]="'tab-' + t.id"
         [attr.aria-selected]="tab() === t.id"
-        [attr.aria-controls]="'panel-' + t.id"
+        [attr.tabindex]="tab() === t.id ? null : -1"
+        aria-controls="planner-panel"
         (click)="selectTab(t.id)"
+        (keydown)="moveTab($event)"
       >
         {{ t.label }}
         @if (t.id === 'session' && activeSession()) {
-          <span class="live-dot" i18n-aria-label aria-label="in progress"></span>
+          <span class="live-dot"></span>
+          <span class="visually-hidden" i18n>in progress</span>
         }
       </button>
     }
@@ -21,27 +24,31 @@
   @if (isGuest()) {
     <p class="alert alert--info guest-note">
       <app-icon name="info" [size]="18" />
-      <span i18n
-        >Your routines and workouts are saved on this device.
-        <a [routerLink]="'/login' | localePath">Clients can sign in</a> to train from the plan I
-        wrote for them.</span
-      >
+      @if (hasClientLogin) {
+        <span i18n
+          >Your routines and workouts are saved on this device.
+          <a [routerLink]="'/login' | localePath">Clients can sign in</a> to train from the plan I
+          wrote for them.</span
+        >
+      } @else {
+        <span i18n
+          >Your routines and workouts are saved on this device. Clearing your browser data deletes
+          them.</span
+        >
+      }
     </p>
   }
 
-  <div
-    class="panel"
-    role="tabpanel"
-    [id]="'panel-' + tab()"
-    [attr.aria-labelledby]="'tab-' + tab()"
-  >
+  <div class="panel" role="tabpanel" id="planner-panel" [attr.aria-labelledby]="'tab-' + tab()">
     @switch (tab()) {
       @case ('routines') {
         <div class="panel__head">
           <h2 i18n>My routines</h2>
-          <button type="button" class="btn btn--primary" (click)="newRoutine()">
-            <app-icon name="plus" [size]="18" /> <ng-container i18n>New routine</ng-container>
-          </button>
+          @if (myRoutines().length) {
+            <button type="button" class="btn btn--primary" (click)="newRoutine()">
+              <app-icon name="plus" [size]="18" /> <ng-container i18n>New routine</ng-container>
+            </button>
+          }
         </div>
         @if (myRoutines().length) {
           <ul class="routines grid grid--3">
@@ -67,23 +74,17 @@
                   <button type="button" class="btn btn--sm" (click)="edit(routine)" i18n>
                     Edit
                   </button>
-                  <button
-                    type="button"
-                    class="btn btn--ghost btn--sm"
-                    (click)="duplicate(routine)"
-                    i18n-aria-label
-                    aria-label="Duplicate {{ routine.name }}"
-                  >
+                  <button type="button" class="btn btn--ghost btn--sm" (click)="duplicate(routine)">
                     <app-icon name="copy" [size]="16" />
+                    <span class="visually-hidden" i18n>Duplicate {{ routine.name }}</span>
                   </button>
                   <button
                     type="button"
                     class="btn btn--ghost btn--sm"
                     (click)="deleteRoutine(routine)"
-                    i18n-aria-label
-                    aria-label="Delete {{ routine.name }}"
                   >
                     <app-icon name="trash" [size]="16" />
+                    <span class="visually-hidden" i18n>Delete {{ routine.name }}</span>
                   </button>
                 </div>
               </li>
@@ -132,7 +133,7 @@
           />
         } @else {
           <div class="card empty-state">
-            <h3 i18n>No workout in progress</h3>
+            <h2 i18n>No workout in progress</h2>
             <p class="text-muted" i18n>
               Choose a routine and press start to log your sets, weights and reps.
             </p>

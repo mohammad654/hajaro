@@ -27,64 +27,100 @@ const shortFocus = (focus: string) => focus.split(/:\s|\s[—+-]\s/)[0];
   imports: [LocalePathPipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="table-wrap">
-      <table class="table">
-        <caption class="visually-hidden" i18n>
-          Workout splits
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col" i18n>Split</th>
-            <th scope="col" i18n>Weekly schedule</th>
-            <th scope="col" class="num" i18n>Days</th>
-            <th scope="col" i18n>Level</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (p of splits(); track p.id) {
-            <tr>
-              <th scope="row">
-                <a [routerLink]="['/programs', p.slug] | localePath">{{ p.name }}</a>
-              </th>
-              <td>
-                <ol class="mini-week" i18n-aria-label aria-label="{{ p.name }}: weekly schedule">
-                  @for (d of p.days; track d.id) {
-                    <li [class.is-rest]="d.isRest" [title]="d.title">
-                      <span class="visually-hidden">{{ d.label }}: </span>{{ d.short }}
-                    </li>
-                  }
-                </ol>
-              </td>
-              <td class="num">{{ p.daysPerWeek }}</td>
-              <td>{{ levels[p.level] }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+    <ul class="splits">
+      @for (p of splits(); track p.id) {
+        <li class="split-row">
+          <h3>
+            <a [routerLink]="['/programs', p.slug] | localePath">{{ p.name }}</a>
+          </h3>
+          <p class="meta">
+            <ng-container i18n>{{ p.daysPerWeek }} days a week</ng-container>,
+            {{ levels[p.level].toLowerCase() }}
+          </p>
+          <ol class="week" i18n-aria-label aria-label="Weekly schedule">
+            @for (d of p.days; track d.id) {
+              <li [class.is-rest]="d.isRest" [title]="d.title">
+                <span class="visually-hidden">{{ d.label }}: </span>{{ d.short }}
+              </li>
+            }
+          </ol>
+        </li>
+      }
+    </ul>
   `,
   styles: `
     @use 'mixins' as *;
 
-    .mini-week {
+    .splits {
+      @include list-reset;
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--c-surface);
+    }
+    /* Name and facts above the week; from the desktop breakpoint they share one line. */
+    .split-row {
+      display: grid;
+      gap: var(--sp-1) var(--sp-5);
+      padding: var(--sp-4);
+
+      &:not(:last-child) {
+        border-bottom: var(--border);
+      }
+
+      @include up($bp-lg) {
+        grid-template-columns: 13.5rem 11rem minmax(0, 1fr);
+        align-items: center;
+        padding-block: var(--sp-3);
+      }
+    }
+    h3 {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-semibold);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    h3 a {
+      color: var(--c-text);
+      text-decoration: none;
+
+      @include touch-link;
+
+      &:hover {
+        color: var(--c-accent);
+      }
+    }
+    .meta {
+      margin: 0;
+      font-size: var(--fs-xs);
+      color: var(--c-text-subtle);
+    }
+    /* Seven days in a row, or four and three where the names would not fit. */
+    .week {
       @include list-reset;
       display: grid;
-      grid-template-columns: repeat(7, minmax(3.5rem, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--sp-1);
+      margin-top: var(--sp-2);
+
+      @include up($bp-md) {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+      @include up($bp-lg) {
+        margin-top: 0;
+      }
     }
-    .mini-week li {
-      padding: var(--sp-1) var(--sp-2);
+    .week li {
+      padding: var(--sp-1);
       border-radius: var(--radius-sm);
       background: var(--c-accent-soft);
       color: var(--c-accent);
       font-size: var(--fs-2xs);
       font-weight: var(--fw-semibold);
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .mini-week li.is-rest {
+    .week li.is-rest {
       background: var(--c-surface-3);
       color: var(--c-text-subtle);
       font-weight: var(--fw-regular);

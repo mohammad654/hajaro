@@ -7,6 +7,7 @@ import { CheckInStore, NotificationStore } from '../../../core/data-access/porta
 import { CheckIn } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { FieldError } from '../../../shared/forms/field-error';
+import { localDate } from '../../../shared/forms/local-date';
 
 /** Coach feedback on a single client check-in. */
 @Component({
@@ -58,8 +59,10 @@ import { FieldError } from '../../../shared/forms/field-error';
     }
     .review__head {
       display: flex;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: var(--sp-3);
+      gap: var(--sp-2) var(--sp-3);
     }
     p {
       margin: 0;
@@ -92,7 +95,7 @@ export class CheckInReview implements OnInit {
     if (!text) return;
     this.saving.set(true);
     this.store
-      .patch(checkIn.id, { coachFeedback: text, feedbackAt: new Date().toISOString().slice(0, 10) })
+      .patch(checkIn.id, { coachFeedback: text, feedbackAt: localDate() })
       .pipe(finalize(() => this.saving.set(false)))
       .subscribe({
         next: () => {

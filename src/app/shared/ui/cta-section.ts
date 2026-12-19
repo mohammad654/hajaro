@@ -16,12 +16,11 @@ import { Section } from './section';
     <section app-section aria-labelledby="cta-title">
       <div class="cta">
         <app-backdrop
-          src="images/home/dumbbells-overhead-dark-floor.webp"
+          src="images/home/dumbbells-overhead-dark-floor-large.webp"
           position="center 40%"
-          sizes="(min-width: 1440px) 86vw, 100vw"
         />
         <p class="eyebrow">{{ eyebrow() }}</p>
-        <h2 id="cta-title">{{ title() }}</h2>
+        <h2 id="cta-title">{{ heading() }}</h2>
         <p class="cta__text">{{ text() }}</p>
         <div class="cluster cta__actions">
           <a class="btn btn--primary btn--lg" [routerLink]="primaryLink() | localePath">{{
@@ -75,7 +74,7 @@ import { Section } from './section';
 })
 export class CtaSection {
   readonly eyebrow = input($localize`Free intro`);
-  readonly title = input($localize`Tell me what you want to achieve`);
+  readonly heading = input($localize`Tell me what you want to achieve`);
   readonly text = input(
     $localize`We'll talk about your goal, your training history and your week. I'll tell you honestly if I can help.`,
   );

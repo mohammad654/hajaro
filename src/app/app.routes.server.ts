@@ -1,9 +1,8 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { ARTICLES } from './core/data/articles.data';
+import { publishedArticles, publishedCategories } from './core/data/articles.data';
 import { EXERCISES } from './core/data/exercises.data';
 import { PROGRAMS } from './core/data/programs.data';
 import { SERVICES } from './core/data/services.data';
-import { ARTICLE_CATEGORY_LABELS } from './core/models';
 import { CURRENT_LOCALE, lp } from './core/i18n/current-locale';
 import { localizeSegment } from './core/i18n/paths';
 
@@ -68,19 +67,19 @@ export const serverRoutes: ServerRoute[] = [
   {
     path: lp('blog/:slug'),
     renderMode: RenderMode.Prerender,
-    getPrerenderParams: slugs(ARTICLES.filter((a) => a.published)),
+    getPrerenderParams: slugs(publishedArticles()),
   },
   {
     path: lp('blog/category/:category'),
     renderMode: RenderMode.Prerender,
     getPrerenderParams: async () =>
-      Object.keys(ARTICLE_CATEGORY_LABELS).map((category) => ({ category: publicSlug(category) })),
+      publishedCategories().map((category) => ({ category: publicSlug(category) })),
   },
-  { path: 'login', renderMode: RenderMode.Client },
-  { path: 'dashboard/**', renderMode: RenderMode.Client },
-  { path: 'admin/**', renderMode: RenderMode.Client },
-  { path: 'dashboard', renderMode: RenderMode.Client },
-  { path: 'admin', renderMode: RenderMode.Client },
+  ...['login', 'dashboard', 'dashboard/**', 'admin', 'admin/**'].map((path): ServerRoute => ({
+    path,
+    renderMode: RenderMode.Client,
+    headers: { 'X-Robots-Tag': 'noindex' },
+  })),
   {
     path: '**',
     renderMode: RenderMode.Server,

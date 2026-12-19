@@ -12,12 +12,12 @@ import { WorkoutPlanner } from './workout-planner';
     <app-page-hero
       i18n-eyebrow
       eyebrow="Free training tool"
-      i18n-title
-      title="Workout planner"
+      i18n-heading
+      heading="Workout planner"
       i18n-lead
       lead="Build routines from any program or muscle group, set your own sets, reps and rest, then log weights and reps as you train and look back at every workout."
       [breadcrumbs]="breadcrumbs"
-      imageSrc="images/home/markusspiske-fitness-594143.webp"
+      imageSrc="images/home/markusspiske-fitness-594143-large.webp"
       imagePosition="center 55%"
     />
     <section app-section tight>

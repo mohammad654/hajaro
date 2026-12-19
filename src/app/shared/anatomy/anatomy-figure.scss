@@ -6,6 +6,7 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  background: radial-gradient(50% 50% at 50% 42%, var(--c-accent-soft), transparent);
 }
 
 .body path {

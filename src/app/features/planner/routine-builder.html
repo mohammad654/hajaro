@@ -109,14 +109,11 @@
             >
               <app-icon name="arrow-down" [size]="16" />
             </button>
-            <button
-              type="button"
-              class="btn btn--ghost btn--sm"
-              (click)="removeRow(i)"
-              i18n-aria-label
-              aria-label="Remove {{ row.controls.exerciseId.value | exerciseName }}"
-            >
+            <button type="button" class="btn btn--ghost btn--sm" (click)="removeRow(i)">
               <app-icon name="trash" [size]="16" />
+              <span class="visually-hidden" i18n
+                >Remove {{ row.controls.exerciseId.value | exerciseName }}</span
+              >
             </button>
           </div>
           @if (row.invalid && row.touched) {
@@ -127,6 +124,13 @@
         </fieldset>
       }
     </div>
+
+    @if (emptySubmit()) {
+      <p class="field__error" role="alert">
+        <app-icon name="alert" [size]="14" />
+        <ng-container i18n>Add at least one exercise before you save.</ng-container>
+      </p>
+    }
 
     <div class="form-actions">
       <button type="button" class="btn btn--ghost" (click)="cancelled.emit()" i18n>Cancel</button>
@@ -174,19 +178,16 @@
       @for (e of pickerResults(); track e.id) {
         <li>
           <span>{{ e.name }}</span>
-          <button
-            type="button"
-            class="btn btn--sm"
-            (click)="addExercise(e.id)"
-            i18n-aria-label
-            aria-label="Add {{ e.name }}"
-          >
+          <button type="button" class="btn btn--sm" (click)="addExercise(e.id)">
             <app-icon name="plus" [size]="16" />
-            @if (e.added) {
-              <ng-container i18n>Again</ng-container>
-            } @else {
-              <ng-container i18n>Add</ng-container>
-            }
+            <span>
+              @if (e.added) {
+                <ng-container i18n>Again</ng-container>
+              } @else {
+                <ng-container i18n>Add</ng-container>
+              }
+              <span class="visually-hidden">&ngsp;{{ e.name }}</span>
+            </span>
           </button>
         </li>
       } @empty {

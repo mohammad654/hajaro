@@ -59,8 +59,9 @@ export class GoogleAnalytics extends Analytics {
 
     const w = this.document.defaultView as Window;
     const dataLayer = (w.dataLayer ??= []);
-    w.gtag = (...args: unknown[]) => {
-      dataLayer.push(args);
+    // Google's script only reads an `arguments` object; it ignores plain arrays.
+    w.gtag = function () {
+      dataLayer.push(arguments);
     };
     w.gtag('js', new Date());
     // Page views are sent manually on each SPA navigation.

@@ -2,13 +2,11 @@
   <div class="container">
     <div class="footer__top">
       <div class="footer__brand">
-        <a
-          [routerLink]="'/' | localePath"
-          class="footer__logo"
-          i18n-aria-label="Logo link to the home page"
-          aria-label="{{ brand.brandName }} {{ brand.brandSuffix }} — home"
-        >
+        <a [routerLink]="'/' | localePath" class="footer__logo">
           <app-logo />
+          <span class="visually-hidden" i18n="Logo link to the home page"
+            >{{ brand.brandName }} {{ brand.brandSuffix }}, home</span
+          >
         </a>
         <p i18n>
           {{ brand.tagline }}. Individual training, nutrition and accountability for people serious

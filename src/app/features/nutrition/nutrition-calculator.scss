@@ -32,11 +32,19 @@
   @include up($bp-md) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
+    // Water is the odd one out, so it fills its row.
+    #water,
     .alert,
     .placeholder-note {
       grid-column: 1 / -1;
     }
   }
+}
+
+// Further apart than a button and its own label, so it is clear which label belongs to which.
+.calc__sex {
+  display: flex;
+  gap: var(--sp-6);
 }
 
 .result h3 {
@@ -61,13 +69,13 @@
 
 .result__label {
   font-weight: var(--fw-semibold);
-  margin-bottom: var(--sp-2);
+  margin: 0;
 }
 
 .result__note {
   font-size: var(--fs-xs);
   color: var(--c-text-subtle);
-  margin: 0;
+  margin: var(--sp-2) 0 0;
 }
 
 .macros {

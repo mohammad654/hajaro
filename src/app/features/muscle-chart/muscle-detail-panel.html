@@ -25,31 +25,31 @@
   </dl>
 
   <div class="grid grid--2 panel__info">
-    <section i18n-aria-label aria-label="Muscle function">
+    <div>
       <h3 i18n>Function</h3>
       <ul class="check-list">
         @for (f of muscle().functions; track f) {
           <li>{{ f }}</li>
         }
       </ul>
-    </section>
-    <section i18n-aria-label aria-label="Technique instructions">
+    </div>
+    <div>
       <h3 i18n>Technique</h3>
       <ul class="check-list">
         @for (tip of muscle().techniqueTips; track tip) {
           <li>{{ tip }}</li>
         }
       </ul>
-    </section>
-    <section i18n-aria-label aria-label="Common mistakes">
+    </div>
+    <div>
       <h3 i18n>Common mistakes</h3>
       <ul class="mistake-list">
         @for (m of muscle().commonMistakes; track m) {
           <li>{{ m }}</li>
         }
       </ul>
-    </section>
-    <section i18n-aria-label aria-label="Equipment requirements">
+    </div>
+    <div>
       <h3 i18n>Equipment</h3>
       @if (equipment().length) {
         <ul class="tag-list">
@@ -62,10 +62,10 @@
           Trained through compound exercises and bracing. No specific equipment needed.
         </p>
       }
-    </section>
+    </div>
   </div>
 
-  <section class="panel__exercises" i18n-aria-label aria-label="Primary exercises">
+  <div class="panel__exercises">
     <h3 i18n>Primary exercises</h3>
     @if (primary().length) {
       <div class="grid grid--2">
@@ -78,10 +78,10 @@
         This muscle mostly works as a helper. See the secondary exercises below.
       </p>
     }
-  </section>
+  </div>
 
   @if (secondary().length) {
-    <section class="panel__exercises" i18n-aria-label aria-label="Secondary exercises">
+    <div class="panel__exercises">
       <h3 i18n>Secondary exercises</h3>
       <ul class="secondary">
         @for (e of secondary(); track e.id) {
@@ -90,7 +90,7 @@
           </li>
         }
       </ul>
-    </section>
+    </div>
   }
 
   <footer class="panel__foot">

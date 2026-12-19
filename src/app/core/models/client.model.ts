@@ -13,6 +13,13 @@ export interface AuthUser {
 
 export type ClientStatus = 'active' | 'paused' | 'onboarding' | 'archived';
 
+export const CLIENT_STATUS_LABELS: Readonly<Record<ClientStatus, string>> = {
+  onboarding: 'Onboarding',
+  active: 'Active',
+  paused: 'Paused',
+  archived: 'Archived',
+};
+
 export interface NutritionTargets {
   readonly calories: number;
   readonly proteinG: number;

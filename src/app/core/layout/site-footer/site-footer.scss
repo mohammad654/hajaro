@@ -19,25 +19,24 @@
 
 .footer__top {
   display: grid;
-  gap: var(--sp-7);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-7) var(--sp-5);
 
   @include up($bp-md) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   @include up($bp-lg) {
     grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    column-gap: var(--sp-7);
   }
 }
 
 .footer__brand {
   display: grid;
+  grid-column: 1 / -1;
   gap: var(--sp-4);
   align-content: start;
-
-  @include up($bp-md) {
-    grid-column: 1 / -1;
-  }
 
   @include up($bp-lg) {
     grid-column: auto;

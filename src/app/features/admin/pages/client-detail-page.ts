@@ -21,7 +21,7 @@ import {
   MeasurementStore,
   SessionStore,
 } from '../../../core/data-access/portal.stores';
-import { ClientProfile, ClientStatus } from '../../../core/models';
+import { CLIENT_STATUS_LABELS, ClientProfile, ClientStatus } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { TrendChart } from '../../../shared/ui/trend-chart';
 import { NotFoundContent } from '../../../shared/ui/not-found-content';
@@ -37,7 +37,7 @@ import { buildSchemaGroup, readSchemaGroup } from '../forms/schema-form';
 import { findResource } from '../resources/resource.registry';
 import { CheckInReview, NotifyClient } from './client-sections';
 
-const STATUSES: readonly ClientStatus[] = ['onboarding', 'active', 'paused', 'archived'];
+const STATUSES = Object.keys(CLIENT_STATUS_LABELS) as ClientStatus[];
 
 @Component({
   selector: 'app-client-detail-page',
@@ -57,10 +57,6 @@ const STATUSES: readonly ClientStatus[] = ['onboarding', 'active', 'paused', 'ar
   templateUrl: './client-detail-page.html',
   styleUrl: '../../dashboard/pages/dashboard-pages.scss',
   styles: `
-    .back {
-      display: inline-flex;
-      margin-bottom: var(--sp-3);
-    }
     .block {
       margin-bottom: var(--sp-5);
       scroll-margin-top: var(--sp-5);
@@ -81,6 +77,7 @@ export class ClientDetailPage {
   readonly id = input.required<string>();
 
   protected readonly statuses = STATUSES;
+  protected readonly statusLabels = CLIENT_STATUS_LABELS;
   protected readonly saving = signal(false);
   protected readonly isNew = computed(() => this.id() === 'new');
   protected readonly client = computed(() => this.clients.get(this.id()));
@@ -115,7 +112,7 @@ export class ClientDetailPage {
   protected readonly measurements = computed(() => this.measurementStore.forClient(this.id()));
   protected readonly sessions = computed(() => this.sessionStore.forOwner(this.id()));
   protected readonly weightTrend = computed(() =>
-    [...this.measurements()].reverse().map((m) => ({ label: m.date, value: m.weightKg })),
+    [...this.measurements()].reverse().map((m) => ({ date: m.date, value: m.weightKg })),
   );
   private readonly assignedProgramId = toSignal(
     this.profileForm.controls.assignedProgramId.valueChanges,

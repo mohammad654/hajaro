@@ -15,7 +15,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       [attr.aria-labelledby]="'pkg-' + pkg().id"
     >
       @if (pkg().highlighted) {
-        <span class="package__flag" i18n>Most popular</span>
+        <span class="package__flag" i18n>Recommended</span>
       }
       <h3 class="package__name" [id]="'pkg-' + pkg().id">{{ pkg().name }}</h3>
       <p class="text-muted text-small">{{ pkg().tagline }}</p>
@@ -77,6 +77,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     }
     .package__features {
       flex: 1;
+      align-content: start;
       font-size: var(--fs-sm);
       margin-bottom: var(--sp-4);
     }

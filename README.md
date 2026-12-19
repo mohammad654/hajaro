@@ -1,71 +1,103 @@
-# Hajaro Coaching — Bodybuilding & Personal Training Platform
+# Hajaro Coaching
 
-A premium bodybuilding coaching website and client platform built with **Angular 22** (standalone components,
-signals, zoneless change detection, SSR + prerendering).
+Website and coaching platform for Hajaro Coaching, built with **Angular 22** (standalone components, signals,
+zoneless change detection, prerendering).
 
-It includes the public marketing site, an interactive **Full Body Muscle Chart**, an exercise library, training
-programs, a workout planner, nutrition calculators, a blog, a client dashboard and a coach admin dashboard.
+It has the public website, an interactive muscle chart, an exercise library, training programs, a workout planner,
+nutrition calculators and a blog, plus a client dashboard and a coach admin that run as a demo until a backend is
+connected.
+
+Live: https://mohammad654.github.io/hajaro/
 
 ---
 
-## Quick start
+## Commands
 
 ```bash
 npm install
-npm start              # Dutch dev server   → http://localhost:4200/
-npm run start:en       # English dev server → http://localhost:4201/en/   (start:all runs both)
-npm run build          # production build of both languages + prerendering (dist/hajaro)
-npm run serve:ssr:hajaro   # serve the production build → http://localhost:4000
-npm run verify         # typecheck + format check + EN/NL translation parity
+npm start                  # dev server → http://localhost:4200/
+npm run verify             # types, formatting, Dutch texts and images; run it before every commit
+npm run build:pages        # production build for GitHub Pages (static files in dist/hajaro/browser)
+npm run build              # production build for a Node host
+npm run serve:ssr:hajaro   # serve that Node build → http://localhost:4000
+bash deploy-hajaro.sh      # publish the committed main branch to GitHub Pages
 ```
 
-### Languages (EN + NL)
-
-Dutch is served at `/`, English at `/en/`; both are compiled at build time with `@angular/localize`.
-
-- Mark text with `i18n` (templates) or `$localize` (TypeScript), then run `npm run i18n` and add the
-  Dutch in `src/locale/messages.nl.xlf`. `npm run i18n:check` fails on anything missing.
-- Translated URL segments (`/diensten`, `/over-mij`, …) live in `src/app/core/i18n/paths.ts`.
-- Server settings (SMTP for the contact form, allowed hosts, proxy) are documented in `.env.example`.
-  The site needs a Node host; a static host cannot send enquiries or answer redirects.
-
-### Demo mode (no backend)
-
-`environment.useMockApi` is `true` by default. All data is seeded from `src/app/core/data` and changes are saved
-in the browser's localStorage, so every feature works without a server. On `/login` use:
-
-- **Explore as client** — client dashboard (training, workout log, progress, check-ins…)
-- **Explore as coach (admin)** — admin dashboard (clients, workout charts, content, SEO…)
-
-No passwords are stored anywhere in the frontend.
+`deploy-hajaro.sh` publishes exactly what is committed on `main`. It stops when there are uncommitted changes or
+when a check fails, and it never commits for you.
 
 ---
 
-## Before launch — replace placeholder content
+## Before launch
 
-| What                                                          | Where                                                                                                                      |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Domain (canonical URLs, sitemap, Open Graph)                  | `src/environments/environment.ts` → `siteUrl`                                                                              |
-| Brand name, email, phone, service area, social links, address | `src/app/core/config/site.config.ts`                                                                                       |
-| Trainer name, bio, journey, photo, methodology                | Admin → _Site content & SEO_ (seed: `core/data/site-content.data.ts`)                                                      |
-| Qualifications, competitions, awards                          | Admin → _Site content_. Only items marked **verified** are shown publicly.                                                 |
-| Package prices (currently **examples**)                       | Admin → _Packages & pricing_ (seed: `core/data/packages.data.ts`)                                                          |
-| Program prices (optional self-guided purchase)                | Admin → _Programs & workout charts_                                                                                        |
-| Client transformations & testimonials                         | Admin → _Transformations / Testimonials_. Shown only when published **and** consent is confirmed. Starts empty on purpose. |
-| Exercise demo images / videos                                 | Admin → _Exercises_ (YouTube/Vimeo URLs are validated and loaded click-to-play)                                            |
-| Legal pages                                                   | `src/app/features/legal/legal-content.ts` — have them reviewed for your jurisdiction                                       |
-| Google Analytics 4 / Search Console                           | `environment.analytics` (GA loads only after cookie consent)                                                               |
+| What                                                                                                 | Where                                                                      |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Email address (now empty, so the site shows phone and WhatsApp only)                                 | `src/app/core/config/site.config.ts`                                       |
+| Reply time promise, service area, social links, business address                                     | `src/app/core/config/site.config.ts`                                       |
+| Trainer photo and biography. **A stock photo stands in for the trainer** on the home and About pages | `core/data/site-content.data.ts` (`trainerPhotoUrl`, texts)                |
+| Qualifications, competitions, awards. Only items marked verified are shown                           | `core/data/site-content.data.ts`                                           |
+| Package prices (currently **examples**)                                                              | `core/data/packages.data.ts`                                               |
+| Program prices                                                                                       | `core/data/programs.data.ts`                                               |
+| Client results. Shown only when published **and** consent is confirmed; starts empty on purpose      | `core/data/portal-demo.data.ts`                                            |
+| Photos without a confirmed licence                                                                   | see [IMAGE_CREDITS.md](IMAGE_CREDITS.md)                                   |
+| Legal pages: have them reviewed for your jurisdiction                                                | `src/app/features/legal/legal-content.ts`                                  |
+| Google Analytics and Search Console                                                                  | `environment.ts` → `analytics` (Analytics loads only after cookie consent) |
 
-Bracketed text such as `[Describe how you started training…]` marks copy the trainer still needs to write;
-placeholder paragraphs are hidden from the public About page automatically.
+Text in square brackets, such as `[TODO-FACT: …]`, still has to be written by the trainer. It is never shown on
+the website.
 
-### Photography
+**Changes made in the coach admin are saved in that browser only** while there is no backend, and that browser keeps
+showing them. To change the live website, edit the files above and deploy.
 
-No stock photos are used to represent the coach or clients. `MediaFrame` shows a branded placeholder until a real
-image path is configured. Put optimised images (WebP/AVIF, 4:5 for portraits) in `public/images/…` and reference
-them from the admin. The anatomy artwork is an original SVG; the muscle-group overview image on `/muscle-chart`
-was converted from the supplied `Full body muscle workout chart/Complete muscle group anatomy diagram.png`. The
-other supplied screenshots carry third-party watermarks and were intentionally not used.
+---
+
+## Hosting
+
+### GitHub Pages (now)
+
+GitHub Pages serves files only, so `src/server.ts` does not run there:
+
+- The contact form opens WhatsApp with the message filled in, instead of sending an email.
+- Old and Dutch addresses do not redirect.
+- `robots.txt` has no effect below `/hajaro/`. Submit `sitemap.xml` in Google Search Console instead.
+
+### Own domain, still static
+
+1. Set `siteUrl` in `src/environments/environment.ts` (canonical URLs, sitemap, share images).
+2. Change `--base-href=/hajaro/` to `/` in the `build:pages` script, and the address in `deploy-hajaro.sh`.
+3. For GitHub Pages, set the domain in the repository settings and add `--cname=<domain>` to the `ng deploy` line.
+
+### Node host (contact form by email, redirects)
+
+1. Set `siteUrl`, and set `contactEndpoint` to `/api/contact`.
+2. Run `npm run build` and start `node dist/hajaro/server/server.mjs`.
+3. Set the variables from [.env.example](.env.example): allowed hosts, proxy and SMTP.
+
+---
+
+## Languages
+
+The site is in English only for now. The Dutch translation (`src/locale/messages.nl.xlf`) and the language setup are
+still there; the comment in `src/app/core/i18n/locales.ts` lists what to restore. Until then, keep marking visible
+text with `i18n` (templates) or `$localize` (TypeScript).
+
+## Photos
+
+Photos live in `images/` and are published at `images/home/`. To add one:
+
+1. Save it as WebP, at most 1600 px wide, as `<name>-large.webp`, plus an 800 px copy as `<name>.webp`. Phones load
+   the small one. A photo that is never shown wider than 800 px needs only `<name>.webp`.
+2. Reference it in `src/app/core/data/photos.data.ts`, or in the page itself.
+3. Add its source and licence to [IMAGE_CREDITS.md](IMAGE_CREDITS.md).
+4. Run `npm run images:check`. It reports missing files and files nobody uses.
+
+Each article also has a 1200 × 630 share image: `public/images/og/<article-slug>.jpg`.
+
+## Demo mode
+
+`environment.useMockApi` is `true`: there is no backend, and everything is stored in the visitor's own browser. Real
+clients cannot sign in yet. `/login` offers **Explore as client** and **Explore as coach** to show both areas. The
+page is not linked from the website.
 
 ---
 
@@ -74,7 +106,7 @@ other supplied screenshots carry third-party watermarks and were intentionally n
 ```
 src/
 ├─ environments/              environment config (siteUrl, API, mock mode, analytics)
-├─ server.ts                  Express SSR server: security headers, /sitemap.xml, /robots.txt, caching
+├─ server.ts                  Express server for a Node host: security headers, redirects, contact route
 ├─ seo-files.ts               sitemap + robots generated from the same content data the app renders
 ├─ styles/                    design system: tokens, base, typography, layout, components, mixins
 └─ app/
@@ -82,13 +114,15 @@ src/
    │  ├─ api/                 repository boundary: EntityRepository + Local (demo) and HTTP adapters,
    │  │                       ApiError, interceptors (credentials, error normalisation)
    │  ├─ auth/                AuthService (cookie sessions / demo accounts), role guards
-   │  ├─ config/              site & navigation config
+   │  ├─ config/              site, navigation and photo config
+   │  ├─ contact/             enquiry options, sending by WhatsApp or by email
    │  ├─ data/                seed content: muscles, anatomy shapes, exercises, programs, services…
    │  ├─ data-access/         signal-based stores per domain (one file each → lean lazy chunks)
+   │  ├─ i18n/                languages and translated URLs
+   │  ├─ layout/              header, footer, portal shell for the dashboards
    │  ├─ models/              strongly typed domain models
    │  ├─ seo/                 SeoService (meta, canonical, OG, JSON-LD), schema builders, 404 status
    │  └─ services/            storage, toasts, global error handler, analytics, hydration readiness
-   ├─ layout/                 public header/footer, portal shell for dashboards
    ├─ shared/                 anatomy figure, cards, UI primitives, form helpers, pipes
    └─ features/               lazy-loaded pages
       ├─ home, about, services, programs, exercises, nutrition, transformations, pricing, blog, contact, legal
@@ -141,23 +175,19 @@ never replaces server-side validation. Validation errors may be returned as `{ m
 
 ## SEO
 
-- Prerendered HTML for every public page (106 routes); unknown slugs are server-rendered with a real **404**.
-- Unique title/description, canonical URL, Open Graph & Twitter tags per page; trainer-editable overrides.
-- JSON-LD: Organization (+ LocalBusiness when an address is configured), WebSite, Person, Service, Course
-  (programs), Article, HowTo (exercise steps), OfferCatalog (pricing), BreadcrumbList. No ratings or reviews are
-  emitted, and FAQPage markup is intentionally omitted (Google restricts FAQ rich results to government/health sites).
-- `/sitemap.xml` and `/robots.txt` are generated by the server from the content data.
-- Friendly aliases (`/coaching`, `/plans`, `/anatomy`, …) redirect to canonical URLs.
+- All 104 public pages are prerendered, each with its own title, description, canonical URL and share tags.
+- JSON-LD: Organization (and LocalBusiness once an address is set), WebSite, Person, Service, Course (programs),
+  Article, HowTo (exercise steps), OfferCatalog (pricing) and BreadcrumbList. No ratings or reviews.
+- `sitemap.xml` and `robots.txt` are generated from the same data as the pages.
+- Login, dashboard and admin are excluded from search engines.
 
-## Accessibility & performance
+## Accessibility and performance
 
-- Semantic landmarks, one H1 per page, skip links, visible focus rings, labelled forms with linked error
-  messages, keyboard-operable anatomy chart (every muscle is a focusable button plus an equivalent list),
-  `prefers-reduced-motion` respected (animations and view transitions disabled).
-- Lazy-loaded routes, incremental hydration for below-the-fold homepage sections, inlined fonts with
-  `display=swap`, `NgOptimizedImage`, WebP assets, click-to-load video embeds, long-term caching of hashed bundles.
+- Landmarks, one h1 per page, a skip link, visible focus, labelled forms with linked errors, a keyboard-operable
+  muscle chart, and `prefers-reduced-motion` respected.
+- Sections below the first screen hydrate only when they come into view. Photos have a phone and a desktop size,
+  fonts are self-hosted, and videos load on click.
 
 ## Testing
 
-No tests were added, per project instructions. The CLI-generated `tsconfig.spec.json` and `npm test` script are
-unchanged.
+There are no automated tests, by choice. Before a release: run `npm run verify`, build, and check the running site.

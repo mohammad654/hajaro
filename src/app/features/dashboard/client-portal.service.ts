@@ -55,4 +55,7 @@ export class ClientPortal {
   readonly notifications = computed(() => this.notificationStore.forClient(this.userId()));
   readonly unreadCount = computed(() => this.notifications().filter((n) => !n.read).length);
   readonly appointments = computed(() => this.bookingStore.forClient(this.userId()));
+  readonly upcomingAppointments = computed(() =>
+    this.bookingStore.upcomingForClient(this.userId()),
+  );
 }

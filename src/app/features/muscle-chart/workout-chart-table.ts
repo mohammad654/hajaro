@@ -30,11 +30,11 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
                 <button
                   type="button"
                   class="muscle-btn"
+                  [attr.aria-pressed]="row.muscleId === selected()"
                   (click)="muscleSelect.emit(row.muscleId)"
-                  i18n-aria-label
-                  aria-label="Show {{ row.muscleGroup }} on the anatomy chart"
                 >
                   <span class="swatch" aria-hidden="true"></span>{{ row.muscleGroup }}
+                  <span class="visually-hidden" i18n>(show on the chart)</span>
                 </button>
               </th>
               <td>

@@ -7,9 +7,11 @@ import {
   Injector,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LocalePathPipe } from '../../../core/i18n/current-locale';
 import { EntityStore } from '../../../core/data-access/entity-store';
 import { Entity } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
+import { confirmAction } from '../../../shared/ui/confirm';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Paginator } from '../../../shared/ui/paginator';
 import { NotFoundContent } from '../../../shared/ui/not-found-content';
@@ -18,7 +20,7 @@ import { findResource } from '../resources/resource.registry';
 
 @Component({
   selector: 'app-resource-list-page',
-  imports: [RouterLink, Icon, Paginator, NotFoundContent],
+  imports: [LocalePathPipe, RouterLink, Icon, Paginator, NotFoundContent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (config(); as cfg) {
@@ -54,7 +56,7 @@ import { findResource } from '../resources/resource.registry';
               [value]="s.filter()"
               (change)="s.filter.set(readValue($event))"
             >
-              <option value="">All {{ f.label.toLowerCase() }}</option>
+              <option value="">{{ f.allLabel }}</option>
               @for (o of f.options; track o.value) {
                 <option [value]="o.value">{{ o.label }}</option>
               }
@@ -89,7 +91,7 @@ import { findResource } from '../resources/resource.registry';
                 @for (item of s.visible(); track item.id) {
                   <tr>
                     @for (col of cfg.columns; track col.label; let first = $first) {
-                      <td>
+                      <td [class.nowrap]="col.nowrap">
                         @if (first) {
                           <a [routerLink]="editLink(item.id)" class="row-link">{{
                             col.value(item)
@@ -109,9 +111,9 @@ import { findResource } from '../resources/resource.registry';
                       @if (cfg.publicUrl?.(item); as url) {
                         <a
                           class="btn btn--ghost btn--sm"
-                          [routerLink]="url"
+                          [routerLink]="url | localePath"
                           target="_blank"
-                          [attr.aria-label]="'View on website'"
+                          aria-label="View on website"
                           ><app-icon name="eye" [size]="16"
                         /></a>
                       }
@@ -157,6 +159,16 @@ import { findResource } from '../resources/resource.registry';
   `,
   styleUrl: '../../dashboard/pages/dashboard-pages.scss',
   styles: `
+    .table th,
+    .table td {
+      padding-inline: var(--sp-3);
+    }
+    .table td:first-child {
+      min-width: 9rem;
+    }
+    .nowrap {
+      white-space: nowrap;
+    }
     .row-link {
       color: var(--c-text);
       font-weight: var(--fw-semibold);
@@ -198,11 +210,7 @@ export class ResourceListPage {
   protected remove(item: Entity): void {
     const cfg = this.config();
     const label = cfg?.columns[0]?.value(item) ?? item.id;
-    if (
-      typeof window !== 'undefined' &&
-      !window.confirm(`Delete “${label}”? This cannot be undone.`)
-    )
-      return;
+    if (!confirmAction(`Delete “${label}”? This cannot be undone.`)) return;
     this.store()
       ?.remove(item.id)
       .subscribe({

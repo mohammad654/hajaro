@@ -10,9 +10,11 @@ import { AppEnvironment } from './environment.model';
  */
 export const environment: AppEnvironment = {
   production: true,
-  siteUrl: 'https://www.example.com',
+  /** CHANGE when the site moves to its own domain, e.g. 'https://www.hajaro.nl' (see README). */
+  siteUrl: 'https://mohammad654.github.io/hajaro',
   apiBaseUrl: '/api',
-  contactEndpoint: '/api/contact',
+  /** GitHub Pages has no server. Set to '/api/contact' on a Node host with SMTP settings. */
+  contactEndpoint: '',
   useMockApi: true,
   /** Bump when seed data changes shape so stale browser copies are discarded. */
   dataVersion: 1,

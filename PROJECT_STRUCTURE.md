@@ -5,24 +5,22 @@ Put this file in the project root. Tell the AI at the start of every session:
 
 ---
 
-## 1. Current phase: PHASE 1, ENGLISH LAYOUT ONLY
+## 1. Current phase: LIVE, ENGLISH ONLY
 
-Focus on one thing: building a good-looking, responsive layout, in English.
+Phases 1, 2, 4 and 5 are done (see section 8). The site is live in English on GitHub Pages.
 
 **Do:**
-- Build and adjust layout, spacing, sections, grid, responsive behaviour and visual style.
-- Use the current colours, fonts and look. Do not change the palette.
-- Write visible text in English only, in the EN translation file.
+- Keep the current colours, fonts and look. Do not change the palette.
+- Write visible text in English, with `i18n` or `$localize` markers.
 - Keep all pages and routes.
+- Run `npm run verify` before every commit. Publish with `bash deploy-hajaro.sh`.
 
 **Do not (yet):**
-- No tests, no builds, no dev server, no Lighthouse, no browser.
-- No clean-code or SOLID refactoring, no removing duplication. Messy but working is fine for now.
 - No Dutch. Do not touch the NL translation file.
-- No SEO work (titles, meta, hreflang, schema, sitemap).
-- No new dependencies.
+- No tests.
+- No new dependencies without asking.
 
-If a task needs something from a later phase, do the minimum for the layout and add one line to "Deferred list" (section 6).
+If a task needs something from a later phase, do the minimum and add one line to "Deferred list" (section 6).
 
 ---
 
@@ -94,8 +92,10 @@ src
 ├── locale
 ├── server
 └── styles
-images/   site photos (WebP, sized to their use), published at images/home/
-public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
+images/   site photos (WebP: <name>-large.webp for wide screens, <name>.webp for phones), published at images/home/
+public/   fonts/, icons/, images/anatomy/, images/og/ (share images), manifest.webmanifest
+scripts/  i18n.mjs, check-images.mjs, export-static.mjs (finishes the GitHub Pages build)
+hajaro.svg   original logo artwork; the site draws it in src/app/shared/ui/logo.ts
 ```
 
 ### Key locations (fill in)
@@ -104,7 +104,7 @@ public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 | Routes | `src/app/app.routes.ts` |
 | Global styles and tokens | `src/styles/` (`_tokens` with every token and the breakpoints, `_mixins`, `_components`, `_layout`, `_typography`) |
 | EN translations | source text in templates (`i18n`) and `$localize`; extracted to `src/locale/messages.xlf` |
-| NL translations (do not touch in Phase 1) | `src/locale/messages.nl.xlf` |
+| NL translations (do not touch until Dutch returns) | `src/locale/messages.nl.xlf` |
 | Header / nav | `src/app/core/layout/site-header/`, links in `src/app/core/config/navigation.config.ts` |
 | Footer | `src/app/core/layout/site-footer/` |
 | Home page | `src/app/features/home/` (`sections/`, `home.content.ts`) |
@@ -122,13 +122,13 @@ public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 | Service detail | `/services/:slug` | `src/app/features/services/service-detail-page.ts` | Details, summary sidebar, related programs, CTA |
 | Programs | `/programs` | `src/app/features/programs/programs-page.ts` | Filters, program cards, CTA |
 | Program detail | `/programs/:slug` | `src/app/features/programs/program-detail-page.ts` | Overview, schedule, sidebar, related, CTA |
-| Exercises | `/exercises` | `src/app/features/exercises/exercise-library-page.ts` | Search, filters, exercise cards |
+| Exercises | `/exercises` | `src/app/features/exercises/exercise-library-page.ts` | Search, filters, exercise cards, linked index of all exercises |
 | Exercise detail | `/exercises/:slug` | `src/app/features/exercises/exercise-detail-page.ts` | Technique, muscles sidebar, related |
 | Muscle chart | `/muscle-chart` | `src/app/features/muscle-chart/muscle-chart-page.ts` | Explorer, workout chart, splits, overview, CTA |
 | Workout planner | `/workout-planner` | `src/app/features/planner/workout-planner-page.ts` | Planner tool |
 | Nutrition | `/nutrition` | `src/app/features/nutrition/nutrition-page.ts` | Topics, articles, CTA |
 | Calculators | `/nutrition/calculators` | `src/app/features/nutrition/calculators-page.ts` | Calculator tool, CTA |
-| Transformations | `/transformations` | `src/app/features/transformations/transformations-page.ts` | Client stories, quotes, consent, CTA |
+| Results | `/results` (`/transformations` in code) | `src/app/features/transformations/transformations-page.ts` | Client stories, quotes, consent, CTA |
 | Pricing | `/pricing` | `src/app/features/pricing/pricing-page.ts` | Packages, comparison, FAQ, CTA |
 | Blog | `/blog`, `/blog/category/:category` | `src/app/features/blog/blog-page.ts` | Categories, article cards, CTA |
 | Article | `/blog/:slug` | `src/app/features/blog/article-page.ts` | Article, related, CTA |
@@ -140,6 +140,7 @@ public/   fonts/, icons/, images/anatomy/, images/og/, manifest.webmanifest
 ### Image tracker
 
 Files are in `images/`, published at `images/home/`; display photos are listed in `src/app/core/data/photos.data.ts`.
+The table gives the phone file; most photos also have a `-large.webp`. How to add a photo: see README.md.
 
 | Page | Spot | File | Status |
 |---|---|---|---|
@@ -153,7 +154,7 @@ Files are in `images/`, published at `images/home/`; display photos are listed i
 | Blog | Top (background) | `dumbbells-apples-clipboard-flat-lay.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | Blog + article | Progressive overload | `u_pcjeppoe5t-bodybuilder-8017875.webp` (top crop) | placed |
 | Blog + article | Squat technique | `layers-sketch-4801606.webp` | placed |
-| Blog + article | Fat loss | `front-view-young-female-sport-outfit-measuring-her-sizes-waist_140725-85472.avif` (top crop) | placed, low resolution |
+| Blog + article | Fat loss | `waist-measuring-tape.webp` | placed, low resolution |
 | Blog + article | Training consistency | `hansuan_fabregas-ai-generated-8706772.webp` | placed |
 | Blog + article | Sleep and recovery | `man-sleeping-dark-bedroom.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
 | Blog + article | Creatine | `supplement-powder-scoop.webp` (Pexels, see `IMAGE_CREDITS.md`) | stock |
@@ -189,7 +190,7 @@ Unused source files (infographics, silhouettes, logos, PDFs, watermarked images)
 
 ---
 
-## 5. Layout spec (Phase 1 target, English)
+## 5. Layout spec
 
 **Look:** keep the current colours and fonts. Strong, clean, gym and bodybuilding feel. Clear hierarchy, generous spacing, large readable headings, real photos of the trainer and exercises.
 
@@ -222,27 +223,26 @@ Everything else lives on its own page.
 
 ## 6. Deferred list (the AI appends here, one line each)
 
-Things noticed during Phase 1 that belong to a later phase. Do not do them now.
+Things that belong to a later phase. Do not do them now.
 
 - Missing image: homepage trainer teaser shows a stock demo photo (`luissantos2020-fitness-5991125.webp`); replace it with a well-lit portrait or half-body photo of the real trainer (4:5) before launch.
 - Review before launch: the homepage Online Coaching card uses a stand-in sit-up photo (`sit-ups-gym-floor.webp`, 678 px wide, licence unknown); a client checking in on a phone or laptop (4:3) would fit better.
 - Review before launch: the Personal Bodybuilding Coaching card uses an AI-generated photo (`useche360-ai-generated-8757611.webp`).
 - Review before launch: the muscles preview photo `gomateyfitness-woman-9400023.webp` looks AI-generated.
 - Review before launch: hero slide 2 uses an AI-generated photo (`johan_benitez99co-ai-generated-9372728.webp`).
-- Phase 3: run `npm run i18n` and add Dutch targets for the new homepage image alt texts and hero carousel text.
 - Re-enable Dutch: add 'nl' to the language config, restore the switcher, sync NL file.
 - Missing image: About, trainer photo shows the same stock demo photo as the homepage teaser; set `trainerPhotoUrl` to a real portrait of the trainer (4:5) before launch.
 - Missing image: Services, top area shows a reused dumbbell photo; the coach working with a client (3:2) would fit better.
 - Missing image: Transformations, cards need real client before and after photos, published with consent (3:4).
 - Missing image: exercise detail pages need a demonstration photo per exercise (3:2); only Dumbbell Curl has one.
 - Review before launch: blog photos `hansuan_fabregas-ai-generated-8706772.webp` (AI-generated) and `u_pcjeppoe5t-bodybuilder-8017875.webp` (looks AI-generated).
-- Review before launch: confirm the licence of the fat-loss photo (`front-view-…_140725-85472.avif`, stock-site name) and replace it with a larger version; it is 626 px wide.
-- Phase 3: run `npm run i18n` and add Dutch targets for the new page hero and blog image alt texts.
-- Phase 4: blog display photos live in `article-card.ts`, not in `featuredImageUrl`, because `SeoService.absoluteUrl` breaks base-relative paths; fix that, then use them in article schema and social images.
+- Review before launch: confirm the licence of the fat-loss photo (`waist-measuring-tape.webp`, its original name looked like a Freepik file) and replace it with a larger version; it is 626 px wide.
 - Review before launch: confirm the licence of `dumbbell-curl.webp` and `torso-black-and-white.webp` (no source in the file name) and replace them with larger versions.
-- Phase 3: run `npm run i18n` and add Dutch targets for the new exercise, muscle chart and login image alt texts.
-- Phase 3: run `npm run i18n` and add Dutch targets for the senior-pass strings: muscles preview sentence, About reason icons (no text), protein photo alt text, field error default label "This field".
+- Phase 3: run `npm run i18n` and add Dutch targets for every new or changed English string, including the launch pass of 2026-12-19 (contact form, privacy text, planner, calculators, exercise index, Results page).
 - Phase 3: check that the desktop nav still fits at 1024 px with the longer Dutch labels (link padding is tighter below 1440 px).
+- Launch: own domain, email address, real trainer photo and biography, real prices, legal review (see README "Before launch").
+- Backend: clients cannot sign in yet. The packages mention a client dashboard, which exists only as a demo.
+- Phase 3: Dutch URLs redirect only on a Node host, not on GitHub Pages.
 
 ---
 
@@ -324,6 +324,7 @@ Format: `YYYY-MM-DD | task | files`
 - 2026-12-07 | Code: content in typed data files (`core/data/photos.data.ts`, `coaching-steps.data.ts`, feature `*.content.ts`); no `$any()` or helper calls in public templates; analytics behind the `Analytics` token; `layout/` moved to `core/layout`; NotFoundContent and WorkoutDayTable moved to `shared/ui`; takeUntilDestroyed on public-page requests | `src/app/**`
 - 2026-12-07 | Cleanup and performance: 47 unused images deleted and the angular.json ignore list removed; 20 photos converted to sized WebP (11 MB → 1.3 MB); more sections hydrate on viewport; transform-only progress bar, skeleton and anatomy pulse | `images/`, `angular.json`, `IMAGE_CREDITS.md`, `src/app/**`
 - 2026-12-19 | Phone and WhatsApp number, Instagram, TikTok and Facebook links added; profile icons are one shared `SocialLinks` component in the footer and the contact page's Direct contact card; Facebook icon; `tel:` links drop the spaces | `src/app/core/config/site.config.ts`, `src/app/shared/ui/{social-links (new),contact-details,whatsapp-button,icon/icons}.ts`, `src/app/core/layout/site-footer/*`, `src/app/features/contact/contact-page.ts`
+- 2026-12-19 | Launch pass over the whole app: GitHub Pages export (sitemap, robots, 404, direct page URLs), contact form through WhatsApp, correct canonical URLs and share images, two photo sizes, layout fixes on every page, accessibility, demo dates relative to today, new deploy script, outdated reports removed | `scripts/{export-static,check-images}.mjs`, `src/app/core/{contact,seo,config}/`, `src/app/shared/ui/step-cards.ts`, `src/app/features/exercises/exercise-index.ts`, `src/legacy-redirects.ts`, `src/server.ts`, `images/`, `deploy-hajaro.sh`, `README.md`
 
 ---
 
@@ -331,11 +332,11 @@ Format: `YYYY-MM-DD | task | files`
 
 | Phase | Focus | Status |
 |---|---|---|
-| 1 | English layout and visual style | **Current** |
-| 2 | Clean code, SOLID, remove duplication and dead code | **Current** (runs together with the senior layout pass) |
+| 1 | English layout and visual style | Done |
+| 2 | Clean code, SOLID, remove duplication and dead code | Done 2026-12-19 |
 | 3 | Dutch version (sync with the Deferred list) | Later |
-| 4 | SEO: titles, meta, hreflang, schema, sitemap, humanized text (files 01 and 02) | Later |
-| 5 | Performance and accessibility pass | Later |
+| 4 | SEO: titles, meta, schema, sitemap | Done for English 2026-12-19; hreflang returns with Dutch |
+| 5 | Performance and accessibility pass | Done 2026-12-19 |
 | 6 | Testing (by me) | Later |
 
 When I say "start Phase N", switch to that phase, update the status table, and follow that phase's rules.

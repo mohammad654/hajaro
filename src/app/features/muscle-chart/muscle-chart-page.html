@@ -1,8 +1,6 @@
 <app-page-hero
-  i18n-eyebrow
-  eyebrow="Interactive anatomy"
-  i18n-title
-  title="Full body muscle chart"
+  i18n-heading
+  heading="Full body muscle chart"
   i18n-lead
   lead="Tap any muscle to see what it does, how to train it, which exercises work it best, suggested sets and reps, and the mistakes to avoid."
   [breadcrumbs]="breadcrumbs"
@@ -10,22 +8,30 @@
 
 <section app-section tight i18n-aria-label aria-label="Interactive muscle anatomy chart">
   <div class="chart-layout">
-    <div class="chart-layout__explorer">
-      <app-anatomy-explorer
-        [selected]="selectedId()"
-        [(view)]="view"
-        (muscleSelect)="select($event)"
-      />
-    </div>
+    <app-anatomy-explorer
+      class="chart-layout__figure"
+      [selected]="selectedId()"
+      [(view)]="view"
+      (muscleSelect)="select($event)"
+    />
+    <app-muscle-list
+      class="chart-layout__list"
+      [selected]="selectedId()"
+      (muscleSelect)="select($event)"
+    />
 
-    <div #detail class="chart-layout__detail" aria-live="polite">
+    <p class="visually-hidden" aria-live="polite">
+      @if (selectedMuscle(); as muscle) {
+        <ng-container i18n>{{ muscle.name }}: details are shown below the list.</ng-container>
+      }
+    </p>
+    <div #detail class="chart-layout__detail">
       @if (selectedMuscle(); as muscle) {
         <app-muscle-detail-panel [muscle]="muscle" />
       } @else {
         <div class="intro card">
           <div>
-            <p class="eyebrow" i18n>How to use the chart</p>
-            <h2 i18n>Explore your muscles</h2>
+            <h2 i18n>How to use the chart</h2>
             <ol class="numbered-list">
               <li i18n>Tap a muscle on the body, or pick one from the list.</li>
               <li i18n>
@@ -51,8 +57,7 @@
             alt="Muscular chest, abs and arm in black and white"
             ratio="4 / 5"
             position="45% center"
-            [priority]="true"
-            sizes="(min-width: 768px) 20vw, 60vw"
+            sizes="20vw"
           />
         </div>
       }
@@ -61,13 +66,7 @@
 </section>
 
 <section app-section alt aria-labelledby="chart-title" id="workout-chart">
-  <app-section-heading
-    i18n-eyebrow
-    eyebrow="Workout chart"
-    i18n-title
-    title="Full body workout chart"
-    headingId="chart-title"
-  >
+  <app-section-heading i18n-heading heading="Full body workout chart" headingId="chart-title">
     <p i18n>
       One proven exercise for every major muscle group. Select a muscle group to highlight it on the
       anatomy chart.
@@ -99,8 +98,8 @@
   <app-section-heading
     i18n-eyebrow
     eyebrow="Workout splits"
-    i18n-title
-    title="Choose how to organise your training week"
+    i18n-heading
+    heading="Choose how to organise your training week"
     headingId="splits-title"
   >
     <p i18n>
@@ -123,7 +122,7 @@
           height="1200"
           i18n-alt
           alt="Seven anatomy illustrations highlighting the abs, quads, glutes, triceps, biceps, back and chest"
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 768px) 50vw, 100vw"
         />
         <figcaption class="text-small text-muted" i18n>
           The major muscle groups at a glance.
@@ -152,8 +151,8 @@
   <app-cta-section
     i18n-eyebrow
     eyebrow="Made for you"
-    i18n-title
-    title="Want a chart written for your body?"
+    i18n-heading
+    heading="Want a chart written for your body?"
     i18n-text
     text="I write a workout chart around your goal, experience, recovery and equipment, and update it as you progress."
   />

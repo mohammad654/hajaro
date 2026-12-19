@@ -9,6 +9,7 @@ import {
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { SITE_CONFIG } from '../../../core/config/site.config';
+import { whatsappHref } from '../../../core/contact/whatsapp';
 import { ClientStore, SessionStore } from '../../../core/data-access/portal.stores';
 import { ToastService } from '../../../core/services/toast.service';
 import { FieldError } from '../../../shared/forms/field-error';
@@ -79,7 +80,7 @@ import { ClientPortal } from '../client-portal.service';
       </p>
       <div class="cluster">
         <button type="button" class="btn" (click)="exportData()">Download my data (JSON)</button>
-        <a class="btn btn--danger" [href]="deletionMailto">Request account deletion</a>
+        <a class="btn btn--danger" [href]="deletionHref">Request account deletion</a>
       </div>
     </section>
   `,
@@ -93,7 +94,10 @@ export class ProfilePage {
   private readonly document = inject(DOCUMENT);
   protected readonly portal = inject(ClientPortal);
   protected readonly saving = signal(false);
-  protected readonly deletionMailto = `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent('Account deletion request')}`;
+  /** By email when there is an address, otherwise by WhatsApp. */
+  protected readonly deletionHref = SITE_CONFIG.contact.email
+    ? `mailto:${SITE_CONFIG.contact.email}?subject=${encodeURIComponent('Account deletion request')}`
+    : whatsappHref('Hi Hajaro, please delete my account and my personal data.');
 
   protected readonly form = this.fb.group({
     name: this.fb.control('', [Validators.required, Validators.maxLength(80)]),

@@ -17,7 +17,8 @@ export function validationMessage(errors: ValidationErrors | null, label: string
   if (errors['max']) return $localize`${label}:FIELD: can be at most ${errors['max'].max}:MAX:.`;
   if (errors['pattern']) return $localize`${label}:FIELD: is not in the right format.`;
   if (errors['phone']) return $localize`Enter a valid phone number, for example +31 6 12345678.`;
-  if (errors['url']) return $localize`Enter a valid link that starts with https://.`;
+  if (errors['url'])
+    return $localize`Enter a link that starts with https://, or a file path that starts with images/.`;
   if (errors['slug']) return $localize`Use lowercase letters, numbers and hyphens only.`;
   if (errors['server']) return String(errors['server']);
   return $localize`${label}:FIELD: is not valid.`;
@@ -35,11 +36,11 @@ export const slugValidator: ValidatorFn = (control: AbstractControl) => {
   return !value || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value) ? null : { slug: true };
 };
 
-/** Optional https URL (or site-relative path starting with "/"). */
+/** Optional https URL, or a file of the site itself: relative, so it also works under a sub-path. */
 export const urlValidator: ValidatorFn = (control: AbstractControl) => {
   const value = String(control.value ?? '').trim();
   if (!value) return null;
-  if (value.startsWith('/') && !value.startsWith('//')) return null;
+  if (/^images\/\S+$/.test(value)) return null;
   try {
     return new URL(value).protocol === 'https:' ? null : { url: true };
   } catch {

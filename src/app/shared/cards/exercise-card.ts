@@ -33,9 +33,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
           }}</a>
         </h3>
         <p class="text-small text-muted">{{ musclesLabel() }}</p>
-        <p class="ex-card__prescription" i18n>
-          {{ exercise().recommendedSets }} sets · {{ exercise().recommendedReps }} reps
-        </p>
+        <p class="ex-card__prescription">{{ prescription() }}</p>
       </div>
     </article>
   `,
@@ -63,8 +61,6 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       margin-top: var(--sp-2);
       font-size: var(--fs-xs);
       font-weight: var(--fw-semibold);
-      letter-spacing: var(--tracking);
-      text-transform: uppercase;
       color: var(--c-accent);
     }
   `,
@@ -78,6 +74,13 @@ export class ExerciseCard {
   protected readonly view = computed(() =>
     preferredView(this.exercise().primaryMuscles, this.muscles),
   );
+  /** "3 × 8–12 reps". Timed and cardio work names its own unit: "1 × 20–45 minutes". */
+  protected readonly prescription = computed(() => {
+    const { recommendedSets: sets, recommendedReps: reps } = this.exercise();
+    return /^[\d–]+$/.test(reps)
+      ? $localize`${sets}:SETS: × ${reps}:REPS: reps`
+      : `${sets} × ${reps}`;
+  });
   protected readonly musclesLabel = computed(() =>
     this.exercise()
       .primaryMuscles.map((id) => this.muscles.get(id)?.name ?? id)

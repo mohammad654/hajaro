@@ -10,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 import { WorkoutDay } from '../../../core/models';
 import { BrowserStorage } from '../../../core/services/browser-storage.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { LocalePathPipe } from '../../../core/i18n/current-locale';
 import { Icon } from '../../../shared/ui/icon/icon';
 import {
   activeSessionKey,
@@ -23,7 +24,7 @@ import { ClientPortal } from '../client-portal.service';
 /** The client's assigned weekly schedule with per-day exercise prescriptions. */
 @Component({
   selector: 'app-training-page',
-  imports: [RouterLink, Icon, WorkoutDayTable],
+  imports: [LocalePathPipe, RouterLink, Icon, WorkoutDayTable],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="page-head">
@@ -59,7 +60,7 @@ import { ClientPortal } from '../client-portal.service';
         <section class="card" aria-labelledby="day-title">
           <div class="section-row">
             <h2 id="day-title">
-              {{ day.label }} — {{ day.isRestDay ? 'Rest & recovery' : day.focus }}
+              {{ day.label }}: {{ day.isRestDay ? 'rest and recovery' : day.focus }}
             </h2>
             @if (!day.isRestDay) {
               <button type="button" class="btn btn--primary" (click)="startDay()">
@@ -69,7 +70,7 @@ import { ClientPortal } from '../client-portal.service';
           </div>
           @if (day.isRestDay) {
             <p class="text-muted">
-              {{ day.focus }}. Recovery is when adaptation happens — walk, stretch, sleep well and
+              {{ day.focus }}. Your body adapts while it recovers, so walk, stretch, sleep well and
               hit your nutrition targets.
             </p>
           } @else {
@@ -106,7 +107,7 @@ import { ClientPortal } from '../client-portal.service';
         <h2>Your plan is being prepared</h2>
         <p>
           Your coach will assign your program shortly. Meanwhile, explore the
-          <a routerLink="/programs">program library</a>.
+          <a [routerLink]="'/programs' | localePath">program library</a>.
         </p>
       </div>
     }
@@ -127,6 +128,7 @@ import { ClientPortal } from '../client-portal.service';
       align-items: flex-start;
       gap: var(--sp-1);
       width: 100%;
+      height: 100%;
       min-height: 5.75rem;
       padding: var(--sp-3);
       border: var(--border);
@@ -142,6 +144,10 @@ import { ClientPortal } from '../client-portal.service';
     .week__btn[aria-pressed='true'] {
       border-color: var(--c-accent);
       background: var(--c-accent-soft);
+
+      .week__label {
+        color: var(--c-text-muted);
+      }
     }
     .week__label {
       font-size: var(--fs-xs);
@@ -182,9 +188,9 @@ export class TrainingPage {
     if (!day || day.isRestDay || !ownerId) return;
     const key = activeSessionKey(ownerId);
     if (this.storage.read(key)) {
-      this.toast.info('You already have a workout in progress — finish or discard it first.');
+      this.toast.info('You already have a workout in progress. Finish or discard it first.');
     } else {
-      const routine = createRoutine(ownerId, `${day.label} — ${day.focus}`, exercisesFromDay(day));
+      const routine = createRoutine(ownerId, `${day.label}: ${day.focus}`, exercisesFromDay(day));
       this.storage.write(key, startSession(ownerId, routine));
     }
     void this.router.navigate(['/dashboard/workouts']);

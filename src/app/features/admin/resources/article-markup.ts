@@ -75,14 +75,3 @@ export function markupToBlocks(markup: string): ArticleBlock[] {
   }
   return blocks;
 }
-
-const WORDS_PER_MINUTE = 220;
-
-export function readingMinutes(blocks: readonly ArticleBlock[]): number {
-  const words = blocks
-    .map((b) => ('text' in b ? b.text : 'items' in b ? b.items.join(' ') : ''))
-    .join(' ')
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
-}

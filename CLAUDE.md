@@ -5,11 +5,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Hajaro Coaching: bodybuilding coaching site + client/coach platform. Angular 22 (standalone components, signals,
 zoneless, SSR + prerendering), built for two languages: Dutch (source of truth for visitors) and English.
 
-## Current phase: English-only layout
+## Current phase: live, English only
 
 `PROJECT_STRUCTURE.md` holds the active phase, its working rules, the Deferred list and the Change log. Read it
-first and log each task there. In Phase 1, unless the task says otherwise: no tests, builds, dev server, SEO work
-or new dependencies, and no changes to Dutch files.
+first and log each task there. Unless the task says otherwise: no tests, no new dependencies, and no changes to
+Dutch files.
 
 Dutch is switched off for now. `ENABLED_LANGUAGES` in `core/i18n/locales.ts` is `['en']`, so English is served at
 the site root, the production build has `localize: false`, and the server temporarily redirects Dutch and `/en`
@@ -20,22 +20,25 @@ URLs to the English page. The comment in `locales.ts` lists what to restore in `
 ```bash
 npm start              # dev server → http://localhost:4200/ (English while Dutch is off)
 npm run start:en       # same build on :4201 while Dutch is off (start:all runs both)
-npm run build          # production build + prerendering → dist/hajaro
+npm run build          # production build + prerendering for a Node host → dist/hajaro
+npm run build:pages    # the same for GitHub Pages: base href /hajaro/ + scripts/export-static.mjs
 npm run serve:ssr:hajaro   # serve the production build (Express) → http://localhost:4000
-npm run verify         # typecheck + format:check + i18n:check — run before committing
+npm run verify         # typecheck + format:check + i18n:check + images:check — run before committing
 npm run typecheck      # tsc only
 npm run format:check   # prettier only
-npm run i18n           # extract messages, then REWRITE src/locale/messages.nl.xlf (not during Phase 1)
+npm run i18n           # extract messages, then REWRITE src/locale/messages.nl.xlf (not while Dutch is off)
 npm run i18n:check     # checks Dutch against the last extracted messages.xlf; new strings count only after extraction
 ```
 
-There are no spec files; the project deliberately ships without tests (`npm test` is the untouched CLI default).
-Verification is `npm run verify` plus checking the running app.
+There are no spec files; the project deliberately ships without tests. Verification is `npm run verify` plus a
+production build and checking the running app: `tsc` does not check templates.
 
-`bash deploy-hajaro.sh` publishes to GitHub Pages (https://mohammad654.github.io/hajaro/). It runs `git add .`,
-commits everything as `Deploy: <date>`, pushes `main`, then `ng deploy --base-href=/hajaro/` to `gh-pages`.
-Commit real changes with a proper message first. GitHub Pages is static: the contact form, server redirects and
-the remembered-language redirect do not work there (they need `src/server.ts`).
+`bash deploy-hajaro.sh` publishes the committed `main` branch to GitHub Pages
+(https://mohammad654.github.io/hajaro/): verify, `build:pages`, push `main`, `ng deploy` to `gh-pages`, then wait
+until the new version is live. It stops on uncommitted changes and never commits. GitHub Pages is static, so
+`src/server.ts` (redirects, headers, `/api/contact`) does not run there: `scripts/export-static.mjs` adds the
+sitemap, `robots.txt`, `404.html` and `<page>.html` copies, and the contact form opens WhatsApp because
+`environment.contactEndpoint` is empty.
 
 ## Internationalisation (affects almost every change)
 
@@ -70,7 +73,7 @@ are still required now.
   the localStorage adapter when `environment.useMockApi` is true (default; seeded from `core/data`, bump
   `dataVersion` when seed shape changes) or the REST adapter otherwise. The backend contract is in README.md.
   HTTP errors are normalised to `ApiError` (user-safe, localised messages) by an interceptor. In this demo mode,
-  `/login` offers "Explore as client" and "Explore as coach (admin)".
+  `/login` offers "Explore as client" and "Explore as coach".
 - **State**: signal-based stores per domain in `core/data-access` (one file each for lean lazy chunks); RxJS
   only for async I/O. The client dashboard goes through the `ClientPortal` facade, which scopes data to the
   signed-in user.
@@ -90,8 +93,10 @@ are still required now.
   `--bp-*`); scripts read them with `mediaUp()` (`core/config/breakpoints.ts`). The desktop nav switches at
   1024px. Shared UI patterns: `Section`, `SectionHeading`, `PageHero`, `Backdrop`, `CtaSection`, `FaqList`,
   `ContactDetails`, `SelectFilters`; buttons and cards are the global `.btn` / `.card` classes.
-- **Images**: the root `images/` folder (WebP, sized to how they are shown) is published at `images/home/`
-  through `angular.json` assets; display photos are listed in `core/data/photos.data.ts`.
+- **Images**: the root `images/` folder is published at `images/home/` through `angular.json` assets. Wide photos
+  have two files, `<name>-large.webp` (≤ 1600 px, the one the code names) and `<name>.webp` (≤ 800 px);
+  `core/config/photo-loader.ts` turns them into a `srcset`. Display photos are listed in
+  `core/data/photos.data.ts`, article share images are `public/images/og/<slug>.jpg`. Check: `npm run images:check`.
   The trainer teaser shows a temporary stock photo until `trainerPhotoUrl` is set; see the Deferred list.
 - **Hero carousel**: uses only Bootstrap's carousel script (`bootstrap/js/src/carousel.js`), loaded after render,
   with types in `src/bootstrap-carousel.d.ts`. Its CSS is handwritten in `home-hero.scss`, so no Bootstrap CSS

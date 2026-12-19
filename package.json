@@ -5,8 +5,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:pages": "ng build --base-href=/hajaro/ && node scripts/export-static.mjs",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
     "serve:ssr:hajaro": "node dist/hajaro/server/server.mjs",
     "extract-i18n": "ng extract-i18n",
     "start:all": "ng serve --configuration en & ng serve",
@@ -15,7 +15,8 @@
     "start:en": "ng serve --configuration en",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\" scripts",
-    "verify": "npm run typecheck && npm run format:check && npm run i18n:check"
+    "images:check": "node scripts/check-images.mjs",
+    "verify": "npm run typecheck && npm run format:check && npm run i18n:check && npm run images:check"
   },
   "private": true,
   "packageManager": "npm@11.17.0",

@@ -1,13 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NUTRITION_DISCLAIMER } from '../../../core/data/nutrition.data';
+import { LocalePathPipe } from '../../../core/i18n/current-locale';
 import { ClientPortal } from '../client-portal.service';
 
 const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
 
 @Component({
   selector: 'app-nutrition-targets-page',
-  imports: [RouterLink],
+  imports: [LocalePathPipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="page-head">
@@ -56,7 +57,7 @@ const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
           @if (t.notes) {
             <p class="feedback">{{ t.notes }}</p>
           }
-          <a routerLink="/nutrition" class="link-arrow">Nutrition guide</a>
+          <a [routerLink]="'/nutrition' | localePath" class="link-arrow">Nutrition guide</a>
         </section>
       </div>
     } @else {
@@ -64,7 +65,7 @@ const KCAL_PER_G = { protein: 4, carbs: 4, fat: 9 } as const;
         <h2>Targets coming soon</h2>
         <p>
           Your coach will set your nutrition targets after reviewing your onboarding. Meanwhile, try
-          the <a routerLink="/nutrition/calculators">calculators</a>.
+          the <a [routerLink]="'/nutrition/calculators' | localePath">calculators</a>.
         </p>
       </div>
     }

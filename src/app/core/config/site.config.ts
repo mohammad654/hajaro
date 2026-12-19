@@ -12,13 +12,10 @@ export const SITE_CONFIG = {
   defaultDescription: $localize`Online and in-person bodybuilding coaching with individual training programs, nutrition guidance and weekly check-ins. Build muscle, lose fat and train with structure.`,
   currency: 'EUR',
   contact: {
-    email: 'hello@example.com',
+    /** ADD the real address. While it is empty, the site shows phone and WhatsApp only. */
+    email: '' as string,
     phone: '+31 6 26475941',
-    /**
-     * WhatsApp chat. `number` in international format with country code (e.g. '+49 151 2345678').
-     * The floating chat button, footer and contact-page links are always shown; without a number
-     * WhatsApp makes the visitor pick a contact, so set this before launch.
-     */
+    /** Click-to-chat number in international format with country code (e.g. '+49 151 2345678'). */
     whatsapp: {
       number: '+31 6 26475941',
       /** Pre-filled first message the visitor can edit before sending. */
@@ -44,5 +41,5 @@ export const SITE_CONFIG = {
     { label: 'Facebook', url: 'https://www.facebook.com/share/1KZ9dCt5rp/', icon: 'facebook' },
     { label: 'YouTube', url: '', icon: 'youtube' },
   ],
-  defaultOgImage: '/images/og/og-default.png',
+  defaultOgImage: 'images/og/og-default.png',
 } as const;

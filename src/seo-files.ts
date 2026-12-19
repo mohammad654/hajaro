@@ -1,9 +1,8 @@
 import { environment } from './environments/environment';
-import { ARTICLES } from './app/core/data/articles.data';
+import { publishedArticles, publishedCategories } from './app/core/data/articles.data';
 import { EXERCISES } from './app/core/data/exercises.data';
 import { PROGRAMS } from './app/core/data/programs.data';
 import { SERVICES } from './app/core/data/services.data';
-import { ARTICLE_CATEGORY_LABELS } from './app/core/models';
 import { DEFAULT_LOCALE, SITE_LOCALES, SiteLocale } from './app/core/i18n/locales';
 import { localeUrl } from './app/core/i18n/paths';
 
@@ -36,11 +35,10 @@ const STATIC_ENTRIES: readonly SitemapEntry[] = [
 const escapeXml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const origin = () => environment.siteUrl.replace(/\/$/, '');
+const SITE_URL = environment.siteUrl.replace(/\/$/, '');
 
 /** XML sitemap generated from the same content data the app renders — always in sync. */
 export function buildSitemap(): string {
-  const published = ARTICLES.filter((a) => a.published);
   const entries: SitemapEntry[] = [
     ...STATIC_ENTRIES,
     ...SERVICES.map((s) => ({
@@ -58,20 +56,22 @@ export function buildSitemap(): string {
       priority: 0.6,
       changefreq: 'monthly' as const,
     })),
-    ...published.map((a) => ({
+    ...publishedArticles().map((a) => ({
       path: `/blog/${a.slug}`,
       priority: 0.7,
       changefreq: 'monthly' as const,
       lastmod: a.updatedAt,
     })),
-    ...Object.keys(ARTICLE_CATEGORY_LABELS)
-      .filter((c) => published.some((a) => a.category === c))
-      .map((c) => ({ path: `/blog/category/${c}`, priority: 0.5, changefreq: 'weekly' as const })),
+    ...publishedCategories().map((c) => ({
+      path: `/blog/category/${c}`,
+      priority: 0.5,
+      changefreq: 'weekly' as const,
+    })),
   ];
 
   // Every page exists in every language; each <url> lists all of its translations (hreflang).
   // Entry paths are canonical; each language gets its own translated URL.
-  const href = (locale: SiteLocale, path: string) => escapeXml(origin() + localeUrl(path, locale));
+  const href = (locale: SiteLocale, path: string) => escapeXml(SITE_URL + localeUrl(path, locale));
   const urls = entries
     .flatMap((e) => {
       const alternates = [
@@ -89,15 +89,10 @@ export function buildSitemap(): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
+/**
+ * Nothing is blocked: the sign-in, client and coach areas carry "noindex" instead, which search
+ * engines only see when they may open the page (see app.routes.server.ts).
+ */
 export function buildRobots(): string {
-  return [
-    'User-agent: *',
-    'Allow: /',
-    ...SITE_LOCALES.flatMap((l) =>
-      ['/dashboard', '/admin', '/login'].map((path) => `Disallow: ${localeUrl(path, l)}`),
-    ),
-    '',
-    `Sitemap: ${origin()}/sitemap.xml`,
-    '',
-  ].join('\n');
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 }

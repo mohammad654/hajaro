@@ -1,7 +1,7 @@
 @if (program(); as program) {
   <app-page-hero
     [eyebrow]="eyebrow()"
-    [title]="program.name"
+    [heading]="program.name"
     [lead]="program.tagline"
     [breadcrumbs]="breadcrumbs()"
   >
@@ -181,7 +181,7 @@
   @if (related().length) {
     @defer (hydrate on viewport) {
       <section app-section alt aria-labelledby="related-title">
-        <app-section-heading i18n-title title="Related programs" headingId="related-title" />
+        <app-section-heading i18n-heading heading="Related programs" headingId="related-title" />
         <div class="grid grid--3 reveal-group">
           @for (p of related(); track p.id) {
             <app-program-card [program]="p" />

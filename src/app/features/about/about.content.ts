@@ -1,8 +1,4 @@
 import { TextItem } from '../../core/models';
-import { IconName } from '../../shared/ui/icon/icons';
-
-/** One icon per method step, in order: assess, plan, train, adjust. */
-export const METHOD_ICONS: readonly IconName[] = ['search', 'clipboard', 'dumbbell', 'refresh'];
 
 export const ABOUT_REASONS: readonly TextItem[] = [
   {

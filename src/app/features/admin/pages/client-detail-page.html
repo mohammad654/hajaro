@@ -27,7 +27,7 @@
             <label for="c-status">Status</label>
             <select id="c-status" class="select" formControlName="status">
               @for (s of statuses; track s) {
-                <option [value]="s">{{ s }}</option>
+                <option [value]="s">{{ statusLabels[s] }}</option>
               }
             </select>
           </div>
@@ -47,7 +47,7 @@
           <div class="field span-2">
             <label for="c-program">Assigned program</label>
             <select id="c-program" class="select" formControlName="assignedProgramId">
-              <option value="">— Not assigned —</option>
+              <option value="">Not assigned</option>
               @for (p of programs.all(); track p.id) {
                 <option [value]="p.id">{{ p.name }}</option>
               }

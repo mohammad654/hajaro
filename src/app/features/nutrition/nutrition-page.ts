@@ -26,14 +26,12 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
-      i18n-eyebrow
-      eyebrow="Nutrition"
-      i18n-title
-      title="Food for muscle and performance"
+      i18n-heading
+      heading="Food for muscle and performance"
       i18n-lead
       lead="Clear information about eating to build muscle, lose fat and recover well. No extremes, no gimmicks."
       [breadcrumbs]="breadcrumbs"
-      imageSrc="images/home/meal-prep-chicken-rice-broccoli.webp"
+      imageSrc="images/home/meal-prep-chicken-rice-broccoli-large.webp"
       imagePosition="center 60%"
     >
       <div class="cluster">
@@ -73,8 +71,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       @defer (hydrate on viewport) {
         <section app-section alt aria-labelledby="nutrition-articles">
           <app-section-heading
-            i18n-title
-            title="Articles about food"
+            i18n-heading
+            heading="Articles about food"
             headingId="nutrition-articles"
           />
           <div class="grid grid--3 reveal-group">
@@ -90,8 +88,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       <app-cta-section
         i18n-eyebrow
         eyebrow="Nutrition coaching"
-        i18n-title
-        title="Food that fits your life"
+        i18n-heading
+        heading="Food that fits your life"
         i18n-text
         text="Calorie and macro targets set for you, a practical meal structure, and weekly adjustments based on your progress."
       />

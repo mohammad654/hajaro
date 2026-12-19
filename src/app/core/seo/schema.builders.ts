@@ -1,5 +1,13 @@
 import { SITE_CONFIG } from '../config/site.config';
-import { Article, CoachingPackage, CoachingService, SiteContent, TrainingProgram } from '../models';
+import { articleShareImage } from '../data/photos.data';
+import {
+  ARTICLE_CATEGORY_LABELS,
+  Article,
+  CoachingPackage,
+  CoachingService,
+  SiteContent,
+  TrainingProgram,
+} from '../models';
 
 /**
  * Schema.org builders. Only factual, on-page information is emitted:
@@ -15,7 +23,7 @@ export function organizationSchema(abs: Abs): Record<string, unknown> {
     url: abs('/'),
     logo: abs('/icons/icon-512.png'),
     description: SITE_CONFIG.defaultDescription,
-    email: SITE_CONFIG.contact.email,
+    ...(SITE_CONFIG.contact.email ? { email: SITE_CONFIG.contact.email } : {}),
     ...(SITE_CONFIG.contact.phone ? { telephone: SITE_CONFIG.contact.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),
   };
@@ -134,9 +142,9 @@ export function articleSchema(abs: Abs, article: Article): Record<string, unknow
     author: { '@type': 'Person', name: article.author, url: abs('/about') },
     publisher: { '@id': abs('/#organization') },
     mainEntityOfPage: abs(`/blog/${article.slug}`),
-    articleSection: article.category,
+    articleSection: ARTICLE_CATEGORY_LABELS[article.category],
     keywords: article.tags.join(', '),
-    image: abs(article.featuredImageUrl ?? SITE_CONFIG.defaultOgImage),
+    image: abs(articleShareImage(article) ?? SITE_CONFIG.defaultOgImage),
   };
 }
 

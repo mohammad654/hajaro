@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { BOOKING_STATUS_LABELS } from '../../../core/models';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { WorkoutDayTable } from '../../../shared/ui/workout-day-table';
 import { ClientPortal } from '../client-portal.service';
@@ -45,7 +46,7 @@ import { ClientPortal } from '../client-portal.service';
         </div>
         @if (portal.today(); as today) {
           @if (today.isRestDay) {
-            <p class="text-muted">Rest day — {{ today.focus }}</p>
+            <p class="text-muted">Rest day: {{ today.focus }}</p>
           } @else {
             <p class="text-muted">{{ today.label }} · {{ today.focus }}</p>
             <app-workout-day-table [day]="today" />
@@ -67,12 +68,12 @@ import { ClientPortal } from '../client-portal.service';
       <aside class="stack">
         <section class="card" aria-labelledby="appt-title">
           <h2 id="appt-title" class="h-sm">Next appointment</h2>
-          @if (portal.appointments()[0]; as next) {
+          @if (portal.upcomingAppointments()[0]; as next) {
             <p>
               <strong>{{ next.startsAt | date: 'EEEE d MMM, HH:mm' }}</strong>
             </p>
             <p class="text-small text-muted">
-              {{ next.durationMinutes }} min · {{ next.location }} · {{ next.status }}
+              {{ next.durationMinutes }} min · {{ next.location }} · {{ statusLabels[next.status] }}
             </p>
           } @else {
             <p class="text-small text-muted">No upcoming appointments.</p>
@@ -112,6 +113,7 @@ import { ClientPortal } from '../client-portal.service';
 })
 export class OverviewPage {
   protected readonly portal = inject(ClientPortal);
+  protected readonly statusLabels = BOOKING_STATUS_LABELS;
   protected readonly firstName = computed(
     () => (this.portal.profile()?.name ?? 'Athlete').split(' ')[0],
   );

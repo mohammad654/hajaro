@@ -6,12 +6,16 @@ import { FieldDef, FormRecord } from '../forms/schema-form';
 export interface ColumnDef<T> {
   readonly label: string;
   readonly value: (item: T) => string;
+  /** Keep short values such as dates on one line. */
+  readonly nowrap?: boolean;
   /** Optional badge styling for status-like columns. */
   readonly tone?: (item: T) => 'success' | 'accent' | 'danger' | null;
 }
 
 export interface FilterDef<T> {
   readonly label: string;
+  /** First option: no filter. */
+  readonly allLabel: string;
   readonly options: readonly { value: string; label: string }[];
   readonly matches: (item: T, value: string) => boolean;
 }

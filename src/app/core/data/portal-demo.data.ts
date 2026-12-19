@@ -20,6 +20,15 @@ export const DEMO_USERS: readonly AuthUser[] = [
   { id: 'coach', name: 'Coach (Admin)', email: 'coach@demo.local', role: 'admin' },
 ];
 
+/** Demo dates count from today, so the demo account never looks abandoned. */
+function daysFromNow(days: number, hour = 9): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  date.setHours(hour, 0, 0, 0);
+  return date.toISOString();
+}
+const dayFromNow = (days: number) => daysFromNow(days, 12).slice(0, 10);
+
 export const DEMO_CLIENTS: readonly ClientProfile[] = [
   {
     id: 'client-demo',
@@ -28,7 +37,7 @@ export const DEMO_CLIENTS: readonly ClientProfile[] = [
     status: 'active',
     packageId: 'online-personal-coaching',
     goal: 'Build muscle while staying lean',
-    startDate: '2026-09-01',
+    startDate: dayFromNow(-64),
     assignedProgramId: 'upper-lower-split',
     nutrition: {
       calories: 2650,
@@ -38,7 +47,7 @@ export const DEMO_CLIENTS: readonly ClientProfile[] = [
       waterL: 3,
       notes: 'Keep protein consistent on rest days.',
     },
-    coachNotes: 'Demo record — use this account to explore the client dashboard.',
+    coachNotes: 'Demo record for exploring the client dashboard.',
   },
 ];
 
@@ -46,7 +55,7 @@ export const DEMO_MEASUREMENTS: readonly BodyMeasurement[] = [
   {
     id: 'm-1',
     clientId: 'client-demo',
-    date: '2026-09-01',
+    date: dayFromNow(-64),
     weightKg: 80.4,
     waistCm: 84,
     chestCm: 102,
@@ -56,7 +65,7 @@ export const DEMO_MEASUREMENTS: readonly BodyMeasurement[] = [
   {
     id: 'm-2',
     clientId: 'client-demo',
-    date: '2026-09-29',
+    date: dayFromNow(-36),
     weightKg: 80.9,
     waistCm: 83.5,
     chestCm: 103,
@@ -66,7 +75,7 @@ export const DEMO_MEASUREMENTS: readonly BodyMeasurement[] = [
   {
     id: 'm-3',
     clientId: 'client-demo',
-    date: '2026-10-27',
+    date: dayFromNow(-8),
     weightKg: 81.3,
     waistCm: 83.5,
     chestCm: 103.5,
@@ -79,7 +88,7 @@ export const DEMO_CHECK_INS: readonly CheckIn[] = [
   {
     id: 'c-1',
     clientId: 'client-demo',
-    date: '2026-10-27',
+    date: dayFromNow(-8),
     weightKg: 81.3,
     sleepHours: 7.5,
     energy: 4,
@@ -87,13 +96,13 @@ export const DEMO_CHECK_INS: readonly CheckIn[] = [
     nutritionAdherence: 90,
     notes: 'Strength up on all lower-body lifts. Slight elbow ache on skull crushers.',
     coachFeedback:
-      'Great week. Swapping skull crushers for overhead cable extensions — keep the elbows comfortable.',
-    feedbackAt: '2026-10-28',
+      'Great week. I swapped skull crushers for overhead cable extensions to keep your elbows comfortable.',
+    feedbackAt: dayFromNow(-7),
   },
   {
     id: 'c-2',
     clientId: 'client-demo',
-    date: '2026-11-03',
+    date: dayFromNow(-1),
     weightKg: 81.5,
     sleepHours: 6.5,
     energy: 3,
@@ -109,7 +118,7 @@ export const DEMO_NOTIFICATIONS: readonly ClientNotification[] = [
     clientId: 'client-demo',
     title: 'Program updated',
     body: 'Your Upper B session has a new triceps exercise.',
-    createdAt: '2026-10-28T09:00:00Z',
+    createdAt: daysFromNow(-7),
     read: false,
   },
   {
@@ -117,7 +126,7 @@ export const DEMO_NOTIFICATIONS: readonly ClientNotification[] = [
     clientId: 'client-demo',
     title: 'Check-in reminder',
     body: 'Your weekly check-in is due on Monday.',
-    createdAt: '2026-11-08T08:00:00Z',
+    createdAt: daysFromNow(-3),
     read: true,
   },
 ];
@@ -129,7 +138,7 @@ export const DEMO_BOOKINGS: readonly Booking[] = [
     name: 'Demo Client',
     email: 'client@demo.local',
     type: 'check-in-call',
-    startsAt: '2026-11-20T17:30:00Z',
+    startsAt: daysFromNow(3, 18),
     durationMinutes: 30,
     location: 'Video call',
     status: 'confirmed',

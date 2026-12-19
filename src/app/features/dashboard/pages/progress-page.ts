@@ -13,6 +13,8 @@ import { BodyMeasurement, ProgressPhoto } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { FieldError } from '../../../shared/forms/field-error';
 import { downscaleImage } from '../../../shared/forms/image-downscale';
+import { localDate } from '../../../shared/forms/local-date';
+import { confirmAction } from '../../../shared/ui/confirm';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { TrendChart } from '../../../shared/ui/trend-chart';
 import { ClientPortal } from '../client-portal.service';
@@ -29,6 +31,9 @@ const optionalMeasure = (max: number) =>
   styles: `
     .measure-card {
       margin-top: var(--sp-5);
+    }
+    .table td:first-child {
+      white-space: nowrap;
     }
     .photos {
       display: grid;
@@ -77,7 +82,7 @@ export class ProgressPage {
   protected readonly saving = signal(false);
   protected readonly uploading = signal(false);
   protected readonly photoPose = signal<ProgressPhoto['pose']>('front');
-  protected readonly today = new Date().toISOString().slice(0, 10);
+  protected readonly today = localDate();
 
   protected readonly form = this.fb.group({
     date: this.fb.control(this.today, [Validators.required]),
@@ -94,13 +99,13 @@ export class ProgressPage {
   });
 
   protected readonly weightTrend = computed(() =>
-    [...this.portal.measurements()].reverse().map((m) => ({ label: m.date, value: m.weightKg })),
+    [...this.portal.measurements()].reverse().map((m) => ({ date: m.date, value: m.weightKg })),
   );
   protected readonly waistTrend = computed(() =>
     [...this.portal.measurements()]
       .reverse()
       .filter((m) => m.waistCm)
-      .map((m) => ({ label: m.date, value: m.waistCm! })),
+      .map((m) => ({ date: m.date, value: m.waistCm! })),
   );
 
   protected addMeasurement(): void {
@@ -135,6 +140,7 @@ export class ProgressPage {
   }
 
   protected deleteMeasurement(m: BodyMeasurement): void {
+    if (!confirmAction('Delete this entry? This cannot be undone.')) return;
     this.measurementsStore.remove(m.id).subscribe(() => this.toast.info('Entry deleted.'));
   }
 
@@ -167,6 +173,7 @@ export class ProgressPage {
   }
 
   protected deletePhoto(photo: ProgressPhoto): void {
+    if (!confirmAction('Delete this photo? This cannot be undone.')) return;
     this.photoStore.remove(photo.id).subscribe(() => this.toast.info('Photo deleted.'));
   }
 

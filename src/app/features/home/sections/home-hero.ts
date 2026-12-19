@@ -71,7 +71,7 @@ const HOLD_AREAS = '.hero__controls, .hero__cta';
                   [alt]="slide.alt"
                   fill
                   [priority]="first"
-                  sizes="(min-width: 1024px) 62vw, 100vw"
+                  sizes="(min-width: 1024px) 62vw, 67vw"
                   [style.object-position]="slide.position"
                 />
               </div>
@@ -129,9 +129,9 @@ const HOLD_AREAS = '.hero__controls, .hero__cta';
                   [attr.data-bs-slide-to]="$index"
                   [class.active]="first"
                   [attr.aria-current]="first ? 'true' : null"
-                  aria-label="Go to slide {{ $index + 1 }}"
-                  i18n-aria-label
-                ></button>
+                >
+                  <span class="visually-hidden" i18n>Go to slide {{ $index + 1 }}</span>
+                </button>
               }
             </div>
             <button

@@ -35,19 +35,26 @@ export interface Crumb {
     ol {
       @include list-reset;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 0 var(--sp-2);
+      gap: var(--sp-2);
       margin-bottom: var(--sp-5);
       font-size: var(--fs-xs);
       letter-spacing: var(--tracking);
       text-transform: uppercase;
       color: var(--c-text-subtle);
     }
+    li {
+      white-space: nowrap;
+    }
     li:not(:last-child)::after {
       content: '/';
       margin-left: var(--sp-2);
       opacity: 0.6;
+    }
+    /* A long title is cut off instead of wrapping: the page heading below shows it in full. */
+    li:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     a {
       color: var(--c-text-muted);

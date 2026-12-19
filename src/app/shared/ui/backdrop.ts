@@ -44,7 +44,8 @@ import { NgOptimizedImage } from '@angular/common';
 export class Backdrop {
   readonly src = input.required<string>();
   readonly position = input('center');
-  readonly sizes = input('100vw');
+  /** Phones ask for fewer pixels than the screen has: the photo sits behind a dark scrim. */
+  readonly sizes = input('(min-width: 1024px) 100vw, 60vw');
   /** Only for a page's top image (the likely largest paint). */
   readonly priority = input(false, { transform: booleanAttribute });
 }

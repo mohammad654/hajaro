@@ -133,16 +133,14 @@ export const EXERCISES: readonly Exercise[] = [
       'Squeeze the glutes',
     ],
     recommendedSets: '3',
-    recommendedReps: $localize`8–20 (or elevate the feet / add load to progress)`,
+    recommendedReps: '8–20',
     restSeconds: 90,
     commonMistakes: [
       $localize`Sagging hips`,
       $localize`Half repetitions`,
       $localize`Head poking forward`,
     ],
-    safety: [
-      $localize`Elevate the hands on a bench to make the movement easier while building strength`,
-    ],
+    safety: [$localize`Put the hands on a bench to make it easier, or the feet to make it harder`],
   }),
   def({
     slug: 'chest-dip',

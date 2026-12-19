@@ -3,22 +3,19 @@ import { RouterLink } from '@angular/router';
 import { SERVICE_PHOTOS } from '../../../core/data/photos.data';
 import { ServiceCatalogStore } from '../../../core/data-access/service-catalog.store';
 import { LocalePathPipe } from '../../../core/i18n/current-locale';
-import { Icon } from '../../../shared/ui/icon/icon';
 import { MediaFrame } from '../../../shared/ui/media-frame';
 import { Section } from '../../../shared/ui/section';
 import { SectionHeading } from '../../../shared/ui/section-heading';
 
 @Component({
   selector: 'app-home-services',
-  imports: [LocalePathPipe, RouterLink, Icon, MediaFrame, Section, SectionHeading],
+  imports: [LocalePathPipe, RouterLink, MediaFrame, Section, SectionHeading],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section app-section alt aria-labelledby="services-title">
       <app-section-heading
-        i18n-eyebrow
-        eyebrow="Coaching"
-        i18n-title
-        title="Coaching around your goal"
+        i18n-heading
+        heading="Coaching around your goal"
         headingId="services-title"
       >
         <p i18n>
@@ -38,7 +35,6 @@ import { SectionHeading } from '../../../shared/ui/section-heading';
               ratio="4 / 3"
               sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
             />
-            <span class="icon-tile"><app-icon [name]="item.service.icon" [size]="24" /></span>
             <h3 class="card__title">
               <a class="card__link" [routerLink]="['/services', item.service.slug] | localePath">{{
                 item.service.name

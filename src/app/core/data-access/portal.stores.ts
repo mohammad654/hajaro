@@ -27,6 +27,9 @@ import { EntityStore } from './entity-store';
  */
 const byDateDesc = <T extends { date: string }>(a: T, b: T) => b.date.localeCompare(a.date);
 
+const hasEnded = (b: Booking) =>
+  new Date(b.startsAt).getTime() + b.durationMinutes * 60_000 < Date.now();
+
 @Injectable({ providedIn: 'root' })
 export class ClientStore extends EntityStore<ClientProfile> {
   constructor() {
@@ -94,10 +97,10 @@ export class NotificationStore extends EntityStore<ClientNotification> {
 
 @Injectable({ providedIn: 'root' })
 export class BookingStore extends EntityStore<Booking> {
+  /** Open bookings that have not ended yet, soonest first. */
   readonly upcoming = computed(() =>
     this.all()
-      .filter((b) => b.status !== 'cancelled' && b.status !== 'completed')
-      .slice()
+      .filter((b) => b.status !== 'cancelled' && b.status !== 'completed' && !hasEnded(b))
       .sort((a, b) => a.startsAt.localeCompare(b.startsAt)),
   );
 
@@ -105,7 +108,12 @@ export class BookingStore extends EntityStore<Booking> {
     super('bookings', DEMO_BOOKINGS);
   }
 
+  /** Every booking of this client, including past and cancelled ones. */
   forClient(clientId: string): Booking[] {
+    return this.all().filter((b) => b.clientId === clientId);
+  }
+
+  upcomingForClient(clientId: string): Booking[] {
     return this.upcoming().filter((b) => b.clientId === clientId);
   }
 }

@@ -24,6 +24,7 @@ import { Section } from '../../shared/ui/section';
 import { SectionHeading } from '../../shared/ui/section-heading';
 import { AnatomyExplorer } from './anatomy-explorer';
 import { MuscleDetailPanel } from './muscle-detail-panel';
+import { MuscleList } from './muscle-list';
 import { SplitPrograms } from './split-programs';
 import { WorkoutChartTable } from './workout-chart-table';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
@@ -38,6 +39,7 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     PageHero,
     AnatomyExplorer,
     MuscleDetailPanel,
+    MuscleList,
     WorkoutChartTable,
     SplitPrograms,
     CtaSection,

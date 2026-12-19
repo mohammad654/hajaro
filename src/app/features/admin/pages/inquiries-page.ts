@@ -2,19 +2,22 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { newId } from '../../../core/api/entity-repository';
+import { AuthService } from '../../../core/auth/auth.service';
 import { BookingStore, InquiryStore } from '../../../core/data-access/portal.stores';
 import {
   COACHING_TYPE_LABELS,
   EXPERIENCE_LABELS,
+  INQUIRY_STATUS_LABELS,
   Inquiry,
   InquiryStatus,
 } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
+import { confirmAction } from '../../../shared/ui/confirm';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Paginator } from '../../../shared/ui/paginator';
 import { createListState } from '../list-state';
 
-const STATUSES: readonly InquiryStatus[] = ['new', 'contacted', 'booked', 'closed'];
+const STATUSES = Object.keys(INQUIRY_STATUS_LABELS) as InquiryStatus[];
 const CONSULTATION_MINUTES = 20;
 
 @Component({
@@ -25,7 +28,12 @@ const CONSULTATION_MINUTES = 20;
     <header class="page-head">
       <p class="eyebrow">Leads</p>
       <h1>Consultation requests</h1>
-      <p class="text-muted">Enquiries from the contact form. Update the status as you follow up.</p>
+      <p class="text-muted">
+        Update the status as you follow up.
+        @if (isDemoMode) {
+          In demo mode, messages from the contact form are not listed here.
+        }
+      </p>
     </header>
 
     <div class="toolbar" role="search">
@@ -47,7 +55,7 @@ const CONSULTATION_MINUTES = 20;
       >
         <option value="">All statuses</option>
         @for (s of statuses; track s) {
-          <option [value]="s">{{ s }}</option>
+          <option [value]="s">{{ statusLabels[s] }}</option>
         }
       </select>
     </div>
@@ -61,7 +69,7 @@ const CONSULTATION_MINUTES = 20;
                 <div>
                   <strong>{{ i.name }}</strong>
                   <p class="text-small text-muted">
-                    {{ i.email }} · {{ i.createdAt | date: 'medium' }}
+                    {{ i.email }} · {{ i.createdAt | date: 'd MMM y, HH:mm' }}
                   </p>
                 </div>
                 <div class="cluster">
@@ -69,7 +77,7 @@ const CONSULTATION_MINUTES = 20;
                     <span class="badge badge--accent">Consultation</span>
                   }
                   <span class="badge" [class.badge--success]="i.status === 'booked'">{{
-                    i.status
+                    statusLabels[i.status]
                   }}</span>
                 </div>
               </summary>
@@ -114,7 +122,7 @@ const CONSULTATION_MINUTES = 20;
                   (change)="setStatus(i, readValue($event))"
                 >
                   @for (s of statuses; track s) {
-                    <option [value]="s">{{ s }}</option>
+                    <option [value]="s">{{ statusLabels[s] }}</option>
                   }
                 </select>
                 <a class="btn btn--sm" [href]="'mailto:' + i.email"
@@ -141,9 +149,7 @@ const CONSULTATION_MINUTES = 20;
       />
     } @else {
       <div class="card empty">
-        <p>
-          No consultation requests yet. They will appear here when visitors use the contact form.
-        </p>
+        <p>No consultation requests found.</p>
       </div>
     }
   `,
@@ -187,7 +193,9 @@ export class InquiriesPage {
   private readonly toast = inject(ToastService);
   private readonly router = inject(Router);
 
+  protected readonly isDemoMode = inject(AuthService).isDemoMode;
   protected readonly statuses = STATUSES;
+  protected readonly statusLabels = INQUIRY_STATUS_LABELS;
   protected readonly coachingTypes = COACHING_TYPE_LABELS;
   protected readonly experience = EXPERIENCE_LABELS;
   protected readonly list = createListState(
@@ -228,17 +236,13 @@ export class InquiriesPage {
       )
       .subscribe(() => {
         this.store.patch(inquiry.id, { status: 'booked' }).subscribe();
-        this.toast.success('Draft booking created — set the final time.');
+        this.toast.success('Draft booking created. Set the final time.');
         void this.router.navigate(['/admin/bookings', id]);
       });
   }
 
   protected remove(inquiry: Inquiry): void {
-    if (
-      typeof window !== 'undefined' &&
-      !window.confirm(`Delete the request from ${inquiry.name}?`)
-    )
-      return;
+    if (!confirmAction(`Delete the request from ${inquiry.name}? This cannot be undone.`)) return;
     this.store.remove(inquiry.id).subscribe(() => this.toast.info('Request deleted.'));
   }
 }

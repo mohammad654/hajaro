@@ -1,6 +1,7 @@
 # Image credits
 
-Downloaded stock images in `images/`. One line each: file, photographer, source, licence.
+Stock photos in `images/`. One line each: file, photographer, source, licence. Wide photos also have a
+`-large.webp` version of the same photo, and the share images in `public/images/og/` are crops of the article photos.
 
 - `meal-prep-chicken-rice-broccoli.webp` | David Balbino | https://www.pexels.com/photo/healthy-lunch-box-with-rice-and-vegetables-32287751/ | Pexels License (https://www.pexels.com/license/)
 - `kitchen-scale-weighing-bowl.webp` | Ksenia Chernaya | https://www.pexels.com/photo/a-person-weighing-the-ingredients-on-the-bowl-7299855/ | Pexels License (https://www.pexels.com/license/)
@@ -13,11 +14,13 @@ Downloaded stock images in `images/`. One line each: file, photographer, source,
 - `empty-gym-rig-rings.webp` | Irandelson Salgueiro (TUBARONES PHOTOGRAPHY) | https://www.pexels.com/photo/an-empty-gym-9545907/ | Pexels License (https://www.pexels.com/license/)
 - `dumbbells-overhead-dark-floor.webp` | Anete Lusina | https://www.pexels.com/photo/view-of-dumbbells-lying-on-the-floor-16513597/ | Pexels License (https://www.pexels.com/license/)
 
-Pixabay photos keep their Pixabay name and ID in the file name; they were converted to WebP at the
-width the site shows them (the `_1920` suffix was dropped).
+Pixabay photos keep their Pixabay user name and ID in the file name
+(Pixabay Content License, https://pixabay.com/service/license-summary/).
 
-Renamed files whose source and licence are still unconfirmed (see the Deferred list):
+**Source and licence not confirmed. Replace these, or confirm the licence, before launch:**
 
 - `dumbbell-curl.webp` (was `images.jpeg`)
 - `torso-black-and-white.webp` (was `images (1).jpeg`)
 - `sit-ups-gym-floor.webp` (was `images (2).jpeg`)
+- `waist-measuring-tape.webp` (was `front-view-young-female-sport-outfit-measuring-her-sizes-waist_140725-85472.avif`,
+  a file name in the style of Freepik, which asks for attribution)

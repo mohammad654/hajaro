@@ -3,9 +3,10 @@ import { Backdrop } from './backdrop';
 import { Breadcrumbs, Crumb } from './breadcrumbs';
 
 /**
- * Standard header for inner pages: breadcrumbs, eyebrow, the page's single H1 and a lead paragraph,
+ * Standard header for inner pages: breadcrumbs, the page's single H1 and a lead paragraph,
  * optionally over a darkened photo (`imageSrc`). Projected content (buttons, facts, tags) sits
- * below the lead.
+ * below the lead. Set `eyebrow` only when it adds a fact (level, delivery, muscle): the breadcrumb
+ * already names the page.
  */
 @Component({
   selector: 'app-page-hero',
@@ -23,7 +24,7 @@ import { Breadcrumbs, Crumb } from './breadcrumbs';
         @if (eyebrow()) {
           <p class="eyebrow">{{ eyebrow() }}</p>
         }
-        <h1>{{ title() }}</h1>
+        <h1>{{ heading() }}</h1>
         @if (lead()) {
           <p class="lead">{{ lead() }}</p>
         }
@@ -52,7 +53,7 @@ import { Breadcrumbs, Crumb } from './breadcrumbs';
       background: linear-gradient(90deg, transparent, var(--c-accent-line), transparent);
     }
     h1 {
-      max-width: 18ch;
+      max-width: 22ch;
     }
     .lead {
       margin-bottom: 0;
@@ -95,7 +96,7 @@ import { Breadcrumbs, Crumb } from './breadcrumbs';
   `,
 })
 export class PageHero {
-  readonly title = input.required<string>();
+  readonly heading = input.required<string>();
   readonly eyebrow = input('');
   readonly lead = input('');
   readonly breadcrumbs = input<readonly Crumb[]>([]);

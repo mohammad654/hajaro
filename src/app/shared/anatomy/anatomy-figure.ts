@@ -9,7 +9,6 @@ import { AnatomyView, MuscleId } from '../../core/models';
 
 /** Mirrors right-side artwork onto the left side of the figure. */
 const MIRROR = `matrix(-1 0 0 1 ${ANATOMY_VIEWBOX.width} 0)`;
-let figureCount = 0;
 
 interface RenderedMuscle {
   readonly id: MuscleId;
@@ -51,9 +50,6 @@ export class AnatomyFigure {
   protected readonly viewBox = `0 0 ${ANATOMY_VIEWBOX.width} ${ANATOMY_VIEWBOX.height}`;
   protected readonly silhouette = BODY_SILHOUETTE;
   protected readonly mirror = MIRROR;
-  /** Unique per instance so several figures can share a page. */
-  protected readonly glowId = `anatomy-glow-${++figureCount}`;
-  protected readonly glowFill = `url(#${this.glowId})`;
   protected readonly figure = computed(() => ANATOMY_FIGURES[this.view()]);
 
   protected readonly regions = computed<readonly RenderedMuscle[]>(() => {
@@ -82,10 +78,9 @@ export class AnatomyFigure {
 
   protected readonly ariaLabel = computed(() => {
     if (this.label()) return this.label();
-    const side = this.view() === 'front' ? 'Front' : 'Back';
-    return this.interactive()
-      ? `${side} view anatomy chart. Select a muscle to see how to train it.`
-      : `${side} view anatomy illustration`;
+    return this.view() === 'front'
+      ? $localize`Muscles at the front of the body`
+      : $localize`Muscles at the back of the body`;
   });
 
   protected select(id: MuscleId, event?: Event): void {

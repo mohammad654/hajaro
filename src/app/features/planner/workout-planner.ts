@@ -22,6 +22,7 @@ import { MuscleId, WorkoutRoutine, WorkoutSession } from '../../core/models';
 import { BrowserStorage } from '../../core/services/browser-storage.service';
 import { ClientReady } from '../../core/services/client-ready';
 import { ToastService } from '../../core/services/toast.service';
+import { confirmAction } from '../../shared/ui/confirm';
 import { Icon } from '../../shared/ui/icon/icon';
 import { CHART_TEMPLATE_ID, RoutineBuilder, RoutineDraft } from './routine-builder';
 import { SessionHistory } from './session-history';
@@ -95,6 +96,8 @@ export class WorkoutPlanner {
 
   protected readonly ownerId = computed(() => this.auth.user()?.id ?? GUEST_OWNER);
   protected readonly isGuest = computed(() => this.ready() && !this.auth.user());
+  /** Clients only have accounts once a backend is connected. */
+  protected readonly hasClientLogin = !this.auth.isDemoMode;
   protected readonly myRoutines = computed(() =>
     this.routines.forOwner(this.ownerId()).map((routine) => ({
       routine,
@@ -117,11 +120,32 @@ export class WorkoutPlanner {
   }
 
   protected selectTab(tab: PlannerTab): void {
+    if (tab === this.tab()) return;
     if (tab === 'builder') {
       this.newRoutine();
       return;
     }
     this.tab.set(tab);
+  }
+
+  /**
+   * Arrow keys, Home and End move the focus between the tabs; Enter or Space opens the focused one.
+   * Opening a tab on focus would throw away a routine that is not saved yet.
+   */
+  protected moveTab(event: KeyboardEvent): void {
+    const list = (event.currentTarget as HTMLElement).parentElement;
+    const buttons = [...(list?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [])];
+    const index = buttons.indexOf(event.currentTarget as HTMLElement);
+    const last = buttons.length - 1;
+    const target = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    buttons[target].focus();
   }
 
   protected newRoutine(draft: RoutineDraft | null = null, muscle: MuscleId | null = null): void {
@@ -172,6 +196,7 @@ export class WorkoutPlanner {
   }
 
   protected deleteRoutine(routine: WorkoutRoutine): void {
+    if (!confirmAction($localize`Delete “${routine.name}:NAME:”? This cannot be undone.`)) return;
     this.routines
       .remove(routine.id)
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -209,12 +234,14 @@ export class WorkoutPlanner {
   }
 
   protected discard(): void {
+    if (!confirmAction($localize`Discard this workout? The sets you logged will be lost.`)) return;
     this.updateSession(null);
     this.toast.info($localize`Workout discarded.`);
     this.tab.set('routines');
   }
 
   protected deleteSession(id: string): void {
+    if (!confirmAction($localize`Delete this workout? This cannot be undone.`)) return;
     this.sessions
       .remove(id)
       .pipe(takeUntilDestroyed(this.destroyRef))

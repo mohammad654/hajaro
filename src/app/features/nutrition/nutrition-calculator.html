@@ -9,7 +9,7 @@
 
     <fieldset class="field">
       <legend class="field__label" i18n>Sex (used in the energy formula)</legend>
-      <div class="cluster">
+      <div class="calc__sex">
         <label class="checkbox"
           ><input type="radio" formControlName="sex" value="male" />
           <ng-container i18n>Male</ng-container></label
@@ -108,10 +108,15 @@
     </div>
   </form>
 
-  <div class="calc__results" aria-live="polite">
+  <div class="calc__results">
     @if (results(); as r) {
+      <!-- One short announcement per change; a live region around the cards would read them all. -->
+      <p class="visually-hidden" aria-live="polite" i18n>
+        {{ r.calories.target | number }} kcal and {{ r.protein.min }} to {{ r.protein.max }} g of
+        protein per day
+      </p>
       <section class="card result" id="bmi" aria-labelledby="bmi-title">
-        <h3 id="bmi-title" i18n>BMI calculator</h3>
+        <h3 id="bmi-title" i18n>BMI</h3>
         <p class="result__value">{{ r.bmi.bmi | number: '1.1-1' }}</p>
         <p class="result__label">{{ r.bmi.category }}</p>
         <p class="result__note" i18n>
@@ -122,10 +127,8 @@
       <section class="card result" id="calories" aria-labelledby="cal-title">
         <h3 id="cal-title" i18n>Daily calories</h3>
         <p class="result__value">{{ r.calories.target | number }} <small i18n>kcal / day</small></p>
-        <p class="result__label" i18n>
-          Maintenance ≈ {{ r.calories.maintenance | number }} kcal · At rest ≈
-          {{ r.calories.bmr | number }} kcal
-        </p>
+        <p class="result__label" i18n>Maintenance: {{ r.calories.maintenance | number }} kcal</p>
+        <p class="result__label" i18n>At rest: {{ r.calories.bmr | number }} kcal</p>
         <p class="result__note" i18n>
           Mifflin-St Jeor formula × activity factor, adjusted for your goal.
         </p>
@@ -137,7 +140,8 @@
           {{ r.protein.min }}–{{ r.protein.max }} <small i18n>g / day</small>
         </p>
         <p class="result__note" i18n>
-          Based on 1.6 to 2.2 g per kg of body weight for people who do strength training.
+          {{ r.protein.perKg[0] | number: '1.1-1' }} to {{ r.protein.perKg[1] | number: '1.1-1' }} g
+          per kg of body weight, for people who do strength training.
         </p>
       </section>
 
@@ -178,7 +182,7 @@
       <div class="card placeholder-note" i18n>Fill in your details to see your estimates.</div>
     }
     <p class="alert alert--info" role="note">
-      <strong i18n>Estimates only.</strong>&nbsp;{{ disclaimer }}
+      <span><strong i18n>Estimates only.</strong>&nbsp;{{ disclaimer }}</span>
     </p>
   </div>
 </div>

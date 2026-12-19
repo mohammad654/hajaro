@@ -1,6 +1,9 @@
 import { LANGUAGE_COOKIE, SITE_LOCALES, localeByCode } from './app/core/i18n/locales';
 import { canonicalPath, localeUrl, localizePath } from './app/core/i18n/paths';
 
+/** The client and coach areas have the same addresses in every language. */
+const APP_AREA = /^\/(?:login|dashboard|admin)(?:\/|$)/;
+
 /**
  * While Dutch is disabled: Dutch URLs and language-prefixed URLs → the same page in English.
  * Served as a temporary redirect so browsers do not keep it after Dutch is enabled again.
@@ -9,7 +12,8 @@ export function disabledLanguageRedirect(path: string): string | null {
   if (SITE_LOCALES.some((l) => l.code === 'nl') || /\.[a-z0-9]{2,5}$/i.test(path)) return null;
 
   const prefixed = path.match(/^\/(?:nl|en)(\/.*)?$/);
-  const target = localizePath(canonicalPath(prefixed ? prefixed[1] || '/' : path, 'nl'), 'en');
+  const page = prefixed ? prefixed[1] || '/' : path;
+  const target = APP_AREA.test(page) ? page : localizePath(canonicalPath(page, 'nl'), 'en');
   return target === path ? null : target;
 }
 
@@ -20,7 +24,7 @@ export function disabledLanguageRedirect(path: string): string | null {
  * Returns the new URL, or null when the path is current (or unknown: the app answers with a 404).
  */
 export function legacyRedirect(path: string): string | null {
-  if (/\.[a-z0-9]{2,5}$/i.test(path)) return null;
+  if (/\.[a-z0-9]{2,5}$/i.test(path) || APP_AREA.test(path)) return null;
 
   const dutch = SITE_LOCALES.find((l) => l.code === 'nl');
   const english = SITE_LOCALES.find((l) => l.code === 'en');

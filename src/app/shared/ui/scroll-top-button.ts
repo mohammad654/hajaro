@@ -1,12 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  DOCUMENT,
-  DestroyRef,
-  afterNextRender,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, DOCUMENT, inject } from '@angular/core';
+import { scrolledPast } from '../../core/services/scrolled-past';
 import { Icon } from './icon/icon';
 
 /** Scroll distance in pixels after which the button appears. */
@@ -33,11 +26,9 @@ const SHOW_AFTER = 300;
     </button>
   `,
   styles: `
-    @use 'mixins' as *;
-
     .to-top {
       position: fixed;
-      /* Centred above the WhatsApp circle on phones. */
+      /* Centred above the WhatsApp button. */
       right: calc(
         var(--float-edge) + (var(--fab) - var(--tap)) / 2 + env(safe-area-inset-right, 0px)
       );
@@ -81,12 +72,6 @@ const SHOW_AFTER = 300;
     .to-top.is-visible:active {
       transform: translateY(1px);
     }
-    /* From the tablet breakpoint the WhatsApp button is a wider pill; line up the right edges. */
-    @include up($bp-md) {
-      .to-top {
-        right: calc(var(--float-edge) + env(safe-area-inset-right, 0px));
-      }
-    }
     :host-context(body.is-scroll-locked) .to-top {
       display: none;
     }
@@ -99,19 +84,7 @@ const SHOW_AFTER = 300;
 })
 export class ScrollTopButton {
   private readonly document = inject(DOCUMENT);
-  protected readonly visible = signal(false);
-
-  constructor() {
-    const destroyRef = inject(DestroyRef);
-    afterNextRender(() => {
-      const win = this.document.defaultView;
-      if (!win) return;
-      const onScroll = () => this.visible.set(win.scrollY > SHOW_AFTER);
-      onScroll();
-      win.addEventListener('scroll', onScroll, { passive: true });
-      destroyRef.onDestroy(() => win.removeEventListener('scroll', onScroll));
-    });
-  }
+  protected readonly visible = scrolledPast(SHOW_AFTER);
 
   /**
    * Scrolls to the top (smooth unless the visitor prefers reduced motion, see the global

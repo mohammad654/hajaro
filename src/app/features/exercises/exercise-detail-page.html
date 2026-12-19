@@ -1,7 +1,7 @@
 @if (exercise(); as exercise) {
   <app-page-hero
     [eyebrow]="exercise.category | label: categoryLabels"
-    [title]="exercise.name"
+    [heading]="exercise.name"
     [lead]="exercise.summary"
     [breadcrumbs]="breadcrumbs()"
   >
@@ -38,11 +38,11 @@
           <h2 id="steps-title" i18n>How to do it: {{ exercise.name }}</h2>
           <div class="phases">
             <div class="phase card card--flat">
-              <span class="phase__label" i18n>1 · Starting position</span>
+              <h3 class="phase__label" i18n>1. Starting position</h3>
               <p>{{ exercise.startingPosition }}</p>
             </div>
             <div class="phase card card--flat">
-              <span class="phase__label" i18n>2 · The movement</span>
+              <h3 class="phase__label" i18n>2. The movement</h3>
               <ol class="numbered-list">
                 @for (step of exercise.execution; track step) {
                   <li>{{ step }}</li>
@@ -50,7 +50,7 @@
               </ol>
             </div>
             <div class="phase card card--flat">
-              <span class="phase__label" i18n>3 · End position</span>
+              <h3 class="phase__label" i18n>3. End position</h3>
               <p>{{ exercise.endingPosition }}</p>
             </div>
           </div>
@@ -123,13 +123,10 @@
             <div>
               <dt i18n>Primary</dt>
               <dd>
-                @for (m of primaryNames(); track m.id; let last = $last) {
+                @for (m of primaryNames(); track m.id) {
                   <a [routerLink]="'/muscle-chart' | localePath" [queryParams]="{ muscle: m.id }">{{
                     m.name
                   }}</a>
-                  @if (!last) {
-                    ,
-                  }
                 }
               </dd>
             </div>
@@ -137,15 +134,12 @@
               <div>
                 <dt i18n>Secondary</dt>
                 <dd>
-                  @for (m of secondaryNames(); track m.id; let last = $last) {
+                  @for (m of secondaryNames(); track m.id) {
                     <a
                       [routerLink]="'/muscle-chart' | localePath"
                       [queryParams]="{ muscle: m.id }"
                       >{{ m.name }}</a
                     >
-                    @if (!last) {
-                      ,
-                    }
                   }
                 </dd>
               </div>
@@ -181,7 +175,7 @@
   @if (related().length) {
     @defer (hydrate on viewport) {
       <section app-section alt aria-labelledby="related-title">
-        <app-section-heading i18n-title title="Related exercises" headingId="related-title" />
+        <app-section-heading i18n-heading heading="Related exercises" headingId="related-title" />
         <div class="grid grid--3 reveal-group">
           @for (r of related(); track r.id) {
             <app-exercise-card [exercise]="r" />

@@ -7,6 +7,7 @@ import { CheckInStore } from '../../../core/data-access/portal.stores';
 import { CheckIn } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { FieldError } from '../../../shared/forms/field-error';
+import { localDate } from '../../../shared/forms/local-date';
 import { ClientPortal } from '../client-portal.service';
 
 @Component({
@@ -171,7 +172,7 @@ export class CheckInsPage {
     const checkIn: CheckIn = {
       id: newId('ci'),
       clientId: this.portal.userId(),
-      date: new Date().toISOString().slice(0, 10),
+      date: localDate(),
       weightKg: v.weightKg!,
       sleepHours: v.sleepHours,
       energy: v.energy,

@@ -8,24 +8,22 @@ import {
   OnInit,
 } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
-import { merge } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { validationMessage } from './validation-messages';
 import { Icon } from '../ui/icon/icon';
 
 /**
- * Displays the first validation error for a control once it has been touched.
- * Linked to the input via `aria-describedby="{{ id }}"` for screen-reader users.
+ * Displays the first validation error for a control once it has been touched. The id sits on this
+ * element, which is always there, so the input can point to it with `aria-describedby`.
  */
 @Component({
   selector: 'app-field-error',
   imports: [Icon],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[id]': 'id()' },
   template: `
     @if (message(); as text) {
-      <span class="field__error" [id]="id()" role="alert"
-        ><app-icon name="alert" [size]="14" />{{ text }}</span
-      >
+      <span class="field__error" role="alert"><app-icon name="alert" [size]="14" />{{ text }}</span>
     }
   `,
 })
@@ -38,9 +36,8 @@ export class FieldError implements OnInit {
   protected readonly message = signal<string | null>(null);
 
   ngOnInit(): void {
-    const control = this.control();
-    merge(control.statusChanges, control.events)
-      .pipe(takeUntilDestroyed(this.destroyRef))
+    this.control()
+      .events.pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => this.update());
     this.update();
   }

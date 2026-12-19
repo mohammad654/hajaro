@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ContactGateway } from '../../core/contact/contact-gateway';
 import { COACHING_STEPS } from '../../core/data/coaching-steps.data';
 import { ClientReady } from '../../core/services/client-ready';
 import { applyPageSeo } from '../../core/seo/page-seo';
@@ -15,10 +16,8 @@ import { ContactForm } from './contact-form';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
-      i18n-eyebrow
-      eyebrow="Contact"
-      i18n-title
-      title="Let's talk"
+      i18n-heading
+      heading="Let's talk"
       i18n-lead
       lead="Tell me your goal and a bit about your week. I read every message myself, and the first intro is free, with no strings attached."
       [breadcrumbs]="breadcrumbs"
@@ -26,15 +25,11 @@ import { ContactForm } from './contact-form';
 
     <section app-section>
       <div class="split split--sidebar">
-        @if (ready()) {
-          <app-contact-form
-            [packageId]="package()"
-            [serviceSlug]="service()"
-            [programSlug]="program()"
-          />
-        } @else {
-          <app-contact-form />
-        }
+        <app-contact-form
+          [packageId]="ready() ? package() : undefined"
+          [serviceSlug]="ready() ? service() : undefined"
+          [programSlug]="ready() ? program() : undefined"
+        />
 
         <aside class="stack sticky-aside" i18n-aria-label aria-label="Contact details">
           <div class="card">
@@ -56,10 +51,16 @@ import { ContactForm } from './contact-form';
           </div>
           <p class="disclaimer secure">
             <app-icon name="shield" [size]="16" />
-            <ng-container i18n
-              >Your details are sent over a secure connection and used only to answer your
-              message.</ng-container
-            >
+            @if (viaWhatsapp) {
+              <ng-container i18n
+                >Your message goes through WhatsApp. This website does not store it.</ng-container
+              >
+            } @else {
+              <ng-container i18n
+                >Your details are sent over a secure connection and used only to answer your
+                message.</ng-container
+              >
+            }
           </p>
         </aside>
       </div>
@@ -77,12 +78,13 @@ import { ContactForm } from './contact-form';
   `,
 })
 export class ContactPage {
-  /** Query parameters forwarded to the form once hydrated. */
+  /** Query parameters, forwarded to the form once hydrated (the prerendered page has none). */
   readonly package = input<string | undefined>(undefined);
   readonly service = input<string | undefined>(undefined);
   readonly program = input<string | undefined>(undefined);
 
   protected readonly ready = inject(ClientReady).ready;
+  protected readonly viaWhatsapp = inject(ContactGateway).channel === 'whatsapp';
   protected readonly steps = COACHING_STEPS;
   protected readonly breadcrumbs = [{ label: $localize`Contact`, url: '/contact' }];
 

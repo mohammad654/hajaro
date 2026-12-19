@@ -15,12 +15,12 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
     <app-page-hero
       i18n-eyebrow
       eyebrow="Free tools"
-      i18n-title
-      title="Nutrition calculators"
+      i18n-heading
+      heading="Nutrition calculators"
       i18n-lead
       lead="Estimate your BMI, daily calories, protein, macros and water. Fill in your details once and every calculator updates straight away."
       [breadcrumbs]="breadcrumbs"
-      imageSrc="images/home/kitchen-scale-weighing-bowl.webp"
+      imageSrc="images/home/kitchen-scale-weighing-bowl-large.webp"
       imagePosition="center 55%"
     />
     <section app-section tight>
@@ -42,8 +42,8 @@ import { LocalePathPipe } from '../../core/i18n/current-locale';
       <app-cta-section
         i18n-eyebrow
         eyebrow="More than an estimate"
-        i18n-title
-        title="Targets set for you"
+        i18n-heading
+        heading="Targets set for you"
         i18n-text
         text="A calculator gives you a starting point. With coaching, I use your real data (weight trend, performance and recovery) to set your targets and adjust them every week."
       />

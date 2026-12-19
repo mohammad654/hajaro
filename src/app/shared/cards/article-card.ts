@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { articlePhoto } from '../../core/data/photos.data';
 import { LocalePathPipe } from '../../core/i18n/current-locale';
-import { ARTICLE_CATEGORY_LABELS, Article } from '../../core/models';
+import { ARTICLE_CATEGORY_LABELS, Article, readingMinutes } from '../../core/models';
 import { MediaFrame } from '../ui/media-frame';
 
 @Component({
@@ -27,7 +27,7 @@ import { MediaFrame } from '../ui/media-frame';
           <time [attr.datetime]="article().publishedAt">{{
             article().publishedAt | date: 'mediumDate'
           }}</time>
-          <span i18n>{{ article().readingMinutes }} min read</span>
+          <span i18n>{{ minutes() }} min read</span>
         </p>
         <h3 class="card__title">
           <a class="card__link" [routerLink]="['/blog', article().slug] | localePath">{{
@@ -70,6 +70,7 @@ import { MediaFrame } from '../ui/media-frame';
 export class ArticleCard {
   readonly article = input.required<Article>();
   protected readonly photo = computed(() => articlePhoto(this.article()));
+  protected readonly minutes = computed(() => readingMinutes(this.article().body));
   protected readonly categoryLabel = computed(
     () => ARTICLE_CATEGORY_LABELS[this.article().category],
   );

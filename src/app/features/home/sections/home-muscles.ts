@@ -44,7 +44,7 @@ const BACK_FOCUS: readonly MuscleId[] = ['lats', 'traps', 'glutes', 'hamstrings'
                 [src]="photo.src"
                 [alt]="photo.alt"
                 ratio="1 / 1"
-                sizes="(min-width: 1024px) 16vw, 33vw"
+                sizes="(min-width: 768px) 16vw, 33vw"
               />
             }
           </div>

@@ -1,4 +1,5 @@
 import { Entity } from './common.model';
+import { ProcessStep } from './content.model';
 
 /**
  * Editable website copy managed from the admin dashboard.
@@ -15,19 +16,13 @@ export interface SiteContent extends Entity {
   readonly trainerBio: readonly string[];
   readonly trainerJourney: readonly string[];
   readonly philosophy: readonly string[];
-  readonly methodology: readonly MethodPillar[];
+  readonly methodology: readonly ProcessStep[];
   readonly qualifications: readonly CredentialItem[];
   readonly competitionHistory: readonly CredentialItem[];
   readonly achievements: readonly CredentialItem[];
-  readonly yearsCoaching?: number;
   readonly trainerPhotoUrl?: string;
   readonly trainerPhotoAlt?: string;
   readonly seo: Readonly<Record<string, PageSeo>>;
-}
-
-export interface MethodPillar {
-  readonly title: string;
-  readonly description: string;
 }
 
 /** A qualification, competition result or award. `verified` must be true before it is shown publicly. */

@@ -1,4 +1,6 @@
+import { environment } from '../../../environments/environment';
 import { SITE_CONFIG } from '../../core/config/site.config';
+import { ENABLED_LANGUAGES } from '../../core/i18n/locales';
 
 export interface LegalSection {
   readonly heading: string;
@@ -14,7 +16,11 @@ export interface LegalDocument {
 }
 
 const BUSINESS = SITE_CONFIG.legalName;
-const EMAIL = SITE_CONFIG.contact.email;
+/** Where people can reach the coach about their data or these terms. */
+const CONTACT = SITE_CONFIG.contact.email || SITE_CONFIG.contact.phone;
+/** The policy only names what this site really does, so these follow the configuration. */
+const HAS_ANALYTICS = !!environment.analytics.gaMeasurementId;
+const HAS_LANGUAGE_COOKIE = ENABLED_LANGUAGES.length > 1;
 
 /**
  * Template legal copy, translated with $localize. Have these documents (in both languages)
@@ -25,15 +31,17 @@ export const LEGAL_DOCUMENTS: Readonly<Record<'privacy' | 'terms' | 'disclaimer'
     privacy: {
       title: $localize`Privacy Policy`,
       description: $localize`How ${BUSINESS}:BUSINESS: collects, uses and protects personal data, and your rights under the GDPR.`,
-      updated: '2026-11-14',
+      updated: '2026-12-19',
       intro: $localize`${BUSINESS}:BUSINESS: ("we", "us") respects your privacy. This policy explains which personal data we process, why, and the rights you have under the EU General Data Protection Regulation (GDPR).`,
       sections: [
         {
           heading: $localize`Data we collect`,
           paragraphs: [
-            $localize`Enquiry data: your name, email address, optional phone number, training goals, experience and message when you contact us.`,
+            $localize`Enquiry data: your name, contact details, training goals, experience and message when you contact us.`,
             $localize`Client data: profile details, training logs, body measurements, progress photos, check-ins and nutrition targets if you become a coaching client. Some of this (for example health information you choose to share) may be special-category data, which we process only with your explicit consent.`,
-            $localize`Technical data: the information needed to deliver the website securely. Analytics are only switched on with your consent.`,
+            HAS_ANALYTICS
+              ? $localize`Technical data: the information needed to deliver the website securely. Analytics are only switched on with your consent.`
+              : $localize`Technical data: the information needed to deliver the website securely. This website does not use analytics.`,
           ],
         },
         {
@@ -42,20 +50,31 @@ export const LEGAL_DOCUMENTS: Readonly<Record<'privacy' | 'terms' | 'disclaimer'
             $localize`To answer enquiries and provide coaching (contract, or steps before a contract).`,
             $localize`To process health information needed for safe coaching (explicit consent).`,
             $localize`To meet legal and accounting obligations (legal obligation).`,
-            $localize`To improve the website with anonymised statistics (consent).`,
+            ...(HAS_ANALYTICS
+              ? [$localize`To improve the website with anonymised statistics (consent).`]
+              : []),
           ],
         },
         {
           heading: $localize`Contact form`,
           paragraphs: [
-            $localize`When you send the contact form, your message is delivered to us by email through our email provider. It is not stored on the website itself.`,
+            environment.contactEndpoint
+              ? $localize`When you send the contact form, your message is delivered to us by email through our email provider. It is not stored on the website itself.`
+              : $localize`The contact form opens WhatsApp with your message filled in. The website itself does not send or store it. Once you press send, your message goes through WhatsApp under WhatsApp's own privacy policy.`,
           ],
         },
         {
-          heading: $localize`Cookies`,
+          heading: $localize`Cookies and storage in your browser`,
           paragraphs: [
-            $localize`The website stores one functional cookie ("lang") when you choose a language, so the site opens in that language next time. It contains only the language code.`,
-            $localize`Analytics cookies are only placed after you accept them in the cookie banner. You can change your choice at any time by clearing the site's cookies.`,
+            $localize`The workout planner saves your routines and workouts in your own browser. They are not sent to us, and you can delete them at any time by clearing the site's data.`,
+            ...(HAS_LANGUAGE_COOKIE
+              ? [
+                  $localize`The website stores one functional cookie ("lang") when you choose a language, so the site opens in that language next time. It contains only the language code.`,
+                ]
+              : []),
+            HAS_ANALYTICS
+              ? $localize`Analytics cookies are only placed after you accept them in the cookie banner. You can change your choice at any time by clearing the site's cookies.`
+              : $localize`This website does not place tracking or advertising cookies.`,
             $localize`Fonts are served from this website itself, so no data is sent to font providers.`,
           ],
         },
@@ -81,7 +100,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<'privacy' | 'terms' | 'disclaimer'
           heading: $localize`Your rights`,
           paragraphs: [
             $localize`You have the right to access, correct, delete, restrict or object to the processing of your data, the right to data portability and the right to withdraw consent at any time. You can also file a complaint with your national data protection authority (in the Netherlands: the Autoriteit Persoonsgegevens).`,
-            $localize`To use your rights, email ${EMAIL}:EMAIL:. Clients can also request a data export or account deletion from their dashboard profile.`,
+            $localize`To use your rights, contact us at ${CONTACT}:CONTACT:. Clients can also request a data export or account deletion from their dashboard profile.`,
           ],
         },
         {
@@ -132,7 +151,7 @@ export const LEGAL_DOCUMENTS: Readonly<Record<'privacy' | 'terms' | 'disclaimer'
         },
         {
           heading: $localize`Contact`,
-          paragraphs: [$localize`Questions about these terms: ${EMAIL}:EMAIL:.`],
+          paragraphs: [$localize`Questions about these terms: ${CONTACT}:CONTACT:.`],
         },
       ],
     },

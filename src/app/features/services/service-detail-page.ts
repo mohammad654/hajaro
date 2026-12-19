@@ -6,6 +6,7 @@ import { ProgramStore } from '../../core/data-access/program.store';
 import { ServiceCatalogStore } from '../../core/data-access/service-catalog.store';
 import { injectNotFoundStatus } from '../../core/seo/http-status';
 import { serviceSchema } from '../../core/seo/schema.builders';
+import { metaDescription } from '../../core/seo/meta-description';
 import { SeoService } from '../../core/seo/seo.service';
 import { ProgramCard } from '../../shared/cards/program-card';
 import { Icon } from '../../shared/ui/icon/icon';
@@ -81,7 +82,7 @@ export class ServiceDetailPage {
       }
       this.seo.update({
         title: service.name,
-        description: service.shortDescription,
+        description: metaDescription(service.shortDescription, service.intro),
         path: `/services/${service.slug}`,
       });
       this.seo.setPageSchema(

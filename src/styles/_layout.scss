@@ -107,18 +107,21 @@
   }
 }
 
+// Two equal columns from tablets up, or (--sidebar) a wide and a narrow one on desktop.
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--sp-7);
   align-items: center;
 
-  @include up($bp-lg) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  @include up($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   &--sidebar {
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
+
     @include up($bp-lg) {
       grid-template-columns: minmax(0, 1fr) minmax(0, var(--sidebar-w));
     }

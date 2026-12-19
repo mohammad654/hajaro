@@ -70,9 +70,7 @@ import { sessionStats } from './planner.utils';
         }
       </ul>
     } @else {
-      <p class="placeholder-note" i18n>
-        No finished workouts yet. Finish a workout and it shows up here.
-      </p>
+      <p class="placeholder-note" i18n>No finished workouts yet. Finished workouts show up here.</p>
     }
   `,
   styles: `

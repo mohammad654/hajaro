@@ -57,7 +57,11 @@
             <tr [class.is-done]="set.completed">
               <td>{{ si + 1 }}</td>
               <td>
+                <label class="visually-hidden" [for]="'kg-' + ei + '-' + si" i18n
+                  >Set {{ si + 1 }}: weight in kilograms</label
+                >
                 <input
+                  [id]="'kg-' + ei + '-' + si"
                   class="input input--sm"
                   type="number"
                   inputmode="decimal"
@@ -65,12 +69,14 @@
                   step="0.5"
                   [value]="set.weightKg ?? ''"
                   (change)="setNumber(ei, si, 'weightKg', $event)"
-                  i18n-aria-label
-                  aria-label="Set {{ si + 1 }}: weight in kilograms"
                 />
               </td>
               <td>
+                <label class="visually-hidden" [for]="'reps-' + ei + '-' + si" i18n
+                  >Set {{ si + 1 }}: reps done</label
+                >
                 <input
+                  [id]="'reps-' + ei + '-' + si"
                   class="input input--sm"
                   type="number"
                   inputmode="numeric"
@@ -78,8 +84,6 @@
                   [value]="set.reps ?? ''"
                   [placeholder]="exercise.targetReps"
                   (change)="setNumber(ei, si, 'reps', $event)"
-                  i18n-aria-label
-                  aria-label="Set {{ si + 1 }}: reps done"
                 />
               </td>
               <td>
@@ -87,11 +91,10 @@
                   type="button"
                   class="done"
                   [attr.aria-pressed]="set.completed"
-                  i18n-aria-label
-                  aria-label="Mark set {{ si + 1 }} as done"
                   (click)="toggle(ei, si, set)"
                 >
                   <app-icon name="check" [size]="18" />
+                  <span class="visually-hidden" i18n>Mark set {{ si + 1 }} as done</span>
                 </button>
               </td>
             </tr>

@@ -4,9 +4,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { finalize } from 'rxjs';
 import { newId } from '../../../core/api/entity-repository';
 import { BookingStore } from '../../../core/data-access/portal.stores';
-import { BOOKING_TYPE_LABELS, Booking } from '../../../core/models';
+import { BOOKING_STATUS_LABELS, BOOKING_TYPE_LABELS, Booking } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { FieldError } from '../../../shared/forms/field-error';
+import { localDateTime } from '../../../shared/forms/local-date';
 import { ClientPortal } from '../client-portal.service';
 
 const DEFAULT_DURATION_MINUTES = 30;
@@ -23,9 +24,9 @@ const DEFAULT_DURATION_MINUTES = 30;
 
     <section aria-labelledby="upcoming" class="form-card">
       <h2 id="upcoming">Upcoming</h2>
-      @if (portal.appointments().length) {
+      @if (portal.upcomingAppointments().length) {
         <ul class="list">
-          @for (b of portal.appointments(); track b.id) {
+          @for (b of portal.upcomingAppointments(); track b.id) {
             <li class="card list-item">
               <div>
                 <strong>{{ typeLabels[b.type] }}</strong>
@@ -35,7 +36,7 @@ const DEFAULT_DURATION_MINUTES = 30;
                 </p>
               </div>
               <span class="badge" [class.badge--success]="b.status === 'confirmed'">{{
-                b.status
+                statusLabels[b.status]
               }}</span>
             </li>
           }
@@ -96,11 +97,12 @@ export class AppointmentsPage {
   protected readonly portal = inject(ClientPortal);
   protected readonly saving = signal(false);
   protected readonly typeLabels = BOOKING_TYPE_LABELS;
+  protected readonly statusLabels = BOOKING_STATUS_LABELS;
   protected readonly typeOptions = Object.entries(BOOKING_TYPE_LABELS) as [
     Booking['type'],
     string,
   ][];
-  protected readonly minDate = new Date().toISOString().slice(0, 16);
+  protected readonly minDate = localDateTime();
 
   protected readonly form = this.fb.group({
     type: this.fb.control<Booking['type']>('check-in-call'),

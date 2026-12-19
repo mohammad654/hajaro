@@ -3,8 +3,8 @@ import {
   Component,
   DestroyRef,
   ElementRef,
-  OnInit,
   computed,
+  effect,
   inject,
   input,
   signal,
@@ -14,9 +14,12 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ApiError } from '../../core/api/api-error';
-import { ContactGateway, ContactRequest } from '../../core/contact/contact-gateway';
-import { CURRENT_LOCALE, LocalePathPipe } from '../../core/i18n/current-locale';
 import { SITE_CONFIG } from '../../core/config/site.config';
+import { ContactGateway, ContactRequest } from '../../core/contact/contact-gateway';
+import { enquiryMessage } from '../../core/contact/enquiry-message';
+import { GOAL_OPTIONS, PREFERRED_TIMES } from '../../core/contact/enquiry-options';
+import { whatsappHref } from '../../core/contact/whatsapp';
+import { CURRENT_LOCALE, LocalePathPipe } from '../../core/i18n/current-locale';
 import { PackageStore } from '../../core/data-access/package.store';
 import { ProgramStore } from '../../core/data-access/program.store';
 import { ServiceCatalogStore } from '../../core/data-access/service-catalog.store';
@@ -30,22 +33,20 @@ import { FieldError } from '../../shared/forms/field-error';
 import { toOptions } from '../../shared/forms/options';
 import { phoneValidator } from '../../shared/forms/validation-messages';
 import { Icon } from '../../shared/ui/icon/icon';
-import { GOAL_OPTIONS, PREFERRED_TIMES } from './contact.content';
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
-/** What went wrong, and what the visitor can do instead. Nothing they typed is lost. */
+/** What went wrong. The form stays filled in, and the alert offers WhatsApp as the other way. */
 function sendErrorMessage(status: number): string {
-  const email = SITE_CONFIG.contact.email;
   switch (status) {
     case 400:
       return $localize`Some details could not be accepted. Check the fields and send the form again.`;
     case 429:
-      return $localize`You sent several messages in a short time. Wait a few minutes, or email ${email}:EMAIL: directly.`;
+      return $localize`You sent several messages in a short time. Wait a few minutes before you try again.`;
     case 0:
       return $localize`Your message was not sent because there is no connection. Check your internet connection and try again.`;
     default:
-      return $localize`Your message could not be sent right now. Try again later, or email ${email}:EMAIL: directly.`;
+      return $localize`Your message could not be sent right now. Try again later.`;
   }
 }
 
@@ -60,7 +61,7 @@ const clean = (value: string) =>
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.scss',
 })
-export class ContactForm implements OnInit {
+export class ContactForm {
   private readonly fb = inject(NonNullableFormBuilder);
   private readonly gateway = inject(ContactGateway);
   private readonly packages = inject(PackageStore);
@@ -78,6 +79,8 @@ export class ContactForm implements OnInit {
   protected readonly experienceLevels = toOptions(EXPERIENCE_LABELS);
   protected readonly preferredTimes = PREFERRED_TIMES;
   protected readonly responseTime = SITE_CONFIG.contact.responseTime;
+  /** The visitor finishes in WhatsApp, so the form needs no email address or phone number. */
+  protected readonly viaWhatsapp = this.gateway.channel === 'whatsapp';
 
   protected readonly state = signal<FormState>('idle');
   /** Mirrors the goals control, so the checkboxes can show their state without template logic. */
@@ -87,6 +90,8 @@ export class ContactForm implements OnInit {
   );
   protected readonly errorMessage = signal('');
   protected readonly submittedName = signal('');
+  /** The last enquiry as a WhatsApp link: the way out when sending fails or no tab opened. */
+  protected readonly whatsappLink = signal('');
 
   protected readonly form = this.fb.group({
     name: this.fb.control('', [
@@ -121,19 +126,30 @@ export class ContactForm implements OnInit {
     return '';
   });
 
-  ngOnInit(): void {
+  /** The coaching type that goes with the page the visitor came from. */
+  private readonly suggestedType = computed<CoachingType | null>(() => {
     const service = this.services.bySlug(this.serviceSlug() ?? '');
     if (
       service?.slug === 'competition-preparation' ||
       service?.slug === 'posing-coaching' ||
       this.packageId() === 'competition-preparation'
     ) {
-      this.form.controls.coachingType.setValue('competition-prep');
-    } else if (service?.delivery === 'online') {
-      this.form.controls.coachingType.setValue('online');
-    } else if (service?.delivery === 'in-person') {
-      this.form.controls.coachingType.setValue('in-person');
+      return 'competition-prep';
     }
+    return service && service.delivery !== 'hybrid' ? service.delivery : null;
+  });
+
+  constructor() {
+    const { email, phone, coachingType } = this.form.controls;
+    if (this.viaWhatsapp) {
+      email.disable();
+      phone.disable();
+    }
+    // The context arrives after hydration; it never overrides a choice the visitor already made.
+    effect(() => {
+      const type = this.suggestedType();
+      if (type && coachingType.pristine) coachingType.setValue(type);
+    });
   }
 
   protected toggleGoal(goal: string, checked: boolean): void {
@@ -147,7 +163,7 @@ export class ContactForm implements OnInit {
   protected submit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
-      this.focusFirstInvalid();
+      this.focusAfterRender('input.ng-invalid, textarea.ng-invalid, input[aria-invalid="true"]');
       return;
     }
     const v = this.form.getRawValue();
@@ -160,7 +176,7 @@ export class ContactForm implements OnInit {
     const context = this.contextLabel();
     const request: ContactRequest = {
       name: clean(v.name),
-      email: clean(v.email).toLowerCase(),
+      ...(v.email ? { email: clean(v.email).toLowerCase() } : {}),
       ...(v.phone ? { phone: clean(v.phone) } : {}),
       goals: v.goals,
       coachingType: v.coachingType,
@@ -173,6 +189,7 @@ export class ContactForm implements OnInit {
       website: v.website,
     };
 
+    this.whatsappLink.set(whatsappHref(enquiryMessage(request)));
     this.state.set('submitting');
     this.gateway
       .send(request)
@@ -187,6 +204,7 @@ export class ContactForm implements OnInit {
           // The form stays filled in on errors, so nothing typed is lost; clear it only on success.
           this.form.reset();
           this.selectedGoals.set([]);
+          this.focusAfterRender('.success h2');
         },
         error: (error: unknown) => {
           this.errorMessage.set(sendErrorMessage(error instanceof ApiError ? error.status : 0));
@@ -199,12 +217,8 @@ export class ContactForm implements OnInit {
     this.state.set('idle');
   }
 
-  /** Moves focus to the first field with an error, once the error messages have rendered. */
-  private focusFirstInvalid(): void {
-    setTimeout(() =>
-      this.host.nativeElement
-        .querySelector<HTMLElement>('.contact-form .ng-invalid:not(form):not(fieldset)')
-        ?.focus(),
-    );
+  /** Moves focus to the first field with an error, or to the result, once it has rendered. */
+  private focusAfterRender(selector: string): void {
+    setTimeout(() => this.host.nativeElement.querySelector<HTMLElement>(selector)?.focus());
   }
 }

@@ -15,6 +15,7 @@ import {
   legacyRedirect,
   rememberedLanguageRedirect,
 } from './legacy-redirects';
+import { environment } from './environments/environment';
 import { buildRobots, buildSitemap } from './seo-files';
 import { contactConfigFromEnv, contactRouter } from './server/contact';
 
@@ -23,8 +24,19 @@ if (existsSync('.env')) process.loadEnvFile('.env');
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
+/**
+ * Host names this server renders pages for; Angular answers 400 to any other. The site's own address
+ * and local runs always work. Add further names, comma separated, in NG_ALLOWED_HOSTS.
+ */
+const allowedHosts = [
+  new URL(environment.siteUrl).hostname,
+  'localhost',
+  '127.0.0.1',
+  ...(process.env['NG_ALLOWED_HOSTS'] ?? '').split(',').map((host) => host.trim()),
+].filter(Boolean);
+
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({ allowedHosts });
 
 app.disable('x-powered-by');
 
@@ -38,15 +50,20 @@ app.set('trust proxy', Number(process.env['TRUST_PROXY'] ?? 0));
 app.use(compression());
 
 /**
- * Baseline security headers. A Content-Security-Policy should be added at the hosting/CDN layer
- * once the final set of third-party origins (analytics, video, fonts) is known.
+ * Baseline security headers. The Content-Security-Policy blocks plugins, foreign <base> addresses,
+ * form posts to other sites and framing; it leaves scripts alone, because Angular's hydration and
+ * Google Analytics need inline and third-party ones.
  */
+const CONTENT_SECURITY_POLICY =
+  "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+
 app.use((_req, res, next) => {
+  res.setHeader('Content-Security-Policy', CONTENT_SECURITY_POLICY);
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
-  res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   next();
 });
 
@@ -57,7 +74,10 @@ app.use((_req, res, next) => {
 app.use((req, res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();
   // originalUrl is the URL as requested (the dev server strips the /en base from req.path).
-  const [path, query = ''] = req.originalUrl.split(/(?=\?)/, 2);
+  const [requested, query = ''] = req.originalUrl.split(/(?=\?)/, 2);
+  // Browsers read '//host/page' and '/\host/page' as another site, so a redirect must never repeat
+  // such a start: every run of slashes counts as one.
+  const path = requested.replace(/[\\/]{2,}/g, '/');
 
   const enabled = disabledLanguageRedirect(path);
   if (enabled) return res.redirect(302, enabled + query);

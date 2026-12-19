@@ -1,3 +1,5 @@
+@use 'mixins' as *;
+
 // Shared styles for client dashboard and admin pages.
 .page-head {
   margin-bottom: var(--sp-6);
@@ -22,6 +24,12 @@
 
 .stats {
   margin-bottom: var(--sp-6);
+
+  // Four short numbers: two per row on phones instead of four full-width cards.
+  @include down($bp-md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-3);
+  }
 }
 
 .stat {
@@ -29,6 +37,10 @@
   gap: var(--sp-2);
   text-decoration: none;
   color: inherit;
+
+  @include down($bp-md) {
+    padding: var(--sp-4);
+  }
 }
 
 .stat--link:hover {
@@ -86,6 +98,10 @@ h2 {
   gap: var(--sp-3);
 }
 
+.list-item + .text-small {
+  margin-top: var(--sp-2);
+}
+
 .list-item {
   display: flex;
   flex-wrap: wrap;
@@ -121,10 +137,24 @@ h2 {
   }
 }
 
+// A table cell: `display: flex` would take it out of the row and break the row lines.
 .actions {
-  display: flex;
-  gap: var(--sp-1);
-  justify-content: flex-end;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.back {
+  margin-bottom: var(--sp-3);
+
+  // It leads back, so the arrow of .link-arrow moves to the front and points the other way.
+  &::before {
+    content: '←';
+    margin-right: var(--sp-2);
+  }
+
+  &::after {
+    content: none;
+  }
 }
 
 .form-card {

@@ -1,9 +1,15 @@
 export interface AppEnvironment {
   readonly production: boolean;
-  /** Absolute public origin, used for canonical URLs, Open Graph and the sitemap. */
+  /**
+   * Public address of the site, including a sub-path if it has one. Used for canonical URLs, Open
+   * Graph, structured data and the sitemap.
+   */
   readonly siteUrl: string;
   readonly apiBaseUrl: string;
-  /** Where the contact form posts enquiries (the site's own server, see src/server/contact.ts). */
+  /**
+   * Where the contact form posts enquiries (the site's own server, see src/server/contact.ts).
+   * Empty on a host without a server: the form then hands the message over to WhatsApp.
+   */
   readonly contactEndpoint: string;
   /** When true, data is served by local in-browser adapters instead of the HTTP API. */
   readonly useMockApi: boolean;

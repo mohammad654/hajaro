@@ -16,7 +16,7 @@ import {
 } from '@angular/forms';
 import { finalize } from 'rxjs';
 import { SiteContentStore } from '../../../core/data-access/site-content.store';
-import { CredentialItem, MethodPillar, PageSeo, SiteContent } from '../../../core/models';
+import { CredentialItem, PageSeo, ProcessStep, SiteContent } from '../../../core/models';
 import { ToastService } from '../../../core/services/toast.service';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { SchemaFields } from '../forms/schema-fields';
@@ -24,7 +24,6 @@ import {
   FieldDef,
   buildSchemaGroup,
   list,
-  optNum,
   optStr,
   readSchemaGroup,
   str,
@@ -67,12 +66,11 @@ const CONTENT_FIELDS: readonly FieldDef[] = [
   },
   { key: 'trainerJourney', label: 'Fitness journey paragraphs', type: 'lines', rows: 5 },
   { key: 'philosophy', label: 'Coaching philosophy', type: 'lines', rows: 4 },
-  { key: 'yearsCoaching', label: 'Years coaching (optional)', type: 'number', min: 0, max: 80 },
   {
     key: 'trainerPhotoUrl',
     label: 'Trainer photo path or URL',
     type: 'url',
-    hint: 'e.g. /images/coach/portrait.webp (4:5 ratio)',
+    hint: 'Portrait photo (4:5). A path such as images/home/dumbbell-curl.webp, or an https:// link.',
   },
   { key: 'trainerPhotoAlt', label: 'Trainer photo alt text', type: 'text', maxLength: 140 },
 ];
@@ -113,6 +111,13 @@ type CredentialKey = 'qualifications' | 'competitionHistory' | 'achievements';
 
     .block {
       margin-bottom: var(--sp-5);
+    }
+    .item .checkbox {
+      align-items: center;
+
+      input {
+        margin-top: 0;
+      }
     }
     .item {
       display: grid;
@@ -235,13 +240,12 @@ export class SiteContentPage {
       trainerBio: list(v['trainerBio']),
       trainerJourney: list(v['trainerJourney']),
       philosophy: list(v['philosophy']),
-      yearsCoaching: optNum(v['yearsCoaching']),
       trainerPhotoUrl: optStr(v['trainerPhotoUrl']),
       trainerPhotoAlt: optStr(v['trainerPhotoAlt']),
       methodology: this.methodology
         .getRawValue()
         .filter((m) => m.title.trim())
-        .map((m): MethodPillar => ({ title: m.title.trim(), description: m.description.trim() })),
+        .map((m): ProcessStep => ({ title: m.title.trim(), description: m.description.trim() })),
       qualifications: readCredentials('qualifications'),
       competitionHistory: readCredentials('competitionHistory'),
       achievements: readCredentials('achievements'),
@@ -283,7 +287,7 @@ export class SiteContentPage {
     });
   }
 
-  private pillarGroup(m: MethodPillar): PillarGroup {
+  private pillarGroup(m: ProcessStep): PillarGroup {
     return this.fb.group({
       title: this.fb.control(m.title, [Validators.maxLength(40)]),
       description: this.fb.control(m.description, [Validators.maxLength(240)]),

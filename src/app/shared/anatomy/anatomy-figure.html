@@ -5,14 +5,6 @@
   [attr.aria-label]="ariaLabel()"
   preserveAspectRatio="xMidYMid meet"
 >
-  <defs>
-    <radialGradient [attr.id]="glowId" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" style="stop-color: var(--c-accent); stop-opacity: 0.18" />
-      <stop offset="100%" style="stop-color: var(--c-accent); stop-opacity: 0" />
-    </radialGradient>
-  </defs>
-  <ellipse cx="100" cy="190" rx="95" ry="200" [attr.fill]="glowFill" />
-
   <g class="body" aria-hidden="true">
     <path [attr.d]="silhouette" />
     <path [attr.d]="silhouette" [attr.transform]="mirror" />

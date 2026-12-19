@@ -48,6 +48,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
+  private readonly siteUrl = environment.siteUrl.replace(/\/$/, '');
   private readonly pageSchemaKeys = new Set<string>();
 
   constructor() {
@@ -114,16 +115,14 @@ export class SeoService {
 
   /**
    * Absolute URL of a canonical app path in a language (default: this build's), e.g. '/about' →
-   * 'https://…/over-mij' (nl) or 'https://…/en/about' (en). Files ('/icons/x.png') are not translated.
+   * 'https://…/over-mij' (nl) or 'https://…/en/about' (en). Files are not translated, and their path
+   * may leave out the leading slash.
    */
   absoluteUrl(path: string, locale: SiteLocale = CURRENT_LOCALE): string {
     if (/^https?:\/\//.test(path)) return path;
-    const isFile = /\.[a-z0-9]{2,5}$/i.test(path.split(/[?#]/)[0]);
-    return `${this.origin}${isFile ? path : localeUrl(path, locale)}`;
-  }
-
-  private get origin(): string {
-    return environment.siteUrl.replace(/\/$/, '');
+    const rooted = path.startsWith('/') ? path : `/${path}`;
+    const isFile = /\.[a-z0-9]{2,5}$/i.test(rooted.split(/[?#]/)[0]);
+    return this.siteUrl + (isFile ? rooted : localeUrl(rooted, locale));
   }
 
   /**

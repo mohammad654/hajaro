@@ -6,14 +6,14 @@ export type Sex = 'male' | 'female';
 export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'very' | 'extreme';
 export type NutritionGoal = 'lose' | 'maintain' | 'gain';
 
-/** Standard activity multipliers applied to resting energy expenditure. */
+/** Standard activity multipliers applied to resting energy expenditure. Labels fit a phone screen. */
 export const ACTIVITY_FACTORS: Readonly<Record<ActivityLevel, { factor: number; label: string }>> =
   {
-    sedentary: { factor: 1.2, label: $localize`Sitting most of the day (little or no exercise)` },
-    light: { factor: 1.375, label: $localize`Lightly active (1 to 3 sessions a week)` },
-    moderate: { factor: 1.55, label: $localize`Moderately active (3 to 5 sessions a week)` },
-    very: { factor: 1.725, label: $localize`Very active (6 to 7 sessions a week)` },
-    extreme: { factor: 1.9, label: $localize`Extremely active (physical job plus training)` },
+    sedentary: { factor: 1.2, label: $localize`Low (mostly sitting)` },
+    light: { factor: 1.375, label: $localize`Light (1–3 times a week)` },
+    moderate: { factor: 1.55, label: $localize`Moderate (3–5 times a week)` },
+    very: { factor: 1.725, label: $localize`High (6–7 times a week)` },
+    extreme: { factor: 1.9, label: $localize`Very high (physical job too)` },
   };
 
 /** Calorie adjustment relative to maintenance for each goal. */
@@ -43,7 +43,8 @@ export interface BmiResult {
 
 export function calculateBmi(weightKg: number, heightCm: number): BmiResult {
   const heightM = heightCm / 100;
-  const bmi = weightKg / (heightM * heightM);
+  // The category follows the number that is shown, so 24.96 reads "25.0, overweight".
+  const bmi = round(weightKg / (heightM * heightM), 1);
   const category =
     bmi < 18.5
       ? $localize`Underweight`
@@ -52,7 +53,7 @@ export function calculateBmi(weightKg: number, heightCm: number): BmiResult {
         : bmi < 30
           ? $localize`Overweight`
           : $localize`Obesity range`;
-  return { bmi: round(bmi, 1), category };
+  return { bmi, category };
 }
 
 /** Mifflin–St Jeor resting energy expenditure. */
@@ -85,12 +86,16 @@ export function calculateCalories(
   };
 }
 
-export function calculateProtein(
-  weightKg: number,
-  goal: NutritionGoal,
-): { min: number; max: number } {
-  const [low, high] = PROTEIN_RANGE_G_PER_KG[goal];
-  return { min: Math.round(weightKg * low), max: Math.round(weightKg * high) };
+export interface ProteinResult {
+  readonly min: number;
+  readonly max: number;
+  readonly perKg: readonly [number, number];
+}
+
+export function calculateProtein(weightKg: number, goal: NutritionGoal): ProteinResult {
+  const perKg = PROTEIN_RANGE_G_PER_KG[goal];
+  const [min, max] = perKg.map((grams) => Math.round(weightKg * grams));
+  return { min, max, perKg };
 }
 
 export interface MacroResult {

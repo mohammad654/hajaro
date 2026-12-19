@@ -22,32 +22,46 @@
   @include list-reset;
   display: grid;
   gap: var(--sp-2);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
   margin-bottom: var(--sp-5);
+
+  @include up($bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .week__day {
-  min-height: 5.25rem;
   border-radius: var(--radius);
   border: var(--border);
   background: var(--c-surface);
 
   &.is-rest {
-    display: flex;
-    flex-direction: column;
-    padding: var(--sp-3);
     background: transparent;
     border-style: dashed;
+  }
+
+  @include up($bp-md) {
+    min-height: 5.25rem;
+  }
+}
+
+// Day and focus side by side on phones, stacked in the tiles.
+.is-rest,
+.week__btn {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: center;
+  padding: var(--sp-3);
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
   }
 }
 
 .week__btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   width: 100%;
   height: 100%;
-  padding: var(--sp-3);
+  min-height: var(--tap);
   border: 0;
   border-radius: inherit;
   background: none;
@@ -66,6 +80,10 @@
   &[aria-pressed='true'] {
     background: var(--c-accent-soft);
     box-shadow: inset 0 0 0 var(--bw) var(--c-accent);
+
+    .week__label {
+      color: var(--c-text-muted);
+    }
   }
 }
 

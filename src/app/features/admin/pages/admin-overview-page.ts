@@ -10,7 +10,11 @@ import {
   ClientStore,
   InquiryStore,
 } from '../../../core/data-access/portal.stores';
-import { BOOKING_TYPE_LABELS } from '../../../core/models';
+import {
+  BOOKING_STATUS_LABELS,
+  BOOKING_TYPE_LABELS,
+  INQUIRY_STATUS_LABELS,
+} from '../../../core/models';
 import { Icon } from '../../../shared/ui/icon/icon';
 
 @Component({
@@ -48,7 +52,9 @@ import { Icon } from '../../../shared/ui/icon/icon';
                     {{ i.goals.join(', ') }} · {{ i.createdAt | date: 'mediumDate' }}
                   </p>
                 </div>
-                <span class="badge" [class.badge--accent]="i.status === 'new'">{{ i.status }}</span>
+                <span class="badge" [class.badge--accent]="i.status === 'new'">{{
+                  inquiryStatus[i.status]
+                }}</span>
               </li>
             }
           </ul>
@@ -104,7 +110,7 @@ import { Icon } from '../../../shared/ui/icon/icon';
                   class="badge"
                   [class.badge--success]="b.status === 'confirmed'"
                   [class.badge--accent]="b.status === 'requested'"
-                  >{{ b.status }}</span
+                  >{{ bookingStatus[b.status] }}</span
                 >
               </li>
             }
@@ -147,6 +153,8 @@ export class AdminOverviewPage {
   private readonly exercises = inject(ExerciseStore);
   private readonly articles = inject(ArticleStore);
   protected readonly typeLabels = BOOKING_TYPE_LABELS;
+  protected readonly bookingStatus = BOOKING_STATUS_LABELS;
+  protected readonly inquiryStatus = INQUIRY_STATUS_LABELS;
 
   protected readonly awaiting = computed(() =>
     this.checkIns

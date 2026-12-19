@@ -14,10 +14,9 @@
 }
 
 .phase__label {
-  @include eyebrow;
-  display: block;
   margin-bottom: var(--sp-3);
-  letter-spacing: var(--tracking-wide);
+  font-size: var(--fs-md);
+  color: var(--c-accent);
 }
 
 .figures {
@@ -77,5 +76,17 @@
     margin: 0;
     font-size: var(--fs-sm);
     font-weight: var(--fw-semibold);
+  }
+
+  a {
+    display: inline-block;
+    line-height: 1.5rem;
+  }
+
+  // inline-block keeps the link's underline off the comma.
+  a:not(:last-child)::after {
+    content: ',';
+    display: inline-block;
+    margin-right: var(--sp-1);
   }
 }

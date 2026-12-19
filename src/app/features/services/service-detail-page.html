@@ -1,7 +1,7 @@
 @if (service(); as service) {
   <app-page-hero
     [eyebrow]="deliveryLabels[service.delivery]"
-    [title]="service.name"
+    [heading]="service.name"
     [lead]="service.shortDescription"
     [breadcrumbs]="breadcrumbs()"
   >
@@ -97,10 +97,8 @@
     @defer (hydrate on viewport) {
       <section app-section alt aria-labelledby="related-programs">
         <app-section-heading
-          i18n-eyebrow
-          eyebrow="Related programs"
-          i18n-title
-          title="Training programs that go well with this"
+          i18n-heading
+          heading="Training programs that go well with this"
           headingId="related-programs"
         />
         <div class="grid grid--3 reveal-group">

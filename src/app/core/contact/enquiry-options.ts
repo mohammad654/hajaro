@@ -1,4 +1,4 @@
-import { Option } from '../../core/models';
+import { Option } from '../models';
 
 /** Values are stable keys (sent to the server); labels are translated. */
 export const GOAL_OPTIONS: readonly Option[] = [

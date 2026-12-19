@@ -10,13 +10,20 @@ import { SiteHeader } from './site-header/site-header';
   imports: [RouterOutlet, SiteHeader, SiteFooter, WhatsappButton, ScrollTopButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-site-header />
-    <main id="main" tabindex="-1">
+    <!-- While the phone menu covers the page, everything behind it is out of reach. -->
+    <app-site-header #header />
+    <main id="main" tabindex="-1" [inert]="header.mobileOpen()">
       <router-outlet />
     </main>
-    <app-site-footer />
-    <app-whatsapp-button />
-    <app-scroll-top-button />
+    <div [inert]="header.mobileOpen()">
+      @defer (hydrate on viewport) {
+        <app-site-footer />
+      }
+    </div>
+    <aside i18n-aria-label aria-label="Quick contact" [inert]="header.mobileOpen()">
+      <app-whatsapp-button />
+      <app-scroll-top-button />
+    </aside>
   `,
   styles: `
     main {

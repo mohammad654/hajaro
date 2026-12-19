@@ -28,14 +28,12 @@ import { SERVICE_FIT_GUIDE } from './services.content';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <app-page-hero
-      i18n-eyebrow
-      eyebrow="Services"
-      i18n-title
-      title="Personal training and coaching"
+      i18n-heading
+      heading="Personal training and coaching"
       i18n-lead
       lead="In-person training, online coaching, contest prep and food guidance. Pick what fits your goal, or ask me and we'll work it out together."
       [breadcrumbs]="breadcrumbs"
-      imageSrc="images/home/louisbauer-sports-1882719.webp"
+      imageSrc="images/home/louisbauer-sports-1882719-large.webp"
       imagePosition="center 60%"
     />
 
@@ -64,8 +62,8 @@ import { SERVICE_FIT_GUIDE } from './services.content';
         <app-section-heading
           i18n-eyebrow
           eyebrow="Not sure where to start?"
-          i18n-title
-          title="Find what fits you"
+          i18n-heading
+          heading="Find what fits you"
           headingId="compare-title"
         />
         <div class="table-wrap">
@@ -101,10 +99,8 @@ import { SERVICE_FIT_GUIDE } from './services.content';
     <section app-section narrow aria-labelledby="faq-title">
       <app-section-heading
         center
-        i18n-eyebrow
-        eyebrow="FAQ"
-        i18n-title
-        title="Frequently asked questions"
+        i18n-heading
+        heading="Frequently asked questions"
         headingId="faq-title"
       />
       @defer (hydrate on viewport) {

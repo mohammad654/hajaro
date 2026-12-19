@@ -1,7 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { formatDate } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  LOCALE_ID,
+  computed,
+  inject,
+  input,
+} from '@angular/core';
 
 export interface TrendPoint {
-  readonly label: string;
+  /** ISO date, '2026-12-19'. */
+  readonly date: string;
   readonly value: number;
 }
 
@@ -34,7 +43,7 @@ const PADDING = 24;
           <path [attr.d]="g.line" class="line" />
           @for (p of g.points; track $index) {
             <circle [attr.cx]="p.x" [attr.cy]="p.y" r="4" class="dot">
-              <title>{{ p.label }}: {{ p.value }} {{ unit() }}</title>
+              <title>{{ p.date }}: {{ p.value }} {{ unit() }}</title>
             </circle>
           }
         </svg>
@@ -78,6 +87,7 @@ export class TrendChart {
   readonly label = input('Trend');
   readonly unit = input('');
 
+  private readonly locale = inject(LOCALE_ID);
   protected readonly width = WIDTH;
   protected readonly height = HEIGHT;
   protected readonly padding = PADDING;
@@ -90,8 +100,8 @@ export class TrendChart {
     const diff = Math.round((last - first) * 10) / 10;
     const unit = this.unit();
     const change = `${diff >= 0 ? '+' : ''}${diff} ${unit}`;
-    const from = pts[0].label;
-    const to = pts[pts.length - 1].label;
+    const from = this.format(pts[0].date);
+    const to = this.format(pts[pts.length - 1].date);
     return $localize`${first}:FIRST: → ${last}:LAST: ${unit}:UNIT: (${change}:CHANGE:) from ${from}:FROM: to ${to}:TO:`;
   });
 
@@ -102,9 +112,17 @@ export class TrendChart {
     const min = Math.min(...values);
     const max = Math.max(...values);
     const range = max - min || 1;
-    const x = (i: number) => PADDING + (i * (WIDTH - 2 * PADDING)) / (pts.length - 1);
+    const times = pts.map((p) => Date.parse(p.date));
+    const start = times[0];
+    const span = times[times.length - 1] - start || 1;
+    const x = (i: number) => PADDING + ((times[i] - start) / span) * (WIDTH - 2 * PADDING);
     const y = (v: number) => HEIGHT - PADDING - ((v - min) / range) * (HEIGHT - 2 * PADDING);
-    const points = pts.map((p, i) => ({ x: x(i), y: y(p.value), label: p.label, value: p.value }));
+    const points = pts.map((p, i) => ({
+      x: x(i),
+      y: y(p.value),
+      date: this.format(p.date),
+      value: p.value,
+    }));
     const line = points
       .map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`)
       .join(' ');
@@ -112,4 +130,8 @@ export class TrendChart {
     const grid = [0, 0.5, 1].map((f) => PADDING + f * (HEIGHT - 2 * PADDING));
     return { points, line, area, grid };
   });
+
+  private format(date: string): string {
+    return formatDate(date, 'd MMM y', this.locale);
+  }
 }

@@ -25,7 +25,7 @@ import { ClientPortal } from '../client-portal.service';
             <div class="list-item">
               <strong>{{ n.title }}</strong>
               <time class="text-small text-muted" [attr.datetime]="n.createdAt">{{
-                n.createdAt | date: 'medium'
+                n.createdAt | date: 'd MMM y, HH:mm'
               }}</time>
             </div>
             <p class="text-small">{{ n.body }}</p>

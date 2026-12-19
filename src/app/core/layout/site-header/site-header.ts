@@ -4,7 +4,6 @@ import {
   DOCUMENT,
   DestroyRef,
   ElementRef,
-  Renderer2,
   afterNextRender,
   computed,
   inject,
@@ -19,6 +18,7 @@ import { PRIMARY_NAV } from '../../config/navigation.config';
 import { SITE_CONFIG } from '../../config/site.config';
 import { AuthService } from '../../auth/auth.service';
 import { ClientReady } from '../../services/client-ready';
+import { scrolledPast } from '../../services/scrolled-past';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { LanguageSwitcher } from '../../../shared/ui/language-switcher';
 import { Logo } from '../../../shared/ui/logo';
@@ -39,10 +39,8 @@ import { SITE_LOCALES } from '../../i18n/locales';
 export class SiteHeader {
   protected readonly showLanguageSwitcher = SITE_LOCALES.length > 1;
   private readonly document = inject(DOCUMENT);
-  private readonly renderer = inject(Renderer2);
-  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly auth = inject(AuthService);
-  /** Session state is browser-only; render it after hydration so prerendered HTML matches. */
   private readonly ready = inject(ClientReady).ready;
   /** Session state is browser-only; render it after hydration so prerendered HTML matches. */
   protected readonly sessionUser = computed(() => (this.ready() ? this.auth.user() : null));
@@ -50,11 +48,11 @@ export class SiteHeader {
   protected readonly nav = PRIMARY_NAV;
   protected readonly brand = SITE_CONFIG;
   protected readonly openDropdown = signal<string | null>(null);
-  protected readonly mobileOpen = signal(false);
-  protected readonly scrolled = signal(false);
+  /** Public: the layout makes the page behind the open menu inert. */
+  readonly mobileOpen = signal(false);
+  protected readonly scrolled = scrolledPast(8);
 
-  private readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>('menuToggle');
-  private readonly mobilePanel = viewChild<ElementRef<HTMLElement>>('mobilePanel');
+  private readonly menuToggle = viewChild.required<ElementRef<HTMLButtonElement>>('menuToggle');
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -66,11 +64,6 @@ export class SiteHeader {
       .subscribe(() => this.closeAll(false));
 
     afterNextRender(() => {
-      const onScroll = () => this.scrolled.set(window.scrollY > 8);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-      destroyRef.onDestroy(() => window.removeEventListener('scroll', onScroll));
-
       // The toggle is hidden from the desktop breakpoint up, so an open mobile menu would be stuck
       // open with the page scroll-locked; close it when we get there.
       const desktop = mediaUp(window, 'lg');
@@ -90,24 +83,32 @@ export class SiteHeader {
       return;
     }
     this.mobileOpen.set(true);
-    this.renderer.addClass(this.document.body, 'is-scroll-locked');
-    // Move focus into the panel once it has rendered.
-    setTimeout(() =>
-      this.mobilePanel()?.nativeElement.querySelector<HTMLElement>('a, button')?.focus(),
-    );
+    this.document.body.classList.add('is-scroll-locked');
   }
 
+  /** `restoreFocus` puts the keyboard back on the button that opened the menu. */
   protected closeAll(restoreFocus = true): void {
-    this.openDropdown.set(null);
+    if (this.openDropdown()) {
+      const trigger = this.host.nativeElement.querySelector<HTMLElement>(
+        '.nav__trigger[aria-expanded="true"]',
+      );
+      this.openDropdown.set(null);
+      if (restoreFocus) trigger?.focus();
+    }
     if (this.mobileOpen()) {
       this.mobileOpen.set(false);
-      this.renderer.removeClass(this.document.body, 'is-scroll-locked');
-      if (restoreFocus) this.menuToggle()?.nativeElement.focus();
+      this.document.body.classList.remove('is-scroll-locked');
+      if (restoreFocus) this.menuToggle().nativeElement.focus();
     }
   }
 
   protected onDocumentClick(event: MouseEvent): void {
-    if (this.openDropdown() && !this.host.nativeElement.contains(event.target as Node)) {
+    if (!this.host.nativeElement.contains(event.target as Node)) this.openDropdown.set(null);
+  }
+
+  /** Closes the dropdown once the keyboard moves on to something outside its menu item. */
+  protected onFocusOut({ currentTarget, relatedTarget }: FocusEvent): void {
+    if (relatedTarget instanceof Node && !(currentTarget as Node).contains(relatedTarget)) {
       this.openDropdown.set(null);
     }
   }
