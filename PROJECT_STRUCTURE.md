@@ -240,7 +240,7 @@ Things that belong to a later phase. Do not do them now.
 - Review before launch: confirm the licence of `dumbbell-curl.webp` and `torso-black-and-white.webp` (no source in the file name) and replace them with larger versions.
 - Phase 3: run `npm run i18n` and add Dutch targets for every new or changed English string, including the launch pass of 2026-12-19 (contact form, privacy text, planner, calculators, exercise index, Results page).
 - Phase 3: check that the desktop nav still fits at 1024 px with the longer Dutch labels (link padding is tighter below 1440 px).
-- Launch: own domain, email address, real trainer photo and biography, real prices, legal review (see README "Before launch").
+- Launch: own domain, real trainer photo and biography, real prices, legal review (see README "Before launch").
 - Backend: clients cannot sign in yet. The packages mention a client dashboard, which exists only as a demo.
 - Phase 3: Dutch URLs redirect only on a Node host, not on GitHub Pages.
 
@@ -325,6 +325,7 @@ Format: `YYYY-MM-DD | task | files`
 - 2026-12-07 | Cleanup and performance: 47 unused images deleted and the angular.json ignore list removed; 20 photos converted to sized WebP (11 MB → 1.3 MB); more sections hydrate on viewport; transform-only progress bar, skeleton and anatomy pulse | `images/`, `angular.json`, `IMAGE_CREDITS.md`, `src/app/**`
 - 2026-12-19 | Phone and WhatsApp number, Instagram, TikTok and Facebook links added; profile icons are one shared `SocialLinks` component in the footer and the contact page's Direct contact card; Facebook icon; `tel:` links drop the spaces | `src/app/core/config/site.config.ts`, `src/app/shared/ui/{social-links (new),contact-details,whatsapp-button,icon/icons}.ts`, `src/app/core/layout/site-footer/*`, `src/app/features/contact/contact-page.ts`
 - 2026-12-19 | Launch pass over the whole app: GitHub Pages export (sitemap, robots, 404, direct page URLs), contact form through WhatsApp, correct canonical URLs and share images, two photo sizes, layout fixes on every page, accessibility, demo dates relative to today, new deploy script, outdated reports removed | `scripts/{export-static,check-images}.mjs`, `src/app/core/{contact,seo,config}/`, `src/app/shared/ui/step-cards.ts`, `src/app/features/exercises/exercise-index.ts`, `src/legacy-redirects.ts`, `src/server.ts`, `images/`, `deploy-hajaro.sh`, `README.md`
+- 2026-12-19 | Contact email added to the footer, contact page, legal pages and structured data | `src/app/core/config/site.config.ts`, `README.md`, `PROJECT_STRUCTURE.md`
 
 ---
 

@@ -32,7 +32,6 @@ when a check fails, and it never commits for you.
 
 | What                                                                                                 | Where                                                                      |
 | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Email address (now empty, so the site shows phone and WhatsApp only)                                 | `src/app/core/config/site.config.ts`                                       |
 | Reply time promise, service area, social links, business address                                     | `src/app/core/config/site.config.ts`                                       |
 | Trainer photo and biography. **A stock photo stands in for the trainer** on the home and About pages | `core/data/site-content.data.ts` (`trainerPhotoUrl`, texts)                |
 | Qualifications, competitions, awards. Only items marked verified are shown                           | `core/data/site-content.data.ts`                                           |

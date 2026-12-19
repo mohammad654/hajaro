@@ -12,8 +12,8 @@ export const SITE_CONFIG = {
   defaultDescription: $localize`Online and in-person bodybuilding coaching with individual training programs, nutrition guidance and weekly check-ins. Build muscle, lose fat and train with structure.`,
   currency: 'EUR',
   contact: {
-    /** ADD the real address. While it is empty, the site shows phone and WhatsApp only. */
-    email: '' as string,
+    /** Shown publicly. While it is empty, the site shows phone and WhatsApp only. */
+    email: 'hajarohussien@gmail.com' as string,
     phone: '+31 6 26475941',
     /** Click-to-chat number in international format with country code (e.g. '+49 151 2345678'). */
     whatsapp: {
